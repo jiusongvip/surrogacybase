@@ -38,7 +38,8 @@ const image = contentImage(entry.id);
 const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 const next = CONTENT_NEXT[lang][d.category];
 
-const jsonLd = [
+/** JSON-LD blocks do not share a shape: an Article and a FAQPage are different objects. */
+const jsonLd: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
     '@type': isGuide ? 'Article' : 'BlogPosting',
@@ -63,6 +64,21 @@ const jsonLd = [
     publisher: { '@id': new URL('/#organization', Astro.site).href },
   },
 ];
+
+/* A FAQPage is emitted only for pieces that carry real question-and-answer pairs. It is a second
+ * schema block next to the Article, not a replacement for it: the Article describes the piece,
+ * the FAQPage describes the specific answers a reader came for. */
+if (d.faq && d.faq.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  });
+}
 ---
 
 <PageLayout

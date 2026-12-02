@@ -71,6 +71,16 @@ const content = defineCollection({
       related: z.array(z.string()).default([]),
       relatedTools: z.array(z.string()).default([]),
       /**
+       * Short question-and-answer pairs, used only when the page genuinely answers a question a
+       * reader arrives with. They are rendered as a FAQPage alongside the Article, so an answer
+       * can be quoted without guessing which paragraph it came from. Optional: most pieces teach
+       * a method rather than answering one settled question, and must not pretend otherwise.
+       */
+      faq: z
+        .array(z.object({ question: z.string(), answer: z.string() }))
+        .default([])
+        .optional(),
+      /**
        * `verified`  = every factual claim in the body has a source below.
        * `framework` = the page teaches a method or a set of questions and asserts
        *             no external facts, so no citations are required.

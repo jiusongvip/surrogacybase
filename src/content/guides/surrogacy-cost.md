@@ -7,12 +7,25 @@ category: cost
 topic: cost
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-19"
+updatedOn: "2026-12-02"
 reviewDueOn: "2027-04-14"
-jurisdictions: ["us", "gb", "ca"]
+jurisdictions: ["us", "gb", "ca", "ge", "ua", "co"]
 evidence: verified
 relatedTools: ["tools/agency-quote-comparison", "tools/agency-question-checklist", "tools/cost-figures"]
 related: ["guides/choosing-a-surrogacy-agency", "guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-escrow-accounts-and-payment-stages"]
+faq:
+  - question: "How much does surrogacy cost in the United States?"
+    answer: "A fertility clinic put the 2025 average at 100,000 to 140,000 US dollars, rising to 250,000 or more, with no method disclosed. A peer-reviewed review records costs passing 100,000 dollars in 2017 and a ceiling of 200,000 dollars for a complete process using 2020 figures. These are published prices and citations of them, not a measured average."
+  - question: "How much does a surrogate get paid?"
+    answer: "It depends on the country and what its law permits. A peer-reviewed review citing 2020 figures puts US gestational carrier compensation at 20,000 to 55,000 dollars per pregnancy. Research published in 2026 reports around 20,000 dollars in Georgia; 2026 reporting records 17,000 dollars in Ukraine; a 2023 report records 4,000 to 8,000 dollars in Colombia. In the UK only reasonable expenses, typically 10,000 to 15,000 pounds, may be paid without court authorisation."
+  - question: "Is there an average cost of surrogacy?"
+    answer: "No. No registry or government body measures what intended parents actually pay. SART CORS records treatment cycles, not agreements or payments, and the figures most often quoted are a provider's own prices or a citation of them. Build the budget from components instead, and label every figure with who published it and when."
+  - question: "Does insurance cover surrogacy?"
+    answer: "It depends on the policy and the jurisdiction. A quote usually names three separate policies rather than one: the carrier's insurance, the embryo or newborn's cover, and any travel or neonatal cover. What each one pays is a clause question, and the window around birth is where gaps usually appear."
+  - question: "Why is surrogacy so expensive?"
+    answer: "A program is not one bill. Medical treatment, program fees, carrier reimbursement or compensation, separate legal representation, escrow administration, travel and post-birth documentation are billed by different parties on different schedules. A contingency reserve for a failed cycle or extended neonatal care is what turns a quoted total into an actual budget."
+  - question: "Is surrogacy cheaper in other countries?"
+    answer: "Published figures differ widely: around 65,000 dollars in Colombia (2023), 55,000 to 85,000 dollars in Georgia (2026 research), and 87,770 dollars for one reported couple in Ukraine (2026). Totals are not comparable across countries because the legal rules, what is included, and who may commission all differ. Check the legal position before the price."
 sources:
   - label: "Financial terms and escrow accounts"
     url: "https://adoptionart.org/assisted-reproduction/financial-terms-escrow-accounts/"
@@ -44,11 +57,50 @@ sources:
     publishedOn: "2019-08-30"
     verifiedOn: "2026-10-14"
     supports: "The enumerated list of surrogate expenditures that may be reimbursed in Canada, the requirement for receipts, and the six year record keeping rule."
+  - label: "Commercial Surrogacy: An Overview (review article)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9800153/"
+    publisher: "RBGO Gynecology & Obstetrics 44(12):1141, Brandão and Garrido"
+    publishedOn: "2022-12-29"
+    verifiedOn: "2026-10-17"
+    supports: "The US line items cited from Tsai and colleagues: 20,000 to 80,000 dollars of medical expenses, 3,000 to 15,000 dollars of legal support, 6,000 to 54,000 dollars for recruiting, 20,000 to 55,000 dollars to a gestational carrier per pregnancy, and a ceiling of 200,000 dollars for a complete process. The review cites another article rather than measuring these figures."
+  - label: "I didn't come here to get rich: new research on the lives of Ukrainian women in Georgia's surrogacy boom"
+    url: "https://theconversation.com/i-didnt-come-here-to-get-rich-new-research-on-the-lives-of-ukrainian-women-in-georgias-surrogacy-boom-276173"
+    publisher: "The Conversation, written by Oleinikova, Badashvili and Vlasenko"
+    publishedOn: "2026-03-26"
+    verifiedOn: "2026-10-17"
+    supports: "Research published by the researchers themselves: surrogacy in Georgia cost approximately 55,000 to 85,000 US dollars in the year before publication, and the women who carried were typically paid around 20,000 US dollars in instalments. Stated as approximate figures from fieldwork."
+  - label: "Ukraine is a global surrogacy hub, but that could be about to change"
+    url: "https://www.bbc.com/news/articles/clyp4kp687go"
+    publisher: "BBC News"
+    publishedOn: "2026-05-07"
+    verifiedOn: "2026-10-17"
+    supports: "One couple using a Kyiv agency reported paying around 65,000 pounds, converted by the report to 87,770 US dollars, and a woman carrying for that agency expected 12,500 pounds, or 17,000 US dollars. A single reported case, not a market average."
+  - label: "El mercado de los vientres de alquiler en Colombia: un bebé a 4.000 dólares"
+    url: "https://elpais.com/america-colombia/2023-01-03/el-mercado-de-los-vientres-de-alquiler-en-colombia-un-bebe-a-4000-dolares.html"
+    publisher: "El País, reported by Lucía Franco"
+    publishedOn: "2023-01-03"
+    verifiedOn: "2026-10-17"
+    supports: "A reported agency package of around 65,000 US dollars, and the asks of two named women which the report converts to roughly 4,000 to 8,000 dollars. A price a reporter was told and two individuals' asks, not a published tariff."
 ---
 
 Every article about surrogacy cost opens with a number, and almost every one of those numbers was written by somebody selling the service. That is the first thing to understand about budgeting for surrogacy: the totals you find are quotes, not measurements.
 
 There is no audited or government cost dataset for surrogacy, and nothing counts what intended parents actually paid. So the starting point is not a total. It is what the money is made of: the components of a budget, where it sits before it is spent, what a quote habitually leaves out, and what to confirm with a named professional before you sign.
+
+## Published figures, with their source and their year
+
+These are the numbers that have actually been published, each labelled with who wrote it and what kind of figure it is. None is a measurement of what you will pay. The full line-by-line list, including the years the figures describe, is on [the published cost figures page](/tools/cost-figures).
+
+| Place | Figure | What kind of number it is |
+| --- | --- | --- |
+| United States | 100,000 to 140,000 US dollars (2025), rising to 250,000 or more | A clinic's own average, no method disclosed |
+| United States | 20,000 to 80,000 medical; 3,000 to 15,000 legal; 6,000 to 54,000 recruiting; 20,000 to 55,000 to the carrier; up to 200,000 total (2020 figures) | A peer-reviewed review citing another article |
+| United Kingdom | 10,000 to 15,000 pounds | A regulator's expenses range, cited from Surrogacy UK (2016) |
+| Georgia | 55,000 to 85,000 US dollars total; around 20,000 to the carrier (2026 research) | Approximate figures from fieldwork published by the researchers |
+| Ukraine | 87,770 US dollars paid by one couple; 17,000 expected by the carrier | One reported case, not a market average |
+| Colombia | around 65,000 US dollars for an agency package; 4,000 to 8,000 to the carrier (2023) | A price a reporter was told and two individuals' asks |
+
+Read the table sideways before you read it down. The US figures describe a commercial program, the UK figure is a legally defined expenses category, and the Ukraine figure is one couple in one report. A column of numbers like this answers "what has been published"; it does not answer "what will this cost me", because no source here counted programs like yours.
 
 ## What a surrogacy budget is made of
 

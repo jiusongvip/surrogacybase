@@ -190,6 +190,28 @@
 }
 
 /*
+ * Two chapters are supporting material, not peers of the core explainers. The page used to set
+ * all six at the same heading size and the same vertical rhythm, which read as a flat deck of
+ * slides and buried the country archive as just another chapter. Unlayered on purpose: it has to
+ * win over the utility classes on the section itself without adding ! to every declaration.
+ */
+.chapter--support {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.chapter--support .h-section {
+  font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+}
+
+@media (min-width: 1024px) {
+  .chapter--support {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+/*
  * A page that closes on a full-bleed brand band runs straight into the footer. The footer
  * carries a top margin so a paper page does not butt against it; between two greens that
  * margin printed a strip of paper and made the band look like a mistake.

@@ -1,5 +1,4 @@
 ---
-import Icon from '@/components/ui/Icon.astro';
 import { absoluteFromPath, langFromPath } from '@/i18n/paths';
 import { HOME_BY_LANG } from '@/i18n/routes';
 import { UI } from '@/i18n/ui';
@@ -32,19 +31,24 @@ const breadcrumbLd = {
 };
 ---
 
-<nav aria-label={copy.breadcrumbLabel} class="shell pt-6">
+<nav aria-label={copy.breadcrumbLabel} class="border-y border-line">
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <ol class="flex flex-wrap items-center gap-2 text-[14px] text-muted">
-    <li>
-      <a href={HOME_BY_LANG[lang]} class="hover:text-accent">{copy.home}</a>
-    </li>
-    {crumbs.map((c) => (
-      <li class="flex items-center gap-2">
-        <Icon name="chevron-right" size={14} class="text-line-strong" />
-        {c.href
-          ? <a href={c.href} class="hover:text-accent">{c.label}</a>
-          : <span class="text-text">{c.label}</span>}
+  <div class="shell">
+    {/* A quiet, self-contained rail: the site header already carries the brand, so this
+     * only needs to say where in the archive the reader is. Small type and a slash keep it
+     * subordinate; overflow-x-auto lets a long article title run without reflowing the row. */}
+    <ol class="flex items-center gap-2 overflow-x-auto whitespace-nowrap py-3 text-[12.5px] text-muted">
+      <li class="shrink-0">
+        <a href={HOME_BY_LANG[lang]} class="transition-colors duration-(--dur) hover:text-accent">{copy.home}</a>
       </li>
-    ))}
-  </ol>
+      {crumbs.map((c) => (
+        <li class="flex shrink-0 items-center gap-2">
+          <span aria-hidden="true" class="text-line-strong">/</span>
+          {c.href
+            ? <a href={c.href} class="transition-colors duration-(--dur) hover:text-accent">{c.label}</a>
+            : <span aria-current="page" class="text-text">{c.label}</span>}
+        </li>
+      ))}
+    </ol>
+  </div>
 </nav>

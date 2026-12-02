@@ -12,7 +12,13 @@ reviewDueOn: "2027-04-30"
 jurisdictions: []
 evidence: framework
 relatedTools: ["tools/agency-question-checklist"]
-sources: []
+sources:
+  - label: "您的医疗记录（HIPAA）"
+    url: "https://www.hhs.gov/hipaa/for-individuals/medical-records/index.html"
+    publisher: "美国卫生与公众服务部"
+    publishedOn: "2025-05-30"
+    verifiedOn: "2026-12-02"
+    supports: "隐私规则使受覆盖患者在少数例外之外有权查阅并获取本人医疗及账单记录的副本；诊所可收取合理的复印与邮寄费用，但不得收取检索或调取费用；心理治疗笔记不在可查阅范围内；该指引受 Ciox Health 诉 Azar 判决限制。此处作为美国规则陈述，不代表其他法域。"
 related: ["guides/failed-surrogacy-cycle", "guides/how-to-read-a-clinic-published-success-rate", "guides/surrogacy-clinic-vs-agency", "guides/surrogacy-escrow-accounts-and-payment-stages"]
 ---
 
@@ -47,7 +53,7 @@ related: ["guides/failed-surrogacy-cycle", "guides/how-to-read-a-clinic-publishe
 | 实验室说不清胚胎的来龙去脉 | 保存和评级记录太单薄 | 能 |
 | 问到「打算怎么改」就卡住 | 这家诊所没有下一个能提的假设 | 能 |
 
-第三行值得单说一句。多数地方，您对自己的医疗记录是有查阅权的；一家诊所把这件事办得很难，就是在告诉您：等更难的问题来了，它会怎么做。
+第三行值得单说一句。在美国，[HIPAA 的隐私规则](https://www.hhs.gov/hipaa/for-individuals/medical-records/index.html)使受覆盖患者在少数例外之外有权查阅并获取本人医疗及账单记录的副本；诊所可收取合理的复印与邮寄费用，但不得收取检索或调取费用，心理治疗笔记不在可查阅范围内。这是美国的规则，并不说明其他法域的情况。一家诊所把一个平常的请求办得很难，就是在告诉您：等更难的问题来了，它会怎么做。
 
 ## 属于病例本身的信号
 
@@ -79,7 +85,7 @@ related: ["guides/failed-surrogacy-cycle", "guides/how-to-read-a-clinic-publishe
 
 换诊所是不是正确的临床决定，属于读过记录的医生在门诊上回答的范围，也可能需要专门约一次第二意见。本页讲的是做决定之前该先拿到什么、换要付出什么，不是该不该换。
 
-它也判断不了第一家诊所有没有过失。这个问题有法律形式，多数地方也有投诉渠道，而那条渠道之所以存在，恰恰因为答案不会写在网站上。
+它也判断不了第一家诊所有没有过失。这个问题有法律形式；当地是否设有投诉渠道、渠道能决定什么，取决于所在地的规则。
 
 ## 常见问题
 

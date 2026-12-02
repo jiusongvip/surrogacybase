@@ -48,9 +48,11 @@ export const HOME_HERO: Record<Lang, {
   kicker: string;
   h1: string;
   /**
-   * One sentence on what the page lets a reader compare. It names the kinds of question the
-   * records answer without listing them in full — the four questions are the opening of the
-   * explanatory run below, and printing them here as well said the same thing twice.
+   * One sentence on what the page lets a reader compare, short enough to stay in four lines
+   * under a two-line heading. It names the kinds of question the records answer without listing
+   * them in full — the four questions are the opening of the explanatory run below, and printing
+   * them here as well said the same thing twice. "Cited" carries the promise that used to need
+   * a second sentence.
    */
   lead: string;
   ctaPrimary: string;
@@ -67,7 +69,7 @@ export const HOME_HERO: Record<Lang, {
     brand: 'SURROGACYBASE · GLOBAL SURROGACY INFORMATION',
     kicker: 'Independently compiled · {n} countries and regions · checked {date}',
     h1: 'What Is Surrogacy? Meaning, Process, Cost and Laws Explained',
-    lead: 'Each record answers four questions: who may apply, what may be paid, whether the agreement can be enforced, and who the legal parent is at birth. Each answer cites its provision.',
+    lead: 'Each record answers what the law allows, what it costs, and who becomes the legal parent — every answer cited.',
     ctaPrimary: 'Talk to an advisor',
     ctaSecondary: 'View all records',
     imageAlt:
@@ -77,7 +79,7 @@ export const HOME_HERO: Record<Lang, {
     brand: 'SURROGACYBASE · 全球代孕信息',
     kicker: '独立整理 · {n} 个国家与地区 · 资料核对至 {date}',
     h1: '代孕是什么？含义、流程、费用与各国规定',
-    lead: '比较不同国家的法律、申请条件与费用口径，弄清孩子出生后谁是法律上的父母。',
+    lead: '每条记录回答法律允许什么、费用如何构成、出生后谁是法律父母，并逐条注明依据。',
     ctaPrimary: '提交咨询',
     ctaSecondary: '按国家查看',
     imageAlt: '日落时分，一位身穿白裙的女士倚在露台栏杆前，望向平静的海湾、停泊的游艇与远处的山峦',
@@ -85,6 +87,9 @@ export const HOME_HERO: Record<Lang, {
 };
 
 export const HOME_COUNTRIES: Record<Lang, {
+  /** A sentence-case label above the heading. It says "this is the archive", which is the one
+   * thing a page of general explainers cannot say for itself. */
+  label: string;
   /** The count no longer sits in the heading. A reader arriving here is choosing where to look
    * first, and "8 countries" answers a question nobody asked; the number is still printed on the
    * destinations index, where it describes the size of the archive rather than this section. */
@@ -105,6 +110,7 @@ export const HOME_COUNTRIES: Record<Lang, {
   notes: Record<string, string>;
 }> = {
   en: {
+    label: 'The records',
     heading: 'Surrogacy information by country and region',
     intro:
       'Surrogacy law is national, and in the United States it is written state by state. It settles more than whether the arrangement is allowed: who may apply, what may be paid, and whose names go on the birth record. Each record lists the documents it was written from.',
@@ -122,6 +128,7 @@ export const HOME_COUNTRIES: Record<Lang, {
     },
   },
   zh: {
+    label: '逐国记录',
     heading: '不同国家和地区的代孕信息',
     intro: '代孕规则以国家为单位确定，美国则由各州分别立法。它规定的不只是是否允许，还有谁可以申请、可以支付什么、出生记录上写谁的名字。每条记录均列出所依据的文件。',
     cta: '查看所有目的地',

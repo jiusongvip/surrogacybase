@@ -7,12 +7,25 @@ category: cost
 topic: cost
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-19"
+updatedOn: "2026-12-02"
 reviewDueOn: "2027-04-14"
-jurisdictions: ["us", "gb", "ca"]
+jurisdictions: ["us", "gb", "ca", "ge", "ua", "co"]
 evidence: verified
-relatedTools: ["tools/agency-quote-comparison", "tools/agency-question-checklist", "tools/cost-figures"]
+relatedTools: ["tools/agency-question-checklist", "tools/agency-quote-comparison", "tools/cost-figures"]
 related: ["guides/choosing-a-surrogacy-agency", "guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-escrow-accounts-and-payment-stages"]
+faq:
+  - question: "美国代孕要花多少钱？"
+    answer: "一家生育机构给出的 2025 年平均值为 100,000 至 140,000 美元，最高可到 250,000 美元以上，但未披露统计方法。一篇同行评审综述记录，美国的相关成本在 2017 年已超过 100,000 美元，按 2020 年数字，完整流程的上限为 200,000 美元。这些是公开报价或对报价的引用，不是测量出的平均值。"
+  - question: "代孕者能拿到多少钱？"
+    answer: "取决于国家和当地法律允许的范围。一篇引用 2020 年数字的同行评审综述把美国妊娠代孕者的补偿列为每次妊娠 20,000 至 55,000 美元。2026 年发表的研究报告格鲁吉亚约为 20,000 美元；2026 年的报道记录乌克兰为 17,000 美元；2023 年的报道记录哥伦比亚为 4,000 至 8,000 美元。在英国，不经法院授权只能支付合理开支，通常为 10,000 至 15,000 英镑。"
+  - question: "代孕有平均费用吗？"
+    answer: "没有。没有任何登记机构或政府部门统计意向父母实际支付了多少。SART CORS 记录的是治疗周期，不是协议或付款；最常被引用的数字是服务机构自己的报价，或是对报价的引用。更可靠的做法是按组成部分做预算，并给每个数字标上发布者与时间。"
+  - question: "保险覆盖代孕吗？"
+    answer: "取决于保单和辖区。一份报价通常会列出三份不同的保单，而不是一份：代孕者的保险、胚胎或新生儿的保险，以及任何旅行或新生儿护理保险。每份保单赔什么是条款层面的问题，而出生前后的窗口期最容易出现缺口。"
+  - question: "代孕为什么这么贵？"
+    answer: "一个项目不是一张账单。医疗治疗、项目服务费、代孕者的报销或补偿、各方独立的法律代理、托管账户管理、交通和出生后的证件，由不同的收款方按不同的时间表收取。为失败周期或新生儿长期住院准备的应急储备，才是把报价总额变成真实预算的东西。"
+  - question: "在其他国家做代孕更便宜吗？"
+    answer: "公开的数字差别很大：哥伦比亚约 65,000 美元（2023 年），格鲁吉亚 55,000 至 85,000 美元（2026 年研究），乌克兰一对被报道的夫妇为 87,770 美元（2026 年）。各国总额无法直接比较，因为法律规定、包含的项目以及谁可以委托都不同。先看法律立场，再比价格。"
 sources:
   - label: "财务条款与托管账户"
     url: "https://adoptionart.org/assisted-reproduction/financial-terms-escrow-accounts/"
@@ -44,11 +57,50 @@ sources:
     publishedOn: "2019-08-30"
     verifiedOn: "2026-10-14"
     supports: "加拿大允许报销的代孕者开支清单、票据要求，以及六年的记录保存规则。"
+  - label: "商业代孕综述（同行评审文章）"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9800153/"
+    publisher: "RBGO Gynecology & Obstetrics 44(12):1141，Brandão 与 Garrido"
+    publishedOn: "2022-12-29"
+    verifiedOn: "2026-10-17"
+    supports: "该综述引用 Tsai 等人的美国分项数字：医疗费用 20,000 至 80,000 美元、法律支持 3,000 至 15,000 美元、招募费用 6,000 至 54,000 美元、每次妊娠付给妊娠代孕者 20,000 至 55,000 美元，以及完整流程上限 200,000 美元。该综述引用的是另一篇文章，不是自己测量的数字。"
+  - label: "我不是来发财的：关于格鲁吉亚代孕行业中乌克兰女性生活的新研究"
+    url: "https://theconversation.com/i-didnt-come-here-to-get-rich-new-research-on-the-lives-of-ukrainian-women-in-georgias-surrogacy-boom-276173"
+    publisher: "The Conversation，Oleinikova、Badashvili 与 Vlasenko 撰写"
+    publishedOn: "2026-03-26"
+    verifiedOn: "2026-10-17"
+    supports: "由研究人员本人发表的研究：在文章写作前一年，格鲁吉亚代孕费用约为 55,000 至 85,000 美元，承担妊娠的女性通常分期拿到约 20,000 美元。均为实地研究得出的近似数字。"
+  - label: "乌克兰是全球代孕中心，但情况可能即将改变"
+    url: "https://www.bbc.com/news/articles/clyp4kp687go"
+    publisher: "BBC News"
+    publishedOn: "2026-05-07"
+    verifiedOn: "2026-10-17"
+    supports: "报道称一对通过基辅机构代孕的夫妇支付约 65,000 英镑，报道换算为 87,770 美元；为该机构妊娠的女性预期拿到 12,500 英镑，即 17,000 美元。这是单一报道案例，不是市场平均值。"
+  - label: "哥伦比亚代孕市场：一个婴儿 4,000 美元"
+    url: "https://elpais.com/america-colombia/2023-01-03/el-mercado-de-los-vientres-de-alquiler-en-colombia-un-bebe-a-4000-dolares.html"
+    publisher: "El País，Lucía Franco 报道"
+    publishedOn: "2023-01-03"
+    verifiedOn: "2026-10-17"
+    supports: "报道中的机构套餐约 65,000 美元，以及两位具名女性的要价，报道换算为约 4,000 至 8,000 美元。这是记者被告知的报价和两位当事人的开价，不是公开价目表。"
 ---
 
 写代孕费用的文章几乎都从一个金额开头，而这些金额大多出自正在卖这项服务的人。这是做预算前要弄明白的第一件事：您读到的总额是报价，不是测量结果。
 
 代孕没有经过审计的成本数据，也没有政府统计，没有任何机构统计过意向父母实际付了多少钱。所以起点不是一个总额，而是一笔钱怎么拆开：预算由哪些部分组成，钱在花出去之前停在哪里，报价通常不含哪些项目，以及签字之前需要哪几位具名的人替您确认。
+
+## 已公开的数字，以及它们的来源和年份
+
+以下是真正被公开过的数字，每一个都标明是谁写的、属于哪一类数字。没有一个是您实际会付多少的测量值。逐条列出、含数字所描述年份的完整清单，见[已公布的费用数据](/zh/tools/cost-figures)页面。
+
+| 地区 | 数字 | 属于哪一类数字 |
+| --- | --- | --- |
+| 美国 | 100,000 至 140,000 美元（2025 年），最高 250,000 美元以上 | 一家诊所自己的平均值，未披露方法 |
+| 美国 | 医疗 20,000 至 80,000；法律 3,000 至 15,000；招募 6,000 至 54,000；付给代孕者 20,000 至 55,000；总额上限 200,000 美元（2020 年数字） | 一篇同行评审综述引用另一篇文章 |
+| 英国 | 10,000 至 15,000 英镑 | 监管机构引用的开支区间，源自 Surrogacy UK（2016 年） |
+| 格鲁吉亚 | 总额 55,000 至 85,000 美元；付给代孕者约 20,000 美元（2026 年研究） | 研究人员本人发表的实地研究近似值 |
+| 乌克兰 | 一对夫妇支付 87,770 美元；代孕者预期 17,000 美元 | 单一报道案例，不是市场平均值 |
+| 哥伦比亚 | 机构套餐约 65,000 美元；付给代孕者 4,000 至 8,000 美元（2023 年） | 记者被告知的报价和两位当事人的开价 |
+
+请先横向读这张表，再纵向读。美国数字描述的是商业项目，英国数字是法律定义的开支类别，乌克兰数字是某篇报道里的一对夫妇。这样一列数字回答的是"公开了什么"，回答不了"这要花我多少钱"，因为这里没有任何一个来源统计过和您情况相同的项目。
 
 ## 代孕预算的构成
 

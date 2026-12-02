@@ -12,7 +12,13 @@ reviewDueOn: "2027-04-30"
 jurisdictions: []
 evidence: framework
 relatedTools: ["tools/agency-question-checklist"]
-sources: []
+sources:
+  - label: "Your Medical Records (HIPAA)"
+    url: "https://www.hhs.gov/hipaa/for-individuals/medical-records/index.html"
+    publisher: "U.S. Department of Health and Human Services"
+    publishedOn: "2025-05-30"
+    verifiedOn: "2026-12-02"
+    supports: "The Privacy Rule gives covered patients, with few exceptions, the right to inspect and receive a copy of their medical and billing records; a provider may charge reasonable copying and mailing costs but not for searching or retrieving; psychotherapy notes are excluded; and the guidance is limited by the Ciox Health v. Azar court order. Read as a US rule, not a statement about other jurisdictions."
 related: ["guides/failed-surrogacy-cycle", "guides/how-to-read-a-clinic-published-success-rate", "guides/surrogacy-clinic-vs-agency", "guides/surrogacy-escrow-accounts-and-payment-stages"]
 ---
 
@@ -47,7 +53,7 @@ Ask for these in writing and keep them. They are also the documents the next cli
 | The laboratory cannot describe the embryo's history | Storage and grading records are thin | Yes |
 | Asked what it would do differently, it says nothing | The clinic has no next hypothesis to offer | Yes |
 
-The third row deserves its own sentence. In most jurisdictions you have a right of access to your own medical record, and a clinic that makes that difficult is telling you something about how it will behave when a harder question arrives.
+The third row deserves its own sentence. In the United States, [HIPAA's Privacy Rule](https://www.hhs.gov/hipaa/for-individuals/medical-records/index.html) gives covered patients, with few exceptions, the right to inspect and receive a copy of their own medical and billing records; a clinic may charge for copying and mailing but not for searching or retrieving them, and psychotherapy notes are excluded. That is a US rule and does not state what applies elsewhere. A clinic that makes an ordinary request difficult is telling you something about how it will behave when a harder question arrives.
 
 ## Signals that belong to the case
 
@@ -79,7 +85,7 @@ The last question is the one that reveals whether the clinic has done this befor
 
 Whether changing clinics is the right clinical decision belongs to a consultation with a doctor who has read the record, and possibly to a second opinion obtained deliberately. This page describes what to obtain before deciding and what the change costs, not whether to make it.
 
-It also cannot tell you whether the first clinic was at fault. That question has a legal form and, in most places, a complaints route that exists precisely because the answer is not available from a website.
+It also cannot tell you whether the first clinic was at fault. That question has a legal form, and whether a complaints route exists — and what it can decide — is a question for the rules where you are.
 
 ## Questions people ask
 
