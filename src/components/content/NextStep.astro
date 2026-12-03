@@ -13,9 +13,12 @@ import { langFromPath, localizedPath } from '@/i18n/paths';
 type Props = {
   secondaryHref: string;
   secondaryLabel: string;
+  intent?: 'plan_review' | 'quote_audit' | 'general';
+  prefill?: string;
+  sourceButton?: string;
 };
 
-const { secondaryHref, secondaryLabel } = Astro.props;
+const { secondaryHref, secondaryLabel, intent, prefill, sourceButton } = Astro.props;
 const lang = langFromPath(Astro.url.pathname);
 const copy = NEXT_STEP[lang];
 const home = localizedPath(lang, '/');
@@ -29,7 +32,14 @@ const home = localizedPath(lang, '/');
       <p class="mt-3 max-w-[58ch] text-[16px] leading-[1.7] text-muted">{copy.body}</p>
     </div>
     <div class="flex flex-wrap gap-3 lg:justify-end">
-      <a href={`${home}#assessment`} class="btn-primary" data-enquiry-cta>
+      <a
+        href={`${home}#assessment`}
+        class="btn-primary"
+        data-enquiry-cta
+        data-enquiry-intent={intent}
+        data-enquiry-prefill={prefill}
+        data-enquiry-source={sourceButton}
+      >
         {copy.primary}
         <Icon name="arrow-right" size={16} />
       </a>

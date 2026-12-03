@@ -15,6 +15,7 @@
  * because one bundle serves both languages and a status label left in English would sit inside
  * Chinese rows.
  */
+import Icon from '@/components/ui/Icon.astro';
 import { langFromPath } from '@/i18n/paths';
 import { QUOTE_CHROME } from '@/data/tool-pages';
 import { LANG_META } from '@/i18n/config';
@@ -175,8 +176,15 @@ const name = (letter: string) => copy.quoteName.replace('{letter}', letter);
 
   <p class="mt-5 text-[14px] leading-relaxed text-muted">{copy.footer}</p>
 
-  <div class="mt-6 border-t border-line pt-5">
-    <button type="button" class="btn-ghost text-sm" data-action="download">{copy.download}</button>
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+    <p class="max-w-[54ch] text-[14px] leading-relaxed text-muted">{copy.reviewNote}</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <button type="button" class="btn-primary text-sm" data-action="review">
+        {copy.reviewCta}
+        <Icon name="arrow-right" size={16} />
+      </button>
+      <button type="button" class="btn-ghost text-sm" data-action="download">{copy.download}</button>
+    </div>
   </div>
 </div>
 
@@ -401,6 +409,43 @@ const name = (letter: string) => copy.quoteName.replace('{letter}', letter);
       return lines.join('\n');
     }
 
+    function asEnquirySummary(): string {
+      const shown = letters.filter((letter) => !panel(letter).hidden);
+      const totals = shown.map((letter) => totalsFor(letter));
+      const anyFilled = totals.some((t) => t.filled > 0);
+      if (!anyFilled) return T.reviewEmptyPrefill;
+
+      const lines: string[] = [`${T.reviewHeading} (${state.currency})`];
+      for (let i = 0; i < shown.length; i += 1) {
+        const letter = shown[i];
+        const head = fill(T.quoteName, { letter });
+        const missing: string[] = [];
+        const excluded: string[] = [];
+        const included: string[] = [];
+        for (let index = 0; index < itemCount; index += 1) {
+          const c = cell(`${index}:${letter}`);
+          const label = T.items[index];
+          if (c.status === 'out') excluded.push(label);
+          else if (c.status === 'in') {
+            const n = parseAmount(c.amount);
+            if (n !== null) included.push(`${label} ${money(n)}`);
+            else missing.push(label);
+          } else {
+            missing.push(label);
+          }
+        }
+        lines.push(`${head}: ${T.totalLineOne} ${money(totals[i].included)}`);
+        if (included.length > 0) lines.push(`- ${T.statusIn}: ${included.join('; ')}`);
+        if (excluded.length > 0) lines.push(`- ${T.reviewExcludedLabel}: ${excluded.join(', ')}`);
+        if (missing.length > 0) lines.push(`- ${T.reviewMissingLabel}: ${missing.join(', ')}`);
+      }
+      if (shown.length === 2) {
+        const gap = totals[0].included - totals[1].included;
+        lines.push(`${T.diffLine}: ${gap < 0 ? '-' : ''}${money(Math.abs(gap))}`);
+      }
+      return lines.join('\n').slice(0, 1800);
+    }
+
     root.addEventListener('click', (event) => {
       const trigger = (event.target as HTMLElement).closest<HTMLElement>('[data-action], [data-add-plan], [data-remove-plan]');
       if (!trigger) return;
@@ -419,6 +464,20 @@ const name = (letter: string) => copy.quoteName.replace('{letter}', letter);
       }
 
       const action = trigger.getAttribute('data-action');
+
+      if (action === 'review') {
+        window.dispatchEvent(
+          new CustomEvent('surrogacybase:open-enquiry', {
+            detail: {
+              intent: 'quote_audit',
+              prefill: asEnquirySummary(),
+              sourceButton: 'tool-quote-comparison',
+              opener: trigger,
+            },
+          }),
+        );
+        return;
+      }
 
       if (action === 'download') {
         const blob = new Blob([asMarkdown()], { type: 'text/markdown' });

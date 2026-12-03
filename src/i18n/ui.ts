@@ -466,12 +466,12 @@ export const UI: Record<Lang, {
       { label: 'Destinations', href: '/destinations' },
       { label: 'Guides', href: '/guides' },
       { label: 'Tools', href: '/tools' },
-      { label: 'About us', href: '/about' },
+      { label: 'About', href: '/about' },
     ],
-    cta: { label: 'Talk to an advisor', href: '/#assessment' },
+    cta: { label: 'Free plan review', href: '/#assessment' },
     enquiryDialog: {
-      title: 'Talk to an advisor',
-      subtitle: 'It is free, and what happens next is your call. Leave a mobile number and one way to reach you; an advisor replies, and no clinic or agency sees it.',
+      title: 'Free plan review and quote check',
+      subtitle: 'Compare destinations for your situation, or have an independent advisor check an agency quote for missing costs. Free, reply in 1 to 2 working days, and nothing is shared with any clinic or agency without your permission.',
       close: 'Close',
     },
     footerGroups: [
@@ -1062,15 +1062,15 @@ export const UI: Record<Lang, {
     disclaimerEnd: '。',
     siteDescription: '代孕的独立指引：比较目的地，把费用拆成条目，厘清亲权与国籍，在付款之前核对报价。',
     nav: [
-      { label: '全球代孕国家', href: '/zh/destinations' },
-      { label: '指南', href: '/zh/guides' },
-      { label: '工具', href: '/zh/tools' },
+      { label: '各国规则', href: '/zh/destinations' },
+      { label: '避坑指南', href: '/zh/guides' },
+      { label: '实用工具', href: '/zh/tools' },
       { label: '关于我们', href: '/zh/about' },
     ],
-    cta: { label: '找顾问聊聊', href: '/zh#assessment' },
+    cta: { label: '免费评估方案', href: '/zh#assessment' },
     enquiryDialog: {
-      title: '找顾问聊聊',
-      subtitle: '免费的，之后要不要继续由您决定。留一个手机号和一种能联系到您的方式，回复由顾问本人写，不转给任何诊所或机构。',
+      title: '免费方案评估与报价审核',
+      subtitle: '不确定该选哪个国家，或手里已有机构报价单想查隐形坑，都可以在这里提交。独立顾问将在 1 至 2 个工作日内免费回复，未经您同意绝不转给任何诊所或机构。',
       close: '关闭',
     },
     footerGroups: [

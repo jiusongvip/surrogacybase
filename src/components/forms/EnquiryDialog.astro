@@ -44,10 +44,47 @@ const copy = UI[lang].enquiryDialog;
 </dialog>
 
 <script>
+  type OpenEnquiryDetail = {
+    intent?: string;
+    prefill?: string;
+    sourceButton?: string;
+    opener?: HTMLElement | null;
+  };
+
   const dialog = document.querySelector<HTMLDialogElement>('[data-enquiry-dialog]');
 
   if (dialog) {
+    const dialogEl = dialog;
     let opener: HTMLElement | null = null;
+
+    function openWith(detail: OpenEnquiryDetail) {
+      const formRoot = dialogEl.querySelector<HTMLElement>('[data-consult]');
+      if (formRoot && (detail.intent || detail.prefill || detail.sourceButton)) {
+        formRoot.dispatchEvent(
+          new CustomEvent('surrogacybase:prefill-enquiry', {
+            detail: {
+              intent: detail.intent ?? '',
+              prefill: detail.prefill ?? '',
+              sourceButton: detail.sourceButton ?? '',
+            },
+          }),
+        );
+      }
+      if (!dialogEl.open) {
+        opener = detail.opener ?? (document.activeElement as HTMLElement | null);
+        dialogEl.showModal();
+        const target =
+          dialogEl.querySelector<HTMLElement>('[data-success]:not([hidden])') ??
+          dialogEl.querySelector<HTMLInputElement>('[data-field="phone"]');
+        /* Chrome finishes its own dialog focus steps after showModal returns. */
+        requestAnimationFrame(() => target?.focus());
+      }
+    }
+
+    window.addEventListener('surrogacybase:open-enquiry', (event) => {
+      const detail = (event as CustomEvent<OpenEnquiryDetail>).detail ?? {};
+      openWith(detail);
+    });
 
     document.addEventListener('click', (event) => {
       const mouse = event as MouseEvent;
@@ -57,15 +94,12 @@ const copy = UI[lang].enquiryDialog;
          * real navigation can do. */
         if (mouse.button !== 0 || mouse.metaKey || mouse.ctrlKey || mouse.shiftKey || mouse.altKey) return;
         event.preventDefault();
-        if (!dialog.open) {
-          opener = trigger;
-          dialog.showModal();
-          const target =
-            dialog.querySelector<HTMLElement>('[data-success]:not([hidden])') ??
-            dialog.querySelector<HTMLInputElement>('[data-field="phone"]');
-          /* Chrome finishes its own dialog focus steps after showModal returns. */
-          requestAnimationFrame(() => target?.focus());
-        }
+        openWith({
+          intent: trigger.dataset.enquiryIntent,
+          prefill: trigger.dataset.enquiryPrefill,
+          sourceButton: trigger.dataset.enquirySource,
+          opener: trigger,
+        });
         return;
       }
       const close = (event.target as HTMLElement).closest<HTMLElement>('[data-enquiry-close]');

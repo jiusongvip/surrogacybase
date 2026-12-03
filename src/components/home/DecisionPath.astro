@@ -1,0 +1,58 @@
+---
+/*
+ * Three-step decision strip immediately below the homepage hero.
+ *
+ * Gives first-time visitors a clear entry path (compare destinations -> audit a quote -> request
+ * an independent review) without displacing the search-oriented explainer sections underneath.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import { HOME_DECISION_PATH } from '@/data/home';
+import { langFromPath, localizedPath } from '@/i18n/paths';
+
+const lang = langFromPath(Astro.url.pathname);
+const copy = HOME_DECISION_PATH[lang];
+const lp = (path: string) => localizedPath(lang, path);
+---
+
+<section class="border-b border-line bg-surface py-12 lg:py-16" aria-labelledby="decision-path-heading">
+  <div class="shell">
+    <div class="max-w-[64ch]">
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h2 id="decision-path-heading" class="mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.15]">
+        {copy.heading}
+      </h2>
+      <p class="mt-3 text-[16px] leading-[1.7] text-muted">{copy.intro}</p>
+    </div>
+
+    <ol class="mt-8 grid gap-4 md:grid-cols-3">
+      {
+        copy.steps.map((item) => (
+          <li class="card flex flex-col bg-paper p-6">
+            <span class="tnum text-[13px] font-semibold tracking-[0.08em] text-accent">{item.step}</span>
+            <h3 class="mt-2 text-[19px] leading-snug">{item.title}</h3>
+            <p class="mt-2.5 text-[15px] leading-[1.65] text-muted">{item.body}</p>
+            <div class="mt-auto pt-5">
+              {item.isEnquiry ? (
+                <a
+                  href={lp(item.href)}
+                  class="btn-primary text-sm"
+                  data-enquiry-cta
+                  data-enquiry-intent={item.intent}
+                  data-enquiry-source="home-decision-step3"
+                >
+                  {item.actionLabel}
+                  <Icon name="arrow-right" size={15} />
+                </a>
+              ) : (
+                <a href={lp(item.href)} class="textlink text-[15px]">
+                  {item.actionLabel}
+                  <Icon name="arrow-right" size={15} />
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -78,7 +78,7 @@ export type TermsPage = {
 };
 
 /** The date the wording on this page last changed. Both languages carry the same stamp. */
-export const EDITORIAL_REVISION = '2026-10-26';
+export const EDITORIAL_REVISION = '2026-12-03';
 
 export const EDITORIAL_PAGE: Record<Lang, EditorialPage> = {
   en: {
@@ -158,8 +158,8 @@ export const EDITORIAL_PAGE: Record<Lang, EditorialPage> = {
     moneyHeading: 'Independence and money',
     commercial: [
       'These pages are published by the editorial team and reviewed by the medical advisory board, both named on the About page.',
-      'While the site operates independently it takes no paid placement, referral fee or sponsorship. If any commercial relationship is introduced, the affected pages disclose it before the arrangement starts.',
-      'Providers are not paid to be included, and inclusion is not an endorsement.',
+      'All public guides, country records, comparison tools, and initial plan or quote reviews are free to readers. No clinic or agency can pay to appear in our records, buy a ranking, or alter a factual claim.',
+      'If you ask us to introduce you to a vetted partner clinic or agency after your review, we may receive a referral fee from that partner. You pay nothing to us, and any introduction does not increase the quote you receive.',
       'Corrections from a named party are handled the same way as corrections from anyone else.',
     ],
     imageryHeading: 'Imagery',
@@ -239,12 +239,12 @@ export const EDITORIAL_PAGE: Record<Lang, EditorialPage> = {
     correctionsBody:
       '若您发现某条陈述连其自身的来源亦不再支持，请告知本站。处理方式为改正该条陈述，或在核查期间将其暂时撤下。',
     datesBody: '每个页面均显示其首次发表的日期，以及最后一次实质修改的日期。仅刷新修改日期而内容不变，不构成更新，本站不会如此处理。每个页面另附一个必须重新核查其来源的期限日期。',
-    moneyHeading: '独立性与资金',
+    moneyHeading: '独立性与商业模式',
     commercial: [
-      '这些页面由编辑团队发布、由医学顾问委员会审阅，两者的名称均载于关于页。',
-      '只要本站保持独立运营，即不接受付费排位、转介费与赞助。若日后引入任何商业关系，受影响的页面将在此项安排开始之前予以披露。',
-      '服务方不会付费换取被收录，被收录亦不构成背书。',
-      '来自具名一方的更正与其他任何人的更正适用同样的流程。',
+      '本站内容由编辑团队编写与维护，临床相关表述由医学顾问委员会审阅，相关说明见关于我们页面。',
+      '所有公开指南、各国法律记录、对比工具以及初步方案评估和报价单审核均免费开放。任何诊所或机构都不能付费买排名、付费收录或修改核查结论。',
+      '仅当您在评估后主动希望我们为您匹配或对接合作诊所、机构时，我们才可能在征得您同意后进行转介，并可能向合作方收取转介费。这一安排不向您收费，也不会增加您的实际报价。',
+      '来自机构或服务方的更正请求，与来自普通读者的更正适用完全相同的核查流程。',
     ],
     imageryHeading: '配图',
     imageryBody:
@@ -254,7 +254,7 @@ export const EDITORIAL_PAGE: Record<Lang, EditorialPage> = {
 };
 
 /** The date the wording on this page last changed. Both languages carry the same stamp. */
-export const PRIVACY_REVISION = '2026-10-29';
+export const PRIVACY_REVISION = '2026-12-03';
 
 export const PRIVACY_PAGE: Record<Lang, PrivacyPage> = {
   en: {
@@ -275,12 +275,12 @@ export const PRIVACY_PAGE: Record<Lang, PrivacyPage> = {
         body: 'This site has no system that watches which pages you read. It sets no cookies and stores nothing about you in your browser while you read. There is no account, no login, and no profile, so there is no identifier to link your reading history to. The one thing the enquiry form asks this site is which country your request appears to come from, and only once the form is on your screen; that answer returns to your browser and ends there, used to put a dial code and a likely messaging app first. It is not written down anywhere, and it is never attached to an enquiry.',
       },
       {
-        h: 'The quote comparison tool',
-        body: 'Every cost is printed on the page; you type two columns of amounts into it. Nothing you type leaves that tab and nothing is written down: there is no storage behind this tool, so closing the page discards the amounts, and the document you download is the only copy that exists.',
+        h: 'The comparison tools',
+        body: 'Everything you type or select in the quote comparison and destination comparison tools stays in your browser while you work. Nothing is recorded automatically, and closing the page discards your entries. A summary leaves your browser only if you explicitly download it or choose to send it to an advisor through the review form.',
       },
       {
-        h: 'The enquiry form',
-        body: 'It is the only form on this site. It asks for a mobile number, one messaging account to reach you on (WhatsApp, WeChat, LINE, Messenger or Telegram), and, optionally, a name and what you want worked out. Nothing asks for an identity document, a date of birth, a budget figure or a medical record, and there is nowhere in the form to attach a file. When you press send, the form sends those fields, the page you were on and the language you were reading to our own enquiry inbox, which we receive through Feishu or WeCom. Those are the tools the owner reads and answers enquiries in; nothing in an enquiry is passed to a clinic, agency, lawyer or advertiser. If delivery is not configured or fails, the form shows the enquiry in your browser instead and offers three ways to send it: your mail app, the clipboard, or a downloaded file. A draft stays in this browser so a half-written enquiry survives a reload; clearing site data for this domain removes it.',
+        h: 'The enquiry and review form',
+        body: 'It is the only form on this site. It asks for a mobile number, one messaging account to reach you on (WhatsApp, WeChat, LINE, Messenger or Telegram), and optionally your review goal, a name, and the details or quote summary you want reviewed. Nothing asks for an identity document, a date of birth, or a medical record, and there is no file upload. When you press send, those fields, the page you were on, and the language you were reading are delivered to our internal inbox through Feishu or WeCom. Your details are never passed to a clinic, agency, lawyer or advertiser without your explicit permission. Only if you later ask us to introduce you to a specific partner will we share the details you approve. If delivery is not configured or fails, the form shows the message in your browser and lets you send it by mail app, copy it, or download it. A local draft stays in this browser so a half-written form survives a reload; clearing site data removes it.',
       },
       {
         h: 'Information you send us directly',
@@ -292,7 +292,7 @@ export const PRIVACY_PAGE: Record<Lang, PrivacyPage> = {
       'No analytics, advertising, A/B or session-recording scripts are installed.',
       'No third-party embeds, videos, maps or fonts loaded from another company on your behalf.',
       'No collection of health, fertility, pregnancy or family details as a condition of reading or using the tools.',
-      'No selling or renting of anything about you, and no sharing beyond the business tools that receive and hold enquiries.',
+      'No selling or renting of anything about you, and no sharing with any clinic, agency or third party without your explicit consent.',
     ],
     avoidedTail:
       "When links leave this site, the destination's own policy applies. Citations point at official registers, courts, agencies and clinics, and those pages can set cookies we do not control.",
@@ -331,12 +331,12 @@ export const PRIVACY_PAGE: Record<Lang, PrivacyPage> = {
         body: '本站不设任何监测您阅读行为的系统。它不安装任何 cookie，也不在您阅读时于您的浏览器内存储任何关于您的内容。本站不提供账户、登录或个人档案，因此不存在可用于关联您阅读历史的标识符。问询表单仅有一项信息会向本站查询一次，即本次请求看似来自哪一国家，且仅在表单展示于您的屏幕时才查询。该答案返回您的浏览器后即终止，仅用于将区号及更可能适用的联系方式前置排列。它不会被写入任何位置，也不会随问询附带。',
       },
       {
-        h: '报价对比工具',
-        body: '表格中的成本项已预置于页面，您只需键入两列金额。您键入的内容不会离开该标签页，也不会被记录：该工具背后没有任何存储，关闭页面后这些金额即不再存在，您下载的文档是其唯一副本。',
+        h: '对比工具的数据',
+        body: '您在报价对比工具和目的地对比工具中填入的金额或勾选的国家，默认只保留在您本机的浏览器标签页里，不会被系统自动记录，关闭页面即清除。只有当您主动点击下载，或点击“提交给顾问免费审核/评估”并完成表单发送时，生成的摘要才会随表单发出。',
       },
       {
-        h: '问询表单',
-        body: '它是本站唯一的表单。它会询问一个手机号码、一个可联系到您的即时通讯账号（WhatsApp、微信、LINE、Messenger 或 Telegram），以及选填的称呼与需要澄清的问题。没有任何一格要求身份证件、出生日期、预算金额或病历，表单也不提供文件附件途径。按下发送后，表单会将上述内容、您所在的页面以及您阅读的界面语言发送至我们自己的问询收件箱。该收件箱经由飞书或企业微信接收，二者仅为站长本人读取与回复问询的工具，问询内容不会转给任何诊所、机构、律师或广告商。若投递尚未配置或投递失败，表单将改为在您的浏览器内展示问询，并提供三种发送方式：邮件应用、复制或下载为文件。草稿留存于该浏览器，以便未完成的问询在重新打开页面后仍然存在；清除该域名的站点数据即可将其移除。',
+        h: '评估与咨询表单',
+        body: '这是本站唯一的表单，只需填写手机号和一种方便联系您的通讯账号（微信、WhatsApp、LINE、Messenger 或 Telegram），咨询意向、称呼和具体情况均为选填。表单不要求身份证件、出生日期或病历，也不支持上传文件。按下提交后，表单内容、来源页面和当前语言会送达我们通过飞书或企业微信接收的内部收件箱。未经您明确同意，您的信息绝不会转发给任何诊所、机构、律师或广告商；仅当您在后续沟通中主动确认希望我们为您对接特定合作方时，我们才会在您授权的范围内转交。若自动投递未配置或失败，页面会展示完整文本，方便您通过邮件发送、复制或下载保存。表单草稿仅存于您的浏览器本地，清除本站数据即可删除。',
       },
       {
         h: '您直接发送给我们的信息',
@@ -348,7 +348,7 @@ export const PRIVACY_PAGE: Record<Lang, PrivacyPage> = {
       '没有安装任何分析、广告、A/B 测试或会话录制脚本。',
       '没有任何第三方嵌入、视频、地图，也没有代您从另一家公司加载的字体。',
       '不以阅读或使用工具为条件，收集健康、生育、怀孕或家庭细节。',
-      '任何关于您的信息都不出售、不出租，也不会分享给接收与保存问询的业务工具之外的任何一方。',
+      '绝不出售或出租您的任何信息；未经您明确同意，不向任何诊所、机构或第三方共享您的咨询内容。',
     ],
     avoidedTail:
       '当链接指向站外时，适用目标网站自身的政策。引证指向官方登记机构、法院、代孕机构与诊所，相关页面可设置我们无法控制的 cookie。',

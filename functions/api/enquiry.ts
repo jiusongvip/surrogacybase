@@ -40,6 +40,11 @@ const PLATFORMS: Record<string, string> = {
   signal: 'Signal',
   other: '其他',
 };
+const INTENTS: Record<string, string> = {
+  plan_review: '方案评估 / Plan review',
+  quote_audit: '报价单审核 / Quote review',
+  general: '法律或流程答疑 / General',
+};
 
 let tokenCache: { value: string; expiresAt: number } | null = null;
 
@@ -165,6 +170,7 @@ function truncateBytes(value: string, max: number): string {
 }
 
 function inboxText(fields: {
+  intent: string;
   name: string;
   email: string;
   phone: string;
@@ -178,7 +184,8 @@ function inboxText(fields: {
   utm: string;
 }): string {
   const lines = [
-    'New enquiry — SurrogacyBase',
+    'New enquiry - SurrogacyBase',
+    fields.intent ? `Intent: ${INTENTS[fields.intent] ?? fields.intent}` : '',
     `Mobile: ${fields.phone}`,
     fields.platform ? `Reach on: ${PLATFORMS[fields.platform] ?? fields.platform}` : '',
     fields.handle ? `Account: ${fields.handle}` : '',
@@ -187,10 +194,10 @@ function inboxText(fields: {
     '',
     fields.message || '(no message left)',
     '',
-    `Page: ${fields.sourcePage || '—'}`,
+    `Page: ${fields.sourcePage || '-'}`,
     fields.sourceTitle ? `Page title: ${fields.sourceTitle}` : '',
-    `Button: ${fields.sourceButton || '—'}`,
-    `Language: ${fields.language || '—'}`,
+    `Button: ${fields.sourceButton || '-'}`,
+    `Language: ${fields.language || '-'}`,
     fields.utm ? `Campaign: ${fields.utm}` : '',
     `Received: ${new Date().toISOString()}`,
   ];
@@ -231,15 +238,17 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
    * delivered enquiry gets, and nothing is written anywhere. */
   if (text(body.website, 100)) return json({ ok: true });
 
+  const rawIntent = line(body.intent, 24);
+  const intent = rawIntent in INTENTS ? rawIntent : '';
   const name = line(body.name, 80);
   const email = line(body.email, 120);
   const phone = line(body.phone, 30);
   const platform = line(body.platform, 20);
   const handle = line(body.handle, 80);
-  const message = text(body.message, 1200);
+  const message = text(body.message, 2000);
   const sourcePage = line(body.sourcePage, 200);
   const sourceTitle = line(body.sourceTitle, 200);
-  const sourceButton = line(body.sourceButton, 20);
+  const sourceButton = line(body.sourceButton, 48);
   const language = line(body.language, 8);
   const utm = line(body.utm, 150);
 
@@ -252,6 +261,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
   if (fields.length > 0) return json({ ok: false, code: 'invalid', fields }, 400);
 
   const content = inboxText({
+    intent,
     name,
     email,
     phone,
@@ -265,6 +275,10 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
     utm,
   });
 
+  const bitableMessage = intent
+    ? `[${INTENTS[intent]}]${message ? `\n${message}` : ''}`
+    : message;
+
   const tasks: { channel: string; run: () => Promise<void> }[] = [];
 
   if (env.FEISHU_APP_ID && env.FEISHU_APP_SECRET && env.FEISHU_BITABLE_APP_TOKEN && env.FEISHU_BITABLE_TABLE_ID) {
@@ -277,7 +291,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
           电话: phone,
           联系方式: platform ? (PLATFORMS[platform] ?? platform) : '',
           账号: handle,
-          咨询内容: message,
+          咨询内容: bitableMessage,
           来源页面: sourcePage,
           来源按钮: sourceButton,
           语言: language,

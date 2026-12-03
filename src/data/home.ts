@@ -70,8 +70,8 @@ export const HOME_HERO: Record<Lang, {
     kicker: 'Independently compiled · {n} countries and regions · checked {date}',
     h1: 'What Is Surrogacy? Meaning, Process, Cost and Laws Explained',
     lead: 'Each record answers what the law allows, what it costs, and who becomes the legal parent, with every answer cited.',
-    ctaPrimary: 'Talk to an advisor',
-    ctaSecondary: 'View all records',
+    ctaPrimary: 'Get a free plan review',
+    ctaSecondary: 'Compare destinations',
     imageAlt:
       'A woman in a white dress at a terrace balustrade at sunset, looking out over a calm bay with a moored yacht and a wooded headland',
   },
@@ -80,9 +80,87 @@ export const HOME_HERO: Record<Lang, {
     kicker: '独立整理 · {n} 个国家与地区 · 资料核对至 {date}',
     h1: '代孕是什么？含义、流程、费用与各国规定',
     lead: '每条记录回答法律允许什么、费用如何构成、出生后谁是法律父母，并逐条注明依据。',
-    ctaPrimary: '提交咨询',
-    ctaSecondary: '按国家查看',
+    ctaPrimary: '免费评估方案',
+    ctaSecondary: '对比各国规则',
     imageAlt: '日落时分，一位身穿白裙的女士倚在露台栏杆前，望向平静的海湾、停泊的游艇与远处的山峦',
+  },
+};
+
+export type DecisionStep = {
+  step: string;
+  title: string;
+  body: string;
+  actionLabel: string;
+  href: string;
+  isEnquiry?: boolean;
+  intent?: 'plan_review' | 'quote_audit' | 'general';
+};
+
+export const HOME_DECISION_PATH: Record<Lang, {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  steps: [DecisionStep, DecisionStep, DecisionStep];
+}> = {
+  en: {
+    eyebrow: 'Where to start',
+    heading: 'Three steps before you sign or transfer money',
+    intro: 'Use the site in order: narrow your legal options first, check what a quote actually covers, then ask an independent advisor to review your shortlist or quote.',
+    steps: [
+      {
+        step: '01',
+        title: 'Compare destinations',
+        body: 'Put 2 or 3 countries side by side on eligibility, legal basis, parentage at birth, and published cost figures.',
+        actionLabel: 'Compare destinations',
+        href: '/tools/destination-comparison',
+      },
+      {
+        step: '02',
+        title: 'Audit an agency quote',
+        body: 'Map any agency quote onto 9 fixed cost lines so omitted insurance, legal, medical, or reserve fees stand out immediately.',
+        actionLabel: 'Open quote comparison',
+        href: '/tools/agency-quote-comparison',
+      },
+      {
+        step: '03',
+        title: 'Get an independent review',
+        body: 'Share your shortlist or quote summary. An advisor reviews your options free of charge and introduces vetted partners only if you ask.',
+        actionLabel: 'Request a free review',
+        href: '/#assessment',
+        isEnquiry: true,
+        intent: 'plan_review',
+      },
+    ],
+  },
+  zh: {
+    eyebrow: '从哪里开始',
+    heading: '签约付款前，按这三步理清方案',
+    intro: '先按法律筛出能去的国家，再拆清报价单里的隐形费用，最后请独立顾问免费把关。',
+    steps: [
+      {
+        step: '01',
+        title: '先选对国家',
+        body: '把 2 到 3 个候选国家并排对比：法律基础、哪些家庭可申请、出生亲权认定与公开费用参考。',
+        actionLabel: '并排对比国家',
+        href: '/tools/destination-comparison',
+      },
+      {
+        step: '02',
+        title: '再算清真账',
+        body: '把机构报价单按 9 项标准费用拆开核对，提前找出漏报的保险、律师、医疗与应急备用金。',
+        actionLabel: '打开报价对比工具',
+        href: '/tools/agency-quote-comparison',
+      },
+      {
+        step: '03',
+        title: '请独立顾问把关',
+        body: '提交您的国家意向或报价单摘要，免费获取方案评估与避坑建议；仅在您主动要求时对接合作方。',
+        actionLabel: '免费评估 / 审报价',
+        href: '/#assessment',
+        isEnquiry: true,
+        intent: 'plan_review',
+      },
+    ],
   },
 };
 
@@ -160,46 +238,40 @@ export const HOME_BAND: Record<Lang, {
   link: { label: string; href: string };
 }> = {
   en: {
-    heading: 'Not sure where to start?',
-    para: 'Set out your situation, the countries you are comparing, and the questions still open. The reply works through them in order: what the published sources establish for each country, and what needs confirming before the next step.',
-    link: { label: 'How we use what you send', href: '/privacy' },
+    heading: 'Free plan review and quote check',
+    para: 'Not sure which country fits your family and budget, or holding an agency quote you want checked for missing fees? Share your situation below. An independent advisor replies in 1 to 2 working days with clear next steps, and only introduces vetted clinics or agencies if you ask.',
+    link: { label: 'How we use your details and how we are funded', href: '/about#funding' },
   },
   zh: {
-    heading: '不确定从哪里开始？',
-    para: '请写明您的情况、正在比较的国家，以及尚未厘清的问题。回复将逐项对应：公开资料对该国的规定，与进入下一步前需要确认的事项。',
-    link: { label: '信息使用说明', href: '/privacy' },
+    heading: '免费方案评估与报价审核',
+    para: '不确定哪个国家适合自己的家庭情况与预算，或者手里已经拿到机构报价单想查隐形坑？把您的情况写在右侧，独立顾问会在 1 至 2 个工作日内免费逐项梳理。未经您同意绝不转介，需要对接合作机构时也绝不加价。',
+    link: { label: '了解商业披露与信息使用说明', href: '/about#funding' },
   },
 };
 
-/*
- * Three terms, one commitment each, ordered the way a reader about to type personal details asks
- * the questions: where does this go, what am I committing to, how fast is the answer. The labels
- * are noun phrases and the bodies stop after one sentence — a second clause only invites the
- * reader to audit the wording instead of the promise.
- */
 export const HOME_BAND_TRUST: { icon: IconName; label: Bilingual; body: Bilingual }[] = [
   {
     icon: 'lock',
-    label: { en: 'What you send', zh: '您填写的内容' },
+    label: { en: 'No sharing without consent', zh: '未经同意绝不转介' },
     body: {
-      en: 'It is used to answer your question. The privacy page covers the rest.',
-      zh: '仅用于答复您的咨询，其余说明见隐私政策。',
+      en: 'Your details stay with our advisor and are never sent to any clinic or agency unless you ask for an introduction.',
+      zh: '您的联系方式仅用于答复您，除非您主动要求，否则绝不转给任何诊所或机构。',
     },
   },
   {
     icon: 'check',
-    label: { en: 'No obligation', zh: '无需承诺' },
+    label: { en: 'Free review, no markup', zh: '免费初筛与审报价' },
     body: {
-      en: 'Sending the form commits you to nothing and costs nothing.',
-      zh: '提交表单不构成任何约定，也不产生费用。',
+      en: 'Initial destination and quote reviews cost nothing and carry no obligation to sign with anyone.',
+      zh: '初步方案评估与报价查漏完全免费，不构成任何签约义务。',
     },
   },
   {
     icon: 'clock',
-    label: { en: 'Reply within 1 to 2 working days', zh: '通常于 1 至 2 个工作日内回复' },
+    label: { en: 'Reply in 1 to 2 working days', zh: '1 至 2 个工作日内回复' },
     body: {
-      en: 'The advisor handling your question writes back.',
-      zh: '由负责您这个问题的顾问本人回复。',
+      en: 'An independent advisor familiar with cross-border rules and quote structures writes back directly.',
+      zh: '由熟悉各国法律与报价结构的独立顾问本人逐项回复。',
     },
   },
 ];

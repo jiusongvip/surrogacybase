@@ -22,6 +22,9 @@ export type AboutPage = {
   body: [string, string];
   whoHeading: string;
   whoBody: string;
+  fundingHeading: string;
+  fundingBody: [string, string];
+  fundingLink: string;
   reviewHeading: string;
   reviewBody: string;
   reviewerReviewed: string;
@@ -37,7 +40,7 @@ export const ABOUT_PAGE: Record<Lang, AboutPage> = {
     title: 'About',
     titleTag: 'About the site and how its claims are checked',
     description:
-      'Who writes and reviews SurrogacyBase, how each claim is sourced and dated, what the editorial policy covers, and what happens when you send a correction.',
+      'Who writes and reviews SurrogacyBase, how we check claims, how our free plan reviews and partner referrals work, and how to send a correction.',
     h1: 'About {name}',
     tagline: SITE.tagline,
     body: [
@@ -47,6 +50,12 @@ export const ABOUT_PAGE: Record<Lang, AboutPage> = {
     whoHeading: 'Who is behind it',
     whoBody:
       "These pages are written and maintained by the {team}, and the clinical review named in the byline is done by the {board}. Neither is a registered entity: no company name and no place of registration is claimed behind them, and none is published here.",
+    fundingHeading: 'How we help and how we are funded',
+    fundingBody: [
+      'All guides, country records, comparison tools, and initial plan or agency-quote reviews on this site are free. You can use the tools and ask an advisor to review your shortlist or spot missing costs in a quote without paying us or committing to any provider.',
+      'Only if you choose to ask for an introduction to a vetted partner clinic or agency do we share your details with your permission. In that case we may receive a referral fee from the partner, which never increases your quote and never buys placement or edits in our research.',
+    ],
+    fundingLink: 'Read our full editorial and commercial disclosure',
     reviewHeading: 'Clinical review',
     reviewBody:
       "Reviewing a page means checking each clinical claim against the source cited beside it and the limits that source states. The board carries that review, and it is not a sign-off on any reader's own situation. What is listed below is the credit list as it actually stands today: the board named collectively, with a link to its own review process. An individually named reviewer appears only after a completed review cycle and their agreement to be credited, with a link to that person's own public credential.",
@@ -61,28 +70,34 @@ export const ABOUT_PAGE: Record<Lang, AboutPage> = {
   },
   zh: {
     title: '关于我们',
-    titleTag: '关于本站：内容如何撰写与核实',
+    titleTag: '关于本站：核查标准与商业披露',
     description:
-      'SurrogacyBase 由谁撰写和维护、每条说法的来源与日期如何记录，以及您发来更正之后会发生什么。',
+      '了解 SurrogacyBase 的内容核查标准、免费方案评估与报价审核如何运作、我们的商业模式披露，以及如何提交更正。',
     h1: '关于 {name}',
     tagline: SITE.taglineZh,
     body: [
-      '关于代孕的搜索，返回的结果大多出自出售这项服务的一方之手。信息来源和销售来源不应当是同一种声音。所以决定内容能否出现在这里的只有一条规则：一条说法靠写明它来自哪里取得发表资格。',
-      '我们发布什么，受限于我们能够核实什么。当一条规则仅有的说法来自服务方自己的宣传材料时，页面会这样写明，或者干脆还不存在。这条标准的完整写法在编辑方针上。',
+      '搜索代孕相关问题时，大多数结果都来自出售这项服务的商业机构。信息参考与商业推销不应当混为一谈，因此本站只有一条基本原则：每一条事实性结论都必须标明出处和核查日期。',
+      '我们只发布能够核实的内容。如果某项规定目前只能从服务方的宣传材料中看到，页面会如实注明，或者暂不发布。完整的核查规则请参阅编辑方针。',
     ],
     whoHeading: '背后是谁',
     whoBody:
-      '这些页面由 {team} 编写与维护，署名中的临床审阅由 {board} 完成。此二者均非注册主体：本站不宣称其背后存在任何公司名称或注册地，亦未公布过此类信息。',
+      '本站内容由 {team} 编写与维护，临床相关表述由 {board} 审阅。出于隐私与独立运作考量，本站不以特定注册公司名义对外背书，也未公开注册实体或办公地址。',
+    fundingHeading: '我们如何提供帮助与商业披露',
+    fundingBody: [
+      '本站所有公开指南、各国法律记录、对比工具，以及初步的方案评估和机构报价单审核均免费提供。您可以先核对国家规则或拆解报价单，再请独立顾问免费把关，过程中不向您收费，也不需要您做出任何签约承诺。',
+      '未经您的明确同意，我们绝不会把您的联系方式转给任何诊所或机构。只有当您在评估后主动希望我们匹配并对接合规的合作诊所或机构时，我们才会在您授权的范围内进行转介，并可能向合作方收取转介费。这一安排不会增加您的机构报价，任何机构也不能付费购买排名或修改本站的研究结论。',
+    ],
+    fundingLink: '查看完整的编辑方针与商业披露',
     reviewHeading: '临床审阅',
     reviewBody:
-      '此处的审阅，指将每一条临床说法对照其旁侧引用的来源，以及来源自身写明的限度。此项工作由委员会承担，其并非为任何读者自身处境背书。下文所列即此刻完整的署名名单：以集体名义列出的委员会，链接指向它自己的审阅流程。具名的个人审阅人只会在完成一轮审阅并同意署名之后加入，届时附上的是那位审阅人自己的公开资历链接。',
+      '这里的审阅，是指将每一条临床相关表述与旁侧引用的原始文献逐一核对，并标明来源本身的适用范围。这项工作由委员会集体承担，并不构成对任何个人医疗方案的背书。下方为当前的完整审阅署名；具名个人审阅人仅在完成审阅并同意公开资历链接后才会列出。',
     reviewerReviewed: '编辑方针最近修订于 {date}。',
     casesHeading: '读者案例',
     casesBody:
-      '读者案例只在取得书面同意、并移除姓名与可识别细节之后发表。不会把几位读者拼成一个故事；每一个发表的案例都链接到它所依据的页面，让推理可以被核对。',
+      '读者案例只有在取得本人书面同意，并移除姓名及一切可识别身份的细节后才会发布。我们绝不拼接虚构故事，每个公开案例都会附上所依据的资料链接，方便您自行核对。',
     caseConsent: '同意记录于 {date}。',
-    correctionsHeading: '更正',
+    correctionsHeading: '内容更正与联系',
     correctionsBody:
-      '若某页面上的来源已不再支持其旁侧的说法，即为一个值得记录的缺陷：页面地址、该条说法，以及来源现在的实际表述。处理方式二选一：改正该说法，或在核查完成前将其从页面撤下。请发送至 {email}；关于本站本身、以及关于本站存有您的哪些信息的请求，亦走同一地址。',
+      '如果您发现页面上的某个来源已不再支持对应结论，欢迎把页面地址、对应句子以及来源的最新表述发给我们。我们会第一时间修正，或在复核期间暂时撤下该表述。请致信 {email}；关于本站运作或删除您所留咨询信息的请求，也请发至同一邮箱。',
   },
 };

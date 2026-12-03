@@ -243,11 +243,17 @@ function dimensionText(row: CompareRow, dim: CompareDimension): string {
   </section>
 
   <section class="mt-8 flex flex-wrap items-start justify-between gap-4 border-t border-line pt-6" data-download>
-    <p class="max-w-[64ch] text-[14px] leading-relaxed text-muted">{copy.downloadNote}</p>
-    <button type="button" class="btn-primary" data-action="download">
-      <Icon name="download" size={16} />
-      {copy.download}
-    </button>
+    <p class="max-w-[54ch] text-[14px] leading-relaxed text-muted">{copy.downloadNote}</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <button type="button" class="btn-primary text-sm" data-action="review">
+        {copy.reviewCta}
+        <Icon name="arrow-right" size={16} />
+      </button>
+      <button type="button" class="btn-ghost text-sm" data-action="download">
+        <Icon name="download" size={16} />
+        {copy.download}
+      </button>
+    </div>
   </section>
 </div>
 
@@ -352,6 +358,26 @@ function dimensionText(row: CompareRow, dim: CompareDimension): string {
       if (action === 'clear') {
         for (const pick of picks) pick.checked = false;
         render();
+      }
+      if (action === 'review') {
+        const names = cards
+          .filter((item) => !item.hidden)
+          .map((item) => text(item.querySelector('h3')))
+          .filter(Boolean);
+        const prefill =
+          names.length > 0
+            ? T.reviewPrefillTemplate.replace('{countries}', names.join(T.reviewListJoin))
+            : T.reviewEmptyPrefill;
+        window.dispatchEvent(
+          new CustomEvent('surrogacybase:open-enquiry', {
+            detail: {
+              intent: 'plan_review',
+              prefill,
+              sourceButton: 'tool-destination-comparison',
+              opener: target.closest<HTMLElement>('[data-action]'),
+            },
+          }),
+        );
       }
       if (action === 'download') {
         const blob = new Blob([asMarkdown()], { type: 'text/markdown' });

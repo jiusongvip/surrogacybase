@@ -75,6 +75,29 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
 >
   <div data-form-body>
     <div class="grid gap-5">
+      <fieldset class="min-w-0">
+        <legend class="field-label">
+          {copy.intentLabel}
+          <span class="font-normal text-muted">{copy.intentHint}</span>
+        </legend>
+        <div class="mt-2 flex flex-wrap gap-2">
+          {
+            copy.intents.map((item) => (
+              <label class="inline-flex cursor-pointer items-center rounded-(--radius-btn) border border-line-control bg-surface px-3 py-1.5 text-[13px] text-muted transition-colors duration-(--dur) hover:border-line-strong hover:text-text has-[:checked]:border-accent has-[:checked]:bg-accent-tint has-[:checked]:text-accent">
+                <input
+                  class="sr-only"
+                  type="radio"
+                  name={`${idPrefix}-intent`}
+                  data-field="intent"
+                  value={item.value}
+                />
+                <span>{item.label}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
       {/* The dial picker is narrow and the number takes the rest of the row. The script sets the
         * code from the browser's region before the reader touches it, so a reader in Hong Kong is
         * not asked to change +86 by hand. */}
@@ -248,12 +271,26 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
 
       <div>
         <label class="field-label" for={`${idPrefix}-message`}>{copy.messageLabel}</label>
+        <div
+          class="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-(--radius) border border-accent/25 bg-accent-tint px-3 py-2 text-[12.5px] leading-relaxed text-text"
+          data-prefill-banner
+          hidden
+        >
+          <span>{copy.prefillNotice}</span>
+          <button
+            type="button"
+            class="shrink-0 text-accent underline underline-offset-2 hover:text-brand-fg"
+            data-action="clear-prefill"
+          >
+            {copy.clearPrefill}
+          </button>
+        </div>
         <textarea
           class="field-input mt-1.5 min-h-[112px]"
           id={`${idPrefix}-message`}
           data-field="message"
           rows="4"
-          maxlength="1200"
+          maxlength="2000"
           placeholder={copy.messagePlaceholder}></textarea>
       </div>
 
@@ -340,7 +377,7 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
   import type { ConsultChrome } from '@/data/intake';
   import { DIAL_OPTIONS, type DialOption } from '@/lib/dial-codes';
 
-  const FIELD_NAMES = ['name', 'dial', 'phone', 'platform', 'handle', 'message'] as const;
+  const FIELD_NAMES = ['intent', 'name', 'dial', 'phone', 'platform', 'handle', 'message'] as const;
   type FieldName = (typeof FIELD_NAMES)[number];
   type Fields = Record<FieldName, string>;
   /** The draft plus the country the reader picked, which a shared code cannot carry on its own. */
@@ -395,12 +432,15 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
     const T = JSON.parse(root.dataset.copy!) as Chrome;
     const inbox = root.getAttribute('data-consult') ?? '';
     const endpoint = root.dataset.endpoint ?? '';
-    const sourceButton = root.dataset.source ?? '';
+    const defaultSourceButton = root.dataset.source ?? '';
+    let activeSourceButton = defaultSourceButton;
+    let lastPrefill = '';
     const status = root.querySelector<HTMLElement>('[data-status]')!;
     const body = root.querySelector<HTMLElement>('[data-form-body]')!;
     const success = root.querySelector<HTMLElement>('[data-success]')!;
     const preview = root.querySelector<HTMLPreElement>('[data-preview]')!;
     const result = root.querySelector<HTMLElement>('[data-result]')!;
+    const prefillBanner = root.querySelector<HTMLElement>('[data-prefill-banner]');
     const send = root.querySelector<HTMLAnchorElement>('[data-send]');
     const consent = root.querySelector<HTMLInputElement>('[data-consent]')!;
     const website = root.querySelector<HTMLInputElement>('[data-field="website"]')!;
@@ -411,13 +451,16 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
     const box = (name: FieldName) =>
       root.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(`[data-field="${name}"]`);
 
-    /** The channel is a radio group: its value is whichever one is checked, never the first. */
+    /** The channel and intent are radio groups: their value is whichever one is checked. */
     let radios = Array.from(root.querySelectorAll<HTMLInputElement>('input[data-field="platform"]'));
+    const intentRadios = Array.from(root.querySelectorAll<HTMLInputElement>('input[data-field="intent"]'));
     const handle = root.querySelector<HTMLInputElement>('[data-field="handle"]')!;
     const checkedChannel = () =>
       root.querySelector<HTMLInputElement>('input[data-field="platform"]:checked')?.value ?? '';
+    const checkedIntent = () =>
+      root.querySelector<HTMLInputElement>('input[data-field="intent"]:checked')?.value ?? '';
 
-    const EMPTY: Fields = { name: '', dial: '', phone: '', platform: '', handle: '', message: '' };
+    const EMPTY: Fields = { intent: '', name: '', dial: '', phone: '', platform: '', handle: '', message: '' };
 
     /** The dial code is part of the number everywhere it is stored or shown. */
     const fullPhone = (v: Fields) => `${v.dial} ${v.phone}`.trim();
@@ -425,10 +468,11 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
     const read = (): Fields => {
       const out = { ...EMPTY };
       for (const name of FIELD_NAMES) {
-        if (name === 'platform') continue;
+        if (name === 'platform' || name === 'intent') continue;
         out[name] = box(name)?.value ?? '';
       }
       out.platform = checkedChannel();
+      out.intent = checkedIntent();
       return out;
     };
 
@@ -439,6 +483,10 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
     /** One text for every exit: the preview, the mail body, the clipboard and the file. */
     function compose(v: Fields): string {
       const lines: string[] = [];
+      if (v.intent) {
+        const option = T.intents.find((o) => o.value === v.intent);
+        lines.push(fill(T.lineIntent, { value: option?.label ?? v.intent }));
+      }
       if (v.name.trim()) lines.push(fill(T.lineName, { value: v.name.trim() }));
       if (v.phone.trim()) lines.push(fill(T.linePhone, { value: fullPhone(v) }));
       if (v.platform) {
@@ -765,6 +813,8 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
 
     function showSuccess() {
       save(null);
+      if (prefillBanner) prefillBanner.hidden = true;
+      lastPrefill = '';
       body.hidden = true;
       success.hidden = false;
       if (ownerCanFocus()) success.focus();
@@ -778,7 +828,7 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
 
     function reset() {
       for (const name of FIELD_NAMES) {
-        if (name === 'dial') continue;
+        if (name === 'dial' || name === 'platform' || name === 'intent') continue;
         const el = box(name);
         if (el) el.value = '';
       }
@@ -786,6 +836,10 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
       dialChosen = false;
       paintDial(guess?.code ?? dialFallback.code, guess?.dial ?? dialFallback.dial);
       for (const radio of radios) radio.checked = false;
+      for (const radio of intentRadios) radio.checked = false;
+      if (prefillBanner) prefillBanner.hidden = true;
+      lastPrefill = '';
+      activeSourceButton = defaultSourceButton;
       repaintHandleHint();
       consent.checked = false;
       clearErrors();
@@ -853,17 +907,45 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
     window.addEventListener(SYNC, (event) => {
       const { dialCode: picked, ...v } = (event as CustomEvent<Draft>).detail;
       for (const name of FIELD_NAMES) {
-        if (name === 'platform') continue;
+        if (name === 'platform' || name === 'intent') continue;
         const el = box(name);
         if (el && el.value !== v[name] && document.activeElement !== el) el.value = v[name];
       }
       for (const radio of radios) radio.checked = radio.value === v.platform;
+      for (const radio of intentRadios) radio.checked = radio.value === v.intent;
       paintDialByValue(v.dial, picked);
       repaintHandleHint();
       repaint();
     });
 
     window.addEventListener(SENT, () => showSuccess());
+
+    root.addEventListener('surrogacybase:prefill-enquiry', (event) => {
+      const detail = (event as CustomEvent<{ intent?: string; prefill?: string; sourceButton?: string }>).detail ?? {};
+      if (detail.sourceButton) activeSourceButton = detail.sourceButton;
+      if (detail.intent) {
+        for (const radio of intentRadios) radio.checked = radio.value === detail.intent;
+      }
+      const messageEl = box('message') as HTMLTextAreaElement | null;
+      const incoming = (detail.prefill ?? '').trim().slice(0, 1900);
+      if (messageEl && incoming) {
+        const current = messageEl.value.trim();
+        if (!current || current === lastPrefill) {
+          messageEl.value = incoming;
+        } else if (!current.includes(incoming)) {
+          messageEl.value = `${current}\n\n${incoming}`.slice(0, 2000);
+        }
+        lastPrefill = incoming;
+        if (prefillBanner) prefillBanner.hidden = false;
+      }
+      if (!success.hidden) {
+        success.hidden = true;
+        body.hidden = false;
+      }
+      save(draftNow());
+      repaint();
+      announce();
+    });
 
     function announce() {
       window.dispatchEvent(new CustomEvent(SYNC, { detail: draftNow() }));
@@ -905,7 +987,7 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
               sourcePage: window.location.pathname,
               sourceTitle: document.title,
               language: document.documentElement.lang,
-              sourceButton,
+              sourceButton: activeSourceButton,
               utm,
             }),
           });
@@ -949,6 +1031,23 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
         return;
       }
 
+      if (action === 'clear-prefill') {
+        const messageEl = box('message') as HTMLTextAreaElement | null;
+        if (messageEl) {
+          if (lastPrefill && messageEl.value.includes(lastPrefill)) {
+            messageEl.value = messageEl.value.replace(lastPrefill, '').trim();
+          } else {
+            messageEl.value = '';
+          }
+        }
+        lastPrefill = '';
+        if (prefillBanner) prefillBanner.hidden = true;
+        save(draftNow());
+        repaint();
+        announce();
+        return;
+      }
+
       if (action === 'again') {
         reset();
         return;
@@ -982,11 +1081,12 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
     const saved = load();
     if (saved) {
       for (const name of FIELD_NAMES) {
-        if (name === 'platform') continue;
+        if (name === 'platform' || name === 'intent') continue;
         const el = box(name);
         if (el) el.value = saved[name];
       }
       for (const radio of radios) radio.checked = radio.value === saved.platform;
+      for (const radio of intentRadios) radio.checked = radio.value === saved.intent;
       paintDialByValue(saved.dial, saved.dialCode);
       /* A draft that names its country was chosen by the reader. One that only carries a code was
        * written by a guess, so the network is still allowed to correct it. */

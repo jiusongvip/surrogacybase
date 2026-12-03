@@ -58,6 +58,20 @@ const jsonLd = [
       <p class="mt-3 text-[16px] leading-relaxed text-muted">{fill(copy.whoBody, { team: SITE.team, board: SITE.board })}</p>
     </section>
 
+    <section class="mt-12 border-t border-line pt-8" id="funding">
+      <h2 class="text-[22px]">{copy.fundingHeading}</h2>
+      {
+        copy.fundingBody.map((paragraph) => (
+          <p class="mt-3 text-[16px] leading-relaxed text-muted">{paragraph}</p>
+        ))
+      }
+      <p class="mt-4 text-[15px]">
+        <a class="text-accent underline" href={localizedPath(lang, '/editorial-policy')}>
+          {copy.fundingLink}
+        </a>
+      </p>
+    </section>
+
     <section class="mt-12 border-t border-line pt-8" id="review">
       <h2 class="text-[22px]">{copy.reviewHeading}</h2>
       <p class="mt-3 text-[16px] leading-relaxed text-muted">{fill(copy.reviewBody, { board: SITE.board })}</p>

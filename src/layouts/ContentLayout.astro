@@ -245,7 +245,12 @@ if (d.faq && d.faq.length > 0) {
     </div>
 
     <section class="mt-16">
-      <NextStep secondaryHref={localizedPath(lang, next.href)} secondaryLabel={next.label} />
+      <NextStep
+        secondaryHref={localizedPath(lang, next.href)}
+        secondaryLabel={next.label}
+        intent={d.category === 'cost' ? 'quote_audit' : 'plan_review'}
+        sourceButton={`guide-${d.category}`}
+      />
     </section>
   </article>
 </PageLayout>

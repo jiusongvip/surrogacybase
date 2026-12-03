@@ -22,22 +22,22 @@ export type NextStepCopy = {
 
 export const NEXT_STEP: Record<Lang, NextStepCopy> = {
   en: {
-    eyebrow: 'Your own situation',
-    heading: 'Have a consultant work through it with you',
+    eyebrow: 'Free independent review',
+    heading: 'Want an advisor to review your plan or quote?',
     body:
-      'Tell us about your situation. A consultant on the editorial team replies within 1 to 2 working days, and nothing you send goes to a clinic or agency.',
-    primary: 'Talk to an advisor',
+      'Tell us your family situation, target countries, or share an agency quote you want checked for hidden costs. An independent advisor replies within 1 to 2 working days, and nothing is shared with any clinic or agency without your permission.',
+    primary: 'Get a free plan review',
     costGuide: 'Read the cost guide',
     destinations: 'Compare destinations',
   },
   zh: {
-    eyebrow: '您的具体情况',
-    heading: '由顾问为您逐项梳理',
+    eyebrow: '免费独立把关',
+    heading: '不确定怎么选，或手里已有机构报价单？',
     body:
-      '请说明您的具体情况。编辑团队顾问将于 1 至 2 个工作日内答复，您发送的内容不会转达至诊所或机构。',
-    primary: '找顾问聊聊',
+      '告诉我们您正在考虑的国家、预算，或把机构报价单发来免费查隐形坑。独立顾问会在 1 至 2 个工作日内逐项回复，未经您明确同意绝不转给任何诊所或机构。',
+    primary: '免费评估方案',
     costGuide: '阅读费用指南',
-    destinations: '对比目的地记录',
+    destinations: '并排对比国家',
   },
 };
 

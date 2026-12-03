@@ -77,12 +77,13 @@ const orgLd = {
   alternateName: SITE.name,
   url: `${Astro.site!.origin}/`,
   logo: `${Astro.site!.origin}/logo.png`,
-  description: SITE.description,
+  description: UI[lang].siteDescription,
   publishingPrinciples: absoluteFromPath(Astro.site, localizedPath(lang, '/editorial-policy')),
   contactPoint: {
     '@type': 'ContactPoint',
-    contactType: 'editorial corrections and privacy requests',
+    contactType: 'independent plan review, editorial corrections and privacy requests',
     email: SITE.contactEmail,
+    availableLanguage: ['en', 'zh-Hans'],
     url: `${absoluteFromPath(Astro.site, localizedPath(lang, '/about'))}#contact`,
   },
 };

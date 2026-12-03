@@ -512,6 +512,13 @@ if (faqs.length > 0) {
       <NextStep
         secondaryHref={localizedPath(lang, '/guides/surrogacy-cost')}
         secondaryLabel={NEXT_STEP[lang].costGuide}
+        intent="plan_review"
+        sourceButton={`dest-${d.code}`}
+        prefill={
+          lang === 'zh'
+            ? `我正在了解${d.name}的代孕规则，希望能免费评估是否适合我的家庭情况与预算。`
+            : `I am reviewing surrogacy rules for ${d.name} and would like a free review of whether it fits my situation and budget.`
+        }
       />
     </section>
   </article>

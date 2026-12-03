@@ -135,72 +135,72 @@ export const TOOLS_INDEX_PAGE: Record<Lang, ToolsIndexPage> = {
     notLive: 'This tool is not ready yet. Its link will appear here when it is.',
   },
   zh: {
-    title: '工具',
-    titleTag: '代孕工具：比较报价、费用与目的地',
-    label: '工具',
+    title: '实用工具',
+    titleTag: '代孕决策工具：对比报价、费用与目的地',
+    label: '实用工具',
     description:
-      '供意向父母使用的工具：并列对比目的地记录、对比两份机构报价、查阅已公布的费用数据、逐题研究目的地、以书面形式向机构提出问题。',
-    purpose: '本页用途：对比目的地与报价、查阅已公布的费用数据，并将结果整理为一份可提交律师或机构的文件。',
-    intro: '指南阐释一项决定；工具则作用于您既有的文件：一份已收到的报价、两处待取舍的目的地、一批机构尚未书面答复的问题。',
+      '为准父母准备的免费核查工具：并排对比各国规则、拆解两份机构报价单、查看公开费用数据，以及下载签约前的书面提问清单。',
+    purpose: '这里能帮你做的事：对比候选国家、拆解机构报价单找隐形坑，完成后可下载留存，或直接发给独立顾问免费复核。',
+    intro: '指南帮您看懂底层规则，工具用来核对手头拿到的真实材料：一份机构报价单、两三个犹豫中的国家，或还没得到书面答复的关键问题。',
     countOne: '1 个工具可直接使用',
-    countMany: '{n} 个工具可直接使用',
-    localNote: '无须账户，您填入的内容亦不会离开本机浏览器。两个对比工具于关闭标签页后不再保留数据；其余内容仅在您下载时以文件形式离开浏览器。',
-    fitHeading: '各工具之间的衔接方式',
-    fitIntro: '上述工具均不代您作出决定，仅将一项决定由阅读推进至一次咨询。',
+    countMany: '{n} 个免费工具可直接使用',
+    localNote: '无需注册登录，您填写的内容默认只保存在本机浏览器中。除非您主动下载，或点击一键提交给独立顾问免费复核，否则不会上传任何数据。',
+    fitHeading: '怎么搭配使用这些工具',
+    fitIntro: '工具不替您做决定，但能帮您把模糊的担心变成清晰的核对清单。',
     fitSteps: [
       {
-        title: '先行阅读其背后的指南',
-        body: '您无法对应的术语，通常已在该工具所属指南中作出定义。',
+        title: '先读对应的指南',
+        body: '遇到看不懂的费用名目或法律条款，可以先在对应的避坑指南里查清含义。',
       },
       {
-        title: '以您自身的材料填写',
-        body: '各空格填入的是您的材料：同一组条目，两个家庭所填内容往往差异显著。',
+        title: '填入您手头的真实信息',
+        body: '把您正在考虑的国家或收到的报价单逐项填进去，漏项和风险点会自动浮出水面。',
       },
       {
-        title: '将文件带入沟通',
-        body: '下载后携往律师、诊所或机构，即可在沟通中持有一张可当场逐条对照的表格。',
+        title: '下载或请顾问免费复核',
+        body: '既可以下载文档带去问律师或机构，也可以一键发给我们的独立顾问免费帮忙把关。',
       },
     ],
-    leavesHeading: '您可取得的结果',
+    leavesHeading: '用完后您会得到什么',
     leaves: [
       {
-        title: '并列呈现的候选名单',
-        body: '三处目的地回答同一组问题，顺序亦相同；与所述情况不符的那一列会自行显现。',
+        title: '一张并排对照的国家名单',
+        body: '把两三个候选国家放在同一组法律和费用问题下对比，不符合条件的国家一眼筛掉。',
       },
       {
-        title: '两份报价，对应同样的条目',
-        body: '两项合计之间的差额，以及旁侧尚无数字的条目。',
+        title: '一份拆清隐形坑的报价单',
+        body: '看清两份报价的总额差在哪里，以及对方故意没写进总价的待核实项目。',
       },
       {
-        title: '一份由您自行填写的文件',
-        body: '填写至何行，其余即为尚未获得答复者。',
+        title: '一份可反复核对的书面清单',
+        body: '哪些问题已经得到机构书面确认、哪些还在含糊其辞，进度一目了然。',
       },
       {
-        title: '附有来源与年份标注的费用数据',
-        body: '同一费用条目于不同国家、不同年份的数字并列呈现。',
+        title: '带年份与出处的公开费用参考',
+        body: '横向查看不同国家同类费用的公开数据，判断手头报价是否偏离正常区间。',
       },
     ],
-    beforeHeading: '开始之前',
+    beforeHeading: '使用前的小建议',
     before: [
       {
-        title: '依据文件，而非记忆',
-        body: '应录入报价所载数字，而非通话中记下的总额；须核查者为其措辞。',
+        title: '以书面报价为准，不要凭记忆填',
+        body: '请照着机构发来的正式报价文件逐行填写，不要只填电话或微信里口头说的打包价。',
       },
       {
-        title: '先记录原文表述，再记录您的理解',
-        body: '应先录入对方的原始表述；对方措辞与您理解之间的差距，即为应予提出的问题。',
+        title: '先记录原文，再核对边界',
+        body: '把对方的原话记下来，原文表述和您理解之间的落差，往往就是最容易产生额外收费的地方。',
       },
       {
-        title: '记录姓名与日期',
-        body: '无法追溯答复人与日期的答复，仅为一项说法，而非事实。',
+        title: '保留答复人和日期',
+        body: '关键承诺尽量通过邮件或文字留痕，记下对方姓名和日期，后续签约时更有底气。',
       },
     ],
-    guidesHeading: '这些工具背后的指南',
-    guidesIntro: '五个工具背后为三篇指南，每篇就其对应的决定自起点至终点完整论述。',
-    allGuides: '全部指南',
+    guidesHeading: '搭配阅读的核心指南',
+    guidesIntro: '这 5 个工具背后对应着 3 篇最常被问到的核心指南，建议配合阅读。',
+    allGuides: '查看全部指南',
     building: '即将上线',
     open: '打开工具',
-    notLive: '该工具尚在准备之中，上线后链接将呈现于此。',
+    notLive: '该工具正在筹备中，上线后会在此开放入口。',
   },
 };
 
@@ -221,6 +221,12 @@ export type QuoteChrome = {
   currencyNote: string;
   currencies: string[];
   download: string;
+  reviewCta: string;
+  reviewNote: string;
+  reviewHeading: string;
+  reviewEmptyPrefill: string;
+  reviewMissingLabel: string;
+  reviewExcludedLabel: string;
   reset: string;
   /** Explains that typing an amount includes the line, and what a blank line means. */
   statusHint: string;
@@ -264,11 +270,17 @@ export type QuoteChrome = {
 export const QUOTE_CHROME: Record<Lang, QuoteChrome> = {
   en: {
     stays:
-      'Nothing here is collected: no account, no upload, and nothing kept after this tab closes. The download saves the table as a file you can keep; that file is the only copy.',
+      'Your entries stay in your browser while you work. Nothing is uploaded unless you explicitly choose to send a summary to an advisor for review.',
     currency: 'Currency',
     currencyNote: 'One currency for every quote. Convert a quote stated in another before you enter it, so the totals stay comparable.',
     currencies: ['USD', 'EUR', 'GBP', 'AUD', 'CAD', 'THB', 'INR', 'UAH', 'COP'],
     download: 'Download this table',
+    reviewCta: 'Request a free quote review',
+    reviewNote: 'Want an independent advisor to spot missing fees or unusual items in this quote? Send your summary directly to the review form.',
+    reviewHeading: 'Quote comparison summary',
+    reviewEmptyPrefill: 'I have an agency surrogacy quote and would like an independent advisor to check it for missing or hidden costs.',
+    reviewMissingLabel: 'To check / not listed',
+    reviewExcludedLabel: 'Marked not included',
     reset: 'Clear the amounts',
     statusHint:
       'Type an amount and that line counts as included in the total. Choose Not included where the quote excludes a line. Leave the amount blank where the quote does not mention it.',
@@ -316,13 +328,19 @@ export const QUOTE_CHROME: Record<Lang, QuoteChrome> = {
   },
   zh: {
     stays:
-      '此处不收集任何信息：无须账户、不会上传，关闭本标签页后亦不保留任何内容。下载会将本表保存为一份可供您留存的文档，该文件即为唯一副本。',
+      '您填写的金额默认只保留在当前浏览器中，关闭即清除。只有当您主动下载，或点击下方按钮提交给独立顾问免费审核时，摘要才会发出。',
     currency: '货币',
-    currencyNote: '每份报价均须使用同一种货币。若报价以其他货币开列，请先换算再行录入，合计方具可比性。',
+    currencyNote: '对比两份报价时请统一换算为同一种货币，合计金额才具备可比性。',
     currencies: ['USD', 'EUR', 'GBP', 'AUD', 'CAD', 'THB', 'INR', 'UAH', 'COP'],
-    download: '下载这张表格',
+    download: '下载对比表格',
+    reviewCta: '请独立顾问免费审核这份报价',
+    reviewNote: '不确定报价里有哪些隐形收费或漏列项？点击即可把当前对比摘要带入表单，由独立顾问免费帮您复核。',
+    reviewHeading: '机构报价对比摘要',
+    reviewEmptyPrefill: '我手里有一份代孕机构报价单，希望请独立顾问免费帮我核查有没有遗漏项或隐形收费。',
+    reviewMissingLabel: '待核查/未提及',
+    reviewExcludedLabel: '明确不含',
     reset: '清空金额',
-    statusHint: '填入金额后，该项即视为包含并计入合计。报价明确排除的，请改选不包含；报价未予提及的，金额留空即可。',
+    statusHint: '填入金额后该项会自动计入合计；报价明确写着不含的请选「不包含」；报价单根本没提到的项目金额留空即可。',
     addPlan: '添加第二份报价',
     removePlan: '移除报价 B',
     progress: '已填 {done}/{total} 项',
