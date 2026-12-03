@@ -75,7 +75,7 @@ export async function buildLlmsTxt(site: URL, lang: Lang) {
         lang,
         `/destinations/${j.data.code}`,
         fill(copy.pages.jurisdiction.title, { name: j.data.name }),
-        fill(copy.pages.jurisdiction.description, { name: j.data.name, region: j.data.region }),
+        j.data.metaDescription ?? fill(copy.pages.jurisdiction.description, { name: j.data.name, region: j.data.region }),
       ),
     ),
     '',

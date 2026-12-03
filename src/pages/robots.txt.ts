@@ -13,6 +13,7 @@ export function GET(context: APIContext) {
   const body = [
     'User-agent: *',
     'Allow: /',
+    'Disallow: /cdn-cgi/',
     '',
     `Sitemap: ${origin}/sitemap-index.xml`,
     '',

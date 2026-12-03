@@ -8,12 +8,19 @@ topic: process
 featured: true
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-19"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-10-14"
 jurisdictions: ["us", "gb", "ca"]
 evidence: verified
 relatedTools: ["tools/destination-research-checklist", "tools/agency-question-checklist"]
-related: ["guides/surrogacy-cost", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-legal-considerations", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-law-questions-by-destination"]
+related: ["guides/surrogacy-cost", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-legal-considerations", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-law-questions-by-destination", "guides/surrogacy-clinic-vs-agency", "guides/surrogacy-success-rates-40177-transfers", "guides/bringing-your-child-home"]
+faq:
+  - question: "完整走完一次妊娠代孕流程通常需要多长时间？"
+    answer: "从确定法律路径、建档促排或准备胚胎、代孕者筛查与签约，到妊娠分娩及产后亲权与护照办理，通常需要14至24个月。耗时最易延长的环节是代孕者匹配、诊所医学审批以及产后领事制证。"
+  - question: "代孕合同应该在流程中的哪一步签署？"
+    answer: "依据FIGO立场声明和AAARA实务规范，应先完成医疗与心理筛查，再由分别代表意向父母与代孕者的独立律师审阅并签署书面协议，随后才注资托管并启动移植前用药。"
+  - question: "为什么建议先在诊所完成体检和胚胎准备，再签机构合同？"
+    answer: "精卵检查、促排与胚胎培养本身常需2至4个月。先在诊所确认可用胚胎情况，能避免在医疗可行性尚未明朗前就把资金锁定在机构服务期内。"
 sources:
   - label: "FIGO 关于代孕的立场声明"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12553094/"

@@ -1,18 +1,27 @@
 ---
 title: "UK Parental Order: The Six-Month Deadline and Who It Hits"
 titleTag: "UK Parental Order: The Six-Month Limit"
-description: "What the six month deadline, the genetic link, the residence rule and consent from the carrier mean under United Kingdom law. Miss one and the order fails."
+description: "What the six-month deadline, genetic link, domicile rule, and carrier consent mean for intended parents under United Kingdom law. Miss one and the order fails."
 type: guide
 category: process
 topic: process
 published: true
 publishedOn: "2026-10-15"
-updatedOn: "2026-10-15"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-15"
 jurisdictions: ["gb"]
 evidence: verified
 relatedTools: ["tools/agency-question-checklist", "tools/destination-research-checklist"]
-related: ["guides/surrogacy-legal-considerations", "guides/surrogacy-process", "guides/surrogacy-law-questions-by-destination"]
+related: ["guides/surrogacy-legal-considerations", "guides/surrogacy-process", "guides/surrogacy-law-questions-by-destination", "guides/bringing-your-child-home", "guides/birth-certificate-after-surrogacy-abroad"]
+faq:
+  - question: "Can UK intended parents apply for a Parental Order after the six-month deadline?"
+    answer: "Section 54 of the Human Fertilisation and Embryology Act 2008 sets a six-month window from the child's birth. The High Court has granted out-of-time applications in limited cases where refusing would conflict with the child's welfare, but delay creates serious legal risk."
+  - question: "Does at least one intended parent need a genetic link to the child for a UK Parental Order?"
+    answer: "Yes. Under sections 54 and 54A of the HFEA 2008, at least one intended parent (or the sole applicant) must provide their own gametes so the child is genetically related to an applicant."
+  - question: "When can the surrogate give valid consent to a UK Parental Order?"
+    answer: "Consent given before birth or within the first six weeks after birth does not satisfy the statutory requirement. The surrogate (and her spouse or civil partner, if any) must consent freely and unconditionally more than six weeks after the child is born."
+  - question: "What happens if an overseas surrogate birth leaves intended parents without a UK Parental Order?"
+    answer: "A foreign birth certificate naming intended parents does not automatically transfer legal parentage in the UK. Intended parents may also need a passport or emergency travel document for the child before returning and must still complete UK Parental Order proceedings."
 sources:
   - label: "Legal rights when using surrogates or donors: become the child's legal parent"
     url: "https://www.gov.uk/legal-rights-when-using-surrogates-and-donors/become-the-childs-legal-parent"

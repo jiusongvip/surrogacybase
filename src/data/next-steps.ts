@@ -16,6 +16,8 @@ export type NextStepCopy = {
   primary: string;
   /** The secondary link on a destination record, where the next question is usually money. */
   costGuide: string;
+  /** The secondary link on the tools index, pointing readers to destination records. */
+  destinations: string;
 };
 
 export const NEXT_STEP: Record<Lang, NextStepCopy> = {
@@ -26,6 +28,7 @@ export const NEXT_STEP: Record<Lang, NextStepCopy> = {
       'Tell us about your situation. A consultant on the editorial team replies within 1 to 2 working days, and nothing you send goes to a clinic or agency.',
     primary: 'Talk to an advisor',
     costGuide: 'Read the cost guide',
+    destinations: 'Compare destinations',
   },
   zh: {
     eyebrow: '您的具体情况',
@@ -34,6 +37,7 @@ export const NEXT_STEP: Record<Lang, NextStepCopy> = {
       '请说明您的具体情况。编辑团队顾问将于 1 至 2 个工作日内答复，您发送的内容不会转达至诊所或机构。',
     primary: '找顾问聊聊',
     costGuide: '阅读费用指南',
+    destinations: '对比目的地记录',
   },
 };
 

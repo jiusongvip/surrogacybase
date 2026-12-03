@@ -887,6 +887,14 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
         say(T.submitting);
         try {
           const v = read();
+          const params = new URLSearchParams(window.location.search);
+          const utm = ['utm_source', 'utm_medium', 'utm_campaign']
+            .map((k) => {
+              const val = params.get(k);
+              return val ? `${k}=${val}` : '';
+            })
+            .filter(Boolean)
+            .join('&');
           const response = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -898,6 +906,7 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
               sourceTitle: document.title,
               language: document.documentElement.lang,
               sourceButton,
+              utm,
             }),
           });
 

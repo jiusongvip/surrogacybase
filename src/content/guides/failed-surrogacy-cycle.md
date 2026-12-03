@@ -7,12 +7,19 @@ category: process
 topic: process
 published: true
 publishedOn: "2026-10-28"
-updatedOn: "2026-10-28"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-28"
 jurisdictions: ["us"]
 evidence: verified
 relatedTools: ["tools/agency-question-checklist", "tools/cost-figures"]
-related: ["guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/documents-before-embryo-transfer", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-success-rates-40177-transfers", "guides/how-to-read-a-carrier-profile", "guides/changing-clinics-after-a-failed-transfer"]
+related: ["guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/documents-before-embryo-transfer", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-success-rates-40177-transfers", "guides/how-to-read-a-carrier-profile", "guides/changing-clinics-after-a-failed-transfer", "guides/surrogacy-refund-guarantee"]
+faq:
+  - question: "Who controls what happens right after a failed surrogacy transfer?"
+    answer: "Three parties hold separate decisions: the executed carrier contract governs remaining attempt caps and rematch fees, the clinic and intended parents govern frozen embryo disposition, and the gestational carrier retains autonomy over further medical attempts."
+  - question: "How many transfer attempts does a standard surrogacy contract cover?"
+    answer: "Under ASRM guidance, the legal clearance letter delivered before treatment must specify the maximum agreed transfer attempts and any time limit for completing them. Exceeding that cap requires an amendment or rematch."
+  - question: "Should intended parents rematch with a new surrogate or switch IVF clinics after failure?"
+    answer: "Review embryo grading, uterine lining records, and clinic cycle logs before assigning cause. Switching clinics changes embryology and medical protocol, whereas rematching changes carrier uterine factors and triggers agency rematch clauses."
 sources:
   - label: "Recommendations for practices using gestational carriers: a committee opinion (2022)"
     url: "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/"

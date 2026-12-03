@@ -58,12 +58,13 @@ export function currentLang(pathname: string): Lang {
 
 /**
  * Absolute URL for one locale, used by canonical, og:url and hreflang.
- * The root is the bare origin: https://www.{domain}, not https://www.{domain}/.
+ * Every URL includes a trailing slash, including the site root (`https://www.{domain}/`),
+ * matching RFC 3986, @astrojs/sitemap, and Google Search Console's normalized index URL.
  */
 export function absoluteUrl(site: URL | undefined, lang: Lang, path: string): string {
   const origin = site?.origin ?? '';
   const localized = localizedPath(lang, path);
-  if (localized === '/') return origin || '/';
+  if (localized === '/') return origin ? `${origin}/` : '/';
   return `${origin}${localized.startsWith('/') ? localized : `/${localized}`}`;
 }
 
@@ -71,5 +72,6 @@ export function absoluteUrl(site: URL | undefined, lang: Lang, path: string): st
 export function absoluteFromPath(site: URL | undefined, path: string): string {
   const origin = site?.origin ?? '';
   const slashed = withSlash(path || '/');
-  return slashed === '/' ? origin || '/' : `${origin}${slashed.startsWith('/') ? slashed : `/${slashed}`}`;
+  if (slashed === '/') return origin ? `${origin}/` : '/';
+  return `${origin}${slashed.startsWith('/') ? slashed : `/${slashed}`}`;
 }

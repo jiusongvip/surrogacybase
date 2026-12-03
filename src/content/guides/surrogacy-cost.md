@@ -12,7 +12,7 @@ reviewDueOn: "2027-04-14"
 jurisdictions: ["us", "gb", "ca", "ge", "ua", "co"]
 evidence: verified
 relatedTools: ["tools/agency-quote-comparison", "tools/agency-question-checklist", "tools/cost-figures"]
-related: ["guides/choosing-a-surrogacy-agency", "guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-escrow-accounts-and-payment-stages"]
+related: ["guides/choosing-a-surrogacy-agency", "guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-cost-by-country", "guides/surrogacy-compensation-and-payment", "guides/surrogacy-refund-guarantee", "guides/surrogacy-quote-insurance"]
 faq:
   - question: "How much does surrogacy cost in the United States?"
     answer: "A fertility clinic put the 2025 average at 100,000 to 140,000 US dollars, rising to 250,000 or more, with no method disclosed. A peer-reviewed review records costs passing 100,000 dollars in 2017 and a ceiling of 200,000 dollars for a complete process using 2020 figures. These are published prices and citations of them, not a measured average."

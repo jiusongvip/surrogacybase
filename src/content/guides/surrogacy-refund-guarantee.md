@@ -7,13 +7,20 @@ category: cost
 topic: cost
 published: true
 publishedOn: "2026-10-31"
-updatedOn: "2026-10-31"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-30"
 jurisdictions: []
 evidence: framework
 relatedTools: ["tools/agency-quote-comparison"]
-related: ["guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-quote-insurance", "guides/choosing-a-surrogacy-agency"]
+related: ["guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-quote-insurance", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-clinic-vs-agency", "guides/changing-clinics-after-a-failed-transfer"]
 sources: []
+faq:
+  - question: "If the proposal says 100% refund, is there no risk left?"
+    answer: "Ask one hundred per cent of what. It is usually one line of the budget, under conditions, and often the smallest line. The test is not the percentage. It is whether the trigger can be certified by someone who is not the party being asked to pay."
+  - question: "Can the guarantee premium and the medical fees come back together?"
+    answer: "Usually not, and the reason is not malice. Medical fees have gone to third parties for work that was done. The premium is a separate product with its own terms, and its refundability is set by those terms rather than by the medical outcome."
+  - question: "The agency changed its name or was acquired. Does the guarantee travel with it?"
+    answer: "Read who the counterparty is, and whether the obligation can be assigned. The name on the letterhead is not always the party that owes you the money. A guarantee is only as good as the entity standing behind it on the day it is called."
 ---
 
 A refund guarantee is the part of a surrogacy proposal that reads most like insurance, and the part where that reading costs the most. It is not insurance. It is rarely a promise about a child. It is a set of conditions attached to money you have already paid, written by the party that benefits if the conditions are never met.

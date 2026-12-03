@@ -7,12 +7,19 @@ category: destinations
 topic: legal
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-22"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-14"
 jurisdictions: ["us", "gb", "ca", "co", "gr"]
 evidence: verified
 relatedTools: ["tools/destination-research-checklist", "tools/destination-comparison"]
-related: ["guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-cost", "guides/surrogacy-law-questions-by-destination", "guides/why-no-average-surrogacy-cost"]
+related: ["guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-cost", "guides/surrogacy-law-questions-by-destination", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-contracts-in-georgia", "guides/colombia-surrogacy-laws-and-parentage"]
+faq:
+  - question: "Are commercial surrogacy contracts enforceable in every country that allows surrogacy?"
+    answer: "No. In the United Kingdom, Section 1A of the Surrogacy Arrangements Act 1985 makes surrogacy arrangements unenforceable. In other jurisdictions, enforceability depends on statutory formalities such as notarized execution or independent legal counsel."
+  - question: "Does signing a surrogacy contract automatically make intended parents the child's legal parents?"
+    answer: "No. Parentage is a separate legal question decided by statute or court order, such as a pre-birth or post-birth parentage order in US states, a Parental Order in the UK, or civil-registry rules in Georgia or Colombia."
+  - question: "Why should intended parents check payment and eligibility rules separately from clinic availability?"
+    answer: "A clinic offering IVF does not mean all family types qualify or that commercial payments are lawful. Canada and the UK limit payments to documented expenses, while countries like Georgia restrict eligibility to heterosexual married couples."
 sources:
   - label: "US Surrogacy Laws (resource page)"
     url: "https://www.nclrights.org/get-help/resource/us-surrogacy-laws/"

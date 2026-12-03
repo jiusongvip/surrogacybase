@@ -7,12 +7,19 @@ category: preparation
 topic: choice
 published: true
 publishedOn: "2026-10-23"
-updatedOn: "2026-10-23"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-23"
 jurisdictions: ["gb", "us"]
 evidence: verified
 relatedTools: ["tools/agency-question-checklist", "tools/cost-figures"]
-related: ["guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-success-rates-40177-transfers", "guides/surrogacy-law-questions-by-destination"]
+related: ["guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-clinic-vs-agency", "guides/surrogacy-success-rates-40177-transfers", "guides/surrogacy-law-questions-by-destination"]
+faq:
+  - question: "Why can a clinic's headline IVF birth rate mislead surrogacy intended parents?"
+    answer: "Headline national or clinic rates often measure standard non-surrogacy IVF or select transfer cycles while excluding PGT-tested cycles, donor eggs, cancelled cycles, or gestational carrier programs. You must check both numerator and denominator."
+  - question: "What is the difference between pregnancy rate per transfer and cumulative live birth rate?"
+    answer: "Clinical pregnancy per embryo transfer measures an early ultrasound milestone in completed transfers, whereas live birth per initiated cycle or per patient shows how many intended parents leave with a baby after cancellations and repeat transfers."
+  - question: "How do clinic success figures relate to gestational carrier transfer studies like the 40,177-transfer cohort?"
+    answer: "Large SART-based carrier transfer cohorts show higher live-birth rates per transfer than own-uterus IVF, yet those cohorts still count embryo transfers rather than completed intended-parent journeys."
 sources:
   - label: "Fertility treatment 2024: trends and figures"
     url: "https://www.hfea.gov.uk/about-us/publications/research-and-data/fertility-treatment-2024-trends-and-figures/"

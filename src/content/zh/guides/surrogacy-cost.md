@@ -12,7 +12,7 @@ reviewDueOn: "2027-04-14"
 jurisdictions: ["us", "gb", "ca", "ge", "ua", "co"]
 evidence: verified
 relatedTools: ["tools/agency-question-checklist", "tools/agency-quote-comparison", "tools/cost-figures"]
-related: ["guides/choosing-a-surrogacy-agency", "guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-escrow-accounts-and-payment-stages"]
+related: ["guides/choosing-a-surrogacy-agency", "guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-cost-by-country", "guides/surrogacy-compensation-and-payment", "guides/surrogacy-refund-guarantee", "guides/surrogacy-quote-insurance"]
 faq:
   - question: "美国代孕要花多少钱？"
     answer: "一家生育机构给出的 2025 年平均值为 100,000 至 140,000 美元，最高可到 250,000 美元以上，但未披露统计方法。一篇同行评审综述记录，美国的相关成本在 2017 年已超过 100,000 美元，按 2020 年数字，完整流程的上限为 200,000 美元。这些是公开报价或对报价的引用，不是测量出的平均值。"

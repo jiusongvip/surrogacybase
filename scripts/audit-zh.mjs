@@ -227,6 +227,23 @@ for (const file of readdirSync(join(dataDir, 'jurisdictions'))) {
     if (!HAN_RE.test(String(zh[key] ?? ''))) problems.push(`${tag}: ${key} was left untranslated`);
     typography(`${tag} ${key}`, String(zh[key] ?? ''));
   }
+  for (const key of ['titleTag', 'metaDescription', 'countrySummary', 'contractNote']) {
+    if (en[key]) {
+      if (!HAN_RE.test(String(zh[key] ?? ''))) problems.push(`${tag}: ${key} missing or untranslated`);
+      typography(`${tag} ${key}`, String(zh[key] ?? ''));
+    }
+  }
+  if (en.faq?.length) {
+    if (!Array.isArray(zh.faq) || zh.faq.length !== en.faq.length) {
+      problems.push(`${tag}: ${en.faq.length} FAQ items in English, ${zh.faq?.length ?? 0} in Chinese`);
+    } else {
+      for (const [i, item] of zh.faq.entries()) {
+        if (!HAN_RE.test(item.q) || !HAN_RE.test(item.a)) problems.push(`${tag} faq ${i}: untranslated`);
+        typography(`${tag} faq ${i} q`, item.q);
+        typography(`${tag} faq ${i} a`, item.a);
+      }
+    }
+  }
   for (const [i, q] of zh.openQuestions.entries()) {
     if (!HAN_RE.test(q)) problems.push(`${tag}: open question ${i} was left untranslated`);
     typography(`${tag} open question ${i}`, q);

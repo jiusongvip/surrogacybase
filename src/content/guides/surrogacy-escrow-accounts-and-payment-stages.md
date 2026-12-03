@@ -7,12 +7,19 @@ category: agencies
 topic: choice
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-14"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-14"
 jurisdictions: ["us"]
 evidence: verified
 relatedTools: ["tools/agency-quote-comparison", "tools/agency-question-checklist"]
-related: ["guides/surrogacy-cost", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-costs-outside-a-quote", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-refund-guarantee"]
+related: ["guides/surrogacy-cost", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-costs-outside-a-quote", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-refund-guarantee", "guides/surrogacy-compensation-and-payment", "guides/surrogacy-quote-insurance"]
+faq:
+  - question: "Who should hold surrogacy escrow funds?"
+    answer: "Under AAARA financial guidance, escrow funds should be held by a neutral, independent third-party escrow administrator or licensed fiduciary rather than inside an agency's own operating bank account."
+  - question: "When is a surrogacy escrow account typically funded?"
+    answer: "Most US gestational carrier agreements require funding the escrow account after contract signing and before the surrogate begins embryo-transfer medications."
+  - question: "What five questions protect intended parents under an escrow agreement?"
+    answer: "Verify who holds title and fiduciary duty over the account, whether funds are segregated and insured, exact disbursement milestones, how disputes pause payment, and how unused balances are returned if the arrangement ends early."
 sources:
   - label: "Financial terms and escrow accounts"
     url: "https://adoptionart.org/assisted-reproduction/financial-terms-escrow-accounts/"

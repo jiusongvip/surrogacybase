@@ -11,6 +11,8 @@ import PageLayout from '@/layouts/PageLayout.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import HeroPurpose from '@/components/ui/HeroPurpose.astro';
 import Icon from '@/components/ui/Icon.astro';
+import NextStep from '@/components/content/NextStep.astro';
+import { NEXT_STEP } from '@/data/next-steps';
 import { TOOLS, toolHref } from '@/data/tools';
 import { TOOLS_INDEX_PAGE } from '@/data/tool-pages';
 import { LANG_META } from '@/i18n/config';
@@ -186,5 +188,9 @@ const jsonLd = [
         ))}
       </ul>
     </div>
+  </section>
+
+  <section class="shell pb-16">
+    <NextStep secondaryHref={localizedPath(lang, '/destinations')} secondaryLabel={NEXT_STEP[lang].destinations} />
   </section>
 </PageLayout>

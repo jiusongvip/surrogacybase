@@ -27,7 +27,7 @@ export const HOME_META: Record<Lang, { titleTag: string; description: string }> 
   en: {
     titleTag: 'What Is Surrogacy? Meaning, Process & Cost',
     description:
-      'What surrogacy means, how it works, the nine-stage process, what it costs and the traps to avoid — explained country by country, with every figure sourced.',
+      'What surrogacy means, how it works, the nine-stage process, what it costs and the traps to avoid, explained country by country with every figure sourced.',
   },
   zh: {
     titleTag: '代孕全解析：含义、流程、费用与各国规定',
@@ -69,7 +69,7 @@ export const HOME_HERO: Record<Lang, {
     brand: 'SURROGACYBASE · GLOBAL SURROGACY INFORMATION',
     kicker: 'Independently compiled · {n} countries and regions · checked {date}',
     h1: 'What Is Surrogacy? Meaning, Process, Cost and Laws Explained',
-    lead: 'Each record answers what the law allows, what it costs, and who becomes the legal parent — every answer cited.',
+    lead: 'Each record answers what the law allows, what it costs, and who becomes the legal parent, with every answer cited.',
     ctaPrimary: 'Talk to an advisor',
     ctaSecondary: 'View all records',
     imageAlt:

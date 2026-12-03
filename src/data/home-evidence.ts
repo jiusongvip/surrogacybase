@@ -64,7 +64,7 @@ export const HOME_COST: Record<Lang, {
     figuresLabel: 'What each number measures',
     figures: [
       {
-        value: 'US$100,000–140,000',
+        value: 'US$100,000 to 140,000',
         label: 'United States, 2025',
         note:
           'A fertility clinic’s own blog, with no disclosed methodology. The same page says totals can pass US$250,000.',
@@ -78,7 +78,7 @@ export const HOME_COST: Record<Lang, {
         cite: 5,
       },
       {
-        value: '£10,000–15,000',
+        value: '£10,000 to 15,000',
         label: 'United Kingdom, reimbursement',
         note:
           'The range reported by Surrogacy UK and quoted by the fertility regulator, reflecting an expenses-only rule rather than a fee for the service.',
@@ -129,7 +129,7 @@ export const HOME_COST: Record<Lang, {
     figuresLabel: '三个数字分别代表什么',
     figures: [
       {
-        value: '10 万–14 万美元',
+        value: '10 万至 14 万美元',
         label: '美国，2025 年',
         note: '出自一家生育诊所自己的博客，未披露统计方法。同一页面还写明总额可能超过 25 万美元。',
         cite: 7,
@@ -141,7 +141,7 @@ export const HOME_COST: Record<Lang, {
         cite: 5,
       },
       {
-        value: '1 万–1.5 万英镑',
+        value: '1 万至 1.5 万英镑',
         label: '英国，报销金额',
         note: '由 Surrogacy UK 报告、经生育监管机构引用。它反映的是「仅限开支」规则下的补偿，而不是服务报酬。',
         cite: 8,
@@ -277,7 +277,7 @@ export const HOME_FAQ: Record<Lang, {
       },
       {
         q: 'Can a single person or same-sex couple use surrogacy?',
-        a: 'It depends on the destination. Each country sets its own conditions — marital status, a genetic link to the child, nationality or residence — and those conditions are separate from whether surrogacy is allowed at all. This site lists, per country, which family types that record is open to, so check your own situation against it before going further.',
+        a: 'It depends on the destination. Each country sets its own conditions (marital status, a genetic link to the child, nationality or residence), and those conditions are separate from whether surrogacy is allowed at all. This site lists, per country, which family types that record is open to, so check your own situation against it before going further.',
       },
       {
         q: 'What does a surrogacy quote usually leave out?',
@@ -285,7 +285,7 @@ export const HOME_FAQ: Record<Lang, {
       },
       {
         q: 'How do I tell whether a surrogacy arrangement is sound?',
-        a: 'Start with whether each claim it makes can be traced to a source; whether legal representation is independent for both sides; whether funds sit in an escrow named in the agreement; and whether refunds and disputes are written down. Treat any "guaranteed" or "risk-free" promise as a claim to check, not a conclusion — and have a lawyer who knows your own country review the specifics before you decide.',
+        a: 'Start with whether each claim it makes can be traced to a source; whether legal representation is independent for both sides; whether funds sit in an escrow named in the agreement; and whether refunds and disputes are written down. Treat any "guaranteed" or "risk-free" promise as a claim to check, not a conclusion, and have a lawyer who knows your own country review the specifics before you decide.',
       },
     ],
   },
@@ -413,7 +413,7 @@ export const HOME_SOURCES: HomeSource[] = [
   {
     n: 5,
     label: 'Legal and regulatory considerations for gestational surrogacy in the United States',
-    publisher: 'Journal of Assisted Reproduction and Genetics 41(11):3013–3037, Herweck, Manvelyan et al.',
+    publisher: 'Journal of Assisted Reproduction and Genetics 41(11):3013-3037, Herweck, Manvelyan et al.',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11621256/',
     checkedOn: '2026-10-14',
     supports: {

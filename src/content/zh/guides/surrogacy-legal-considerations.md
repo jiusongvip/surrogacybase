@@ -7,12 +7,19 @@ category: destinations
 topic: legal
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-22"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-14"
 jurisdictions: ["us", "gb", "ca", "co", "gr"]
 evidence: verified
 relatedTools: ["tools/destination-research-checklist", "tools/destination-comparison"]
-related: ["guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-cost", "guides/surrogacy-law-questions-by-destination", "guides/why-no-average-surrogacy-cost"]
+related: ["guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-cost", "guides/surrogacy-law-questions-by-destination", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-contracts-in-georgia", "guides/colombia-surrogacy-laws-and-parentage"]
+faq:
+  - question: "允许代孕的国家，商业代孕合同都具有法律强制执行力吗？"
+    answer: "不是。在英国，《1985年代孕安排法》第1A条明确规定代孕协议不具强制执行力；在其他司法辖区，合同是否有效通常取决于公证签署、独立法律顾问等法定要件。"
+  - question: "签了代孕协议，意向父母就自动成为法律意义上的父母吗？"
+    answer: "不是。亲权归属是独立的法律问题，通常由成文法或法院裁定解决，例如美国部分州的产前或产后亲权令、英国的亲权令，或格鲁吉亚与哥伦比亚的民事登记与法院程序。"
+  - question: "为什么不能只看当地诊所是否接诊，而必须单独核对资格与付款规则？"
+    answer: "诊所能做试管婴儿并不代表所有家庭结构都具备资格，也不代表商业报酬合法。例如加拿大和英国仅允许实报实销合理费用，格鲁吉亚则限制仅限异性已婚夫妇参与。"
 sources:
   - label: "美国各州代孕法律（资料页）"
     url: "https://www.nclrights.org/get-help/resource/us-surrogacy-laws/"

@@ -7,13 +7,20 @@ category: cost
 topic: cost
 published: true
 publishedOn: "2026-10-31"
-updatedOn: "2026-10-31"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-30"
 jurisdictions: []
 evidence: framework
 relatedTools: ["tools/agency-quote-comparison"]
-related: ["guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-quote-insurance", "guides/choosing-a-surrogacy-agency"]
+related: ["guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-quote-insurance", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-clinic-vs-agency", "guides/changing-clinics-after-a-failed-transfer"]
 sources: []
+faq:
+  - question: "方案写着「100% 退款」，是不是就没风险了？"
+    answer: "要问百分之百的是哪一部分。它通常是预算里的一项，带着条件，而且常常是最小的一项。真正要检验的不是百分比，而是：触发条件能不能由不承担退款义务的那一方来认定。"
+  - question: "保费和医疗费会一起退吗？"
+    answer: "通常不会，原因也不是坏心。医疗费已经为做完的工作付给了第三方。保费是另一件独立的产品，退不退由它自己的条款决定，不由医疗结果决定。"
+  - question: "机构改名或者被收购了，保障还跟着走吗？"
+    answer: "要读合同相对方是谁，以及义务能不能转让。信头上的名字，不一定是欠您钱的那一方。保障好不好，看的是被要求兑现的那天，站在它背后的是谁。"
 ---
 
 代孕方案里最容易被当成保险来读的，是退款保障那一段；代价最大的误读，也出在这一段。它不是保险，也很少是对孩子的承诺。它是一串挂在您已付的钱上的条件，而写它的那一方，恰恰在条件永远不成立时才受益。

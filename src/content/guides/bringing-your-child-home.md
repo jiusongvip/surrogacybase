@@ -7,12 +7,19 @@ category: process
 topic: process
 published: true
 publishedOn: "2026-10-17"
-updatedOn: "2026-10-22"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-17"
 jurisdictions: ["us", "gb"]
 evidence: verified
 relatedTools: ["tools/destination-research-checklist"]
-related: ["guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/birth-certificate-after-surrogacy-abroad", "guides/uk-parental-order-six-month-limit"]
+related: ["guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/birth-certificate-after-surrogacy-abroad", "guides/uk-parental-order-six-month-limit", "guides/surrogacy-contracts-in-georgia", "guides/colombia-surrogacy-laws-and-parentage"]
+faq:
+  - question: "What travel document lets a baby born through international surrogacy fly home?"
+    answer: "A birth certificate alone cannot cross an international border. Parents must obtain either the child's home-country passport or emergency travel document via a consular appointment, or a birth-country passport such as a US passport when birthright citizenship applies."
+  - question: "When do embassies require DNA testing after overseas surrogacy?"
+    answer: "Consular officers frequently request an accredited DNA test when citizenship by descent or parental relationship is established through a genetic parent abroad, such as in US CRBA applications or UK consular passport checks."
+  - question: "Why should intended parents plan stay duration around local exit and consular processing?"
+    answer: "Passport appointments, apostilles, certified translations, and any court exit orders can take weeks after delivery. Budgeting housing and remote-work flexibility prevents rushing critical filings."
 sources:
   - label: "Surrogacy: becoming a parent through a court order"
     url: "https://selfhelp.courts.ca.gov/parentage/surrogacy"

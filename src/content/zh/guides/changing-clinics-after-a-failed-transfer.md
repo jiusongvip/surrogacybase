@@ -1,17 +1,26 @@
 ---
-title: "移植失败后，要不要换诊所"
-titleTag: "代孕移植失败后要不要换诊所"
-description: "移植失败是一个结果，不是对诊所的判决。在做决定之前诊所应交付什么、哪些信号属于诊所、哪些属于病例本身，以及更换的实际代价。"
+title: "移植失败后，换诊所还是换代孕者"
+titleTag: "移植失败：换诊所还是换代孕者？"
+description: "胚胎移植失败后如何区分诊所因素与代孕者因素：复盘前诊所应交付哪些记录、何时涉及更换代孕者条款，以及更换的实际代价。"
 type: guide
 category: agencies
 topic: choice
 published: true
 publishedOn: "2026-10-31"
-updatedOn: "2026-10-31"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-30"
 jurisdictions: []
 evidence: framework
 relatedTools: ["tools/agency-question-checklist"]
+faq:
+  - question: "一次移植失败就够换诊所吗？"
+    answer: "没有这样的规矩，本页要是给出一个，那就是编的。真正能用的检验不是失败了几次，而是记录能不能解释发生了什么。一份您看得懂、掂得出分量的解释，比一次您完全没法判断的重新开始更有价值。"
+  - question: "新诊所说上一家做错了，能算数吗？"
+    answer: "这事很少会落到纸上，而太痛快地批评同行的诊所，也在告诉您它以后会怎么描述您。真能问出东西的问法不是上一家是不是做错了，而是您会怎么改。"
+  - question: "换诊所会改变代孕协议吗？"
+    answer: "可能会。协议一般会写明诊所，有时还写明国家，费用表往往跟这两样绑在一起。先读更换条款，再读新诊所的宣传材料，顺便确认这条款要谁点头。"
+  - question: "移植失败后，应该换诊所还是换代孕者？"
+    answer: "这两者解决的是不同问题。胚胎评级、实验室记录与促排或移植方案指向诊所层面的评估；而内膜反复不达标、代孕者退出或需要重新体检，则对应机构协议与代孕协议中的重新匹配条款。"
 sources:
   - label: "您的医疗记录（HIPAA）"
     url: "https://www.hhs.gov/hipaa/for-individuals/medical-records/index.html"
@@ -19,12 +28,12 @@ sources:
     publishedOn: "2025-05-30"
     verifiedOn: "2026-12-02"
     supports: "隐私规则使受覆盖患者在少数例外之外有权查阅并获取本人医疗及账单记录的副本；诊所可收取合理的复印与邮寄费用，但不得收取检索或调取费用；心理治疗笔记不在可查阅范围内；该指引受 Ciox Health 诉 Azar 判决限制。此处作为美国规则陈述，不代表其他法域。"
-related: ["guides/failed-surrogacy-cycle", "guides/how-to-read-a-clinic-published-success-rate", "guides/surrogacy-clinic-vs-agency", "guides/surrogacy-escrow-accounts-and-payment-stages"]
+related: ["guides/failed-surrogacy-cycle", "guides/how-to-read-a-clinic-published-success-rate", "guides/surrogacy-clinic-vs-agency", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-refund-guarantee", "guides/choosing-a-surrogacy-agency"]
 ---
 
-失败常常是被当成判决书递过来的，它其实只是一个结果。宣布结果的那次门诊，往往是最不适合做决定的时刻，因为两个真正要紧的问题还没分开：这套安排有没有哪里做错了，换一套会不会更好。
+失败常常是被当成判决书递过来的，它其实只是一个结果。宣布结果的那次门诊，往往是最不适合做决定的时刻，因为三个真正要紧的问题还没分开：这家诊所的方案或实验室有没有遗漏、是否涉及更换代孕者的合同匹配条款，以及换一家诊所究竟会不会更好。
 
-第一个问题由记录回答，第二个由诊所对那份记录的推理回答。两个都不是由「坏消息是怎么说出口的」回答的，可人记住的偏偏是后者。
+第一个问题由周期记录回答。第二个问题写在您的机构和代孕协议里，其中[代孕退款保证与重新匹配条款](/zh/guides/surrogacy-refund-guarantee)规定了何时能重配。两个都不是由「坏消息是怎么说出口的」回答的，可人记住的偏偏是后者。
 
 ## 移植失败只证明了一件事
 

@@ -8,12 +8,19 @@ topic: cost
 featured: true
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-19"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-14"
 jurisdictions: ["us", "ca"]
 evidence: verified
 relatedTools: ["tools/agency-quote-comparison", "tools/cost-figures"]
-related: ["guides/surrogacy-cost", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/why-no-average-surrogacy-cost"]
+related: ["guides/surrogacy-cost", "guides/surrogacy-cost-by-country", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-compensation-and-payment", "guides/surrogacy-refund-guarantee"]
+faq:
+  - question: "What major expenses are most often excluded from a base surrogacy agency quote?"
+    answer: "Newborn NICU or post-birth pediatric insurance, repeat embryo transfers, surrogate lost wages and bed-rest childcare, Cesarean or multiple-birth fees, independent legal representation, and post-birth apostille and travel costs frequently sit outside a base quote."
+  - question: "Why can two surrogacy quotes with the same headline total differ by tens of thousands?"
+    answer: "One quote may exclude IVF clinic medications, carrier screening, escrow fees, or newborn health coverage that another quote includes. Comparing quotes line by line exposes whether lower prices simply omit third-party bills."
+  - question: "How should intended parents verify whether a cost item is truly capped or pass-through?"
+    answer: "Ask the provider to state in writing whether the figure is a fixed package fee, an estimate, or a direct pass-through reimbursed from escrow, and check who pays if actual bills exceed the estimate."
 sources:
   - label: "Financial terms and escrow accounts"
     url: "https://adoptionart.org/assisted-reproduction/financial-terms-escrow-accounts/"

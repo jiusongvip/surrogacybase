@@ -1,7 +1,7 @@
 ---
 title: "Surrogacy Compensation: What a Carrier Is Paid by Country"
 titleTag: "Surrogacy Compensation by Country"
-description: "Published figures for what a gestational carrier is paid in the US, UK, Georgia, Ukraine and Colombia — and why the law, not the market, decides whether a payment is compensation or expenses."
+description: "Published figures for what a gestational carrier is paid in the US, UK, Georgia, Ukraine and Colombia, and why the law decides whether a payment is compensation or expenses."
 type: guide
 category: cost
 topic: cost

@@ -7,12 +7,19 @@ category: agencies
 topic: choice
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-19"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-14"
 jurisdictions: ["us", "gb", "ca"]
 evidence: verified
 relatedTools: ["tools/agency-question-checklist", "tools/agency-quote-comparison"]
-related: ["guides/surrogacy-cost", "guides/surrogacy-legal-considerations", "guides/surrogacy-process", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-law-questions-by-destination"]
+related: ["guides/surrogacy-cost", "guides/surrogacy-legal-considerations", "guides/surrogacy-process", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-law-questions-by-destination", "guides/surrogacy-clinic-vs-agency", "guides/surrogacy-refund-guarantee"]
+faq:
+  - question: "Are surrogacy agencies licensed or regulated in the same way across countries?"
+    answer: "No. In England and Wales, for example, the Surrogacy Arrangements Act 1985 bans commercial advertising and brokering, while HFEA licenses fertility clinics rather than agencies. In the US, clinic laboratories and embryology are regulated, whereas agency standards vary by state law and voluntary professional norms."
+  - question: "What five documents should intended parents ask a surrogacy agency for before signing?"
+    answer: "Ask for the draft agency fee and refund schedule, the sample third-party escrow agreement, the clinic list and screening standard, written conflict-of-interest or referral-fee disclosures, and the legal-entity name that signs the contract."
+  - question: "Should intended parents choose a surrogacy agency before choosing the destination or clinic?"
+    answer: "Settle legal eligibility by destination first and confirm clinic rules second, then evaluate agencies that actually work with those clinics. An agency's fee schedule cannot overcome statutory restrictions or a clinic's medical refusal."
 sources:
   - label: "Surrogacy: a factsheet"
     url: "https://www.hfea.gov.uk/about-us/media-centre/surrogacy-a-factsheet/"

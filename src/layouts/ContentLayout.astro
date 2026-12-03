@@ -15,6 +15,7 @@ import { CATEGORY_LABELS, UI, fill } from '@/i18n/ui';
 import { contentImage } from '@/data/content-images';
 import ContentPhoto from '@/components/content/ContentPhoto.astro';
 import { formatDate, readingTime } from '@/lib/dates';
+import { getJurisdictions } from '@/lib/jurisdictions';
 import { pathOf, type ContentEntry, type Heading, type RenderedContent } from '@/lib/content';
 
 type Props = {
@@ -37,6 +38,11 @@ const url = new URL(pathOf(entry), Astro.site);
 const image = contentImage(entry.id);
 const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 const next = CONTENT_NEXT[lang][d.category];
+const hasVisibleFaq = headings.some((h) => /faq|questions people ask|常见问题/i.test(h.text));
+const scopedJurisdictions =
+  d.jurisdictions.length > 0
+    ? (await getJurisdictions(lang)).filter((j) => d.jurisdictions.includes(j.data.code))
+    : [];
 
 /** JSON-LD blocks do not share a shape: an Article and a FAQPage are different objects. */
 const jsonLd: Record<string, unknown>[] = [
@@ -166,6 +172,42 @@ if (d.faq && d.faq.length > 0) {
         <div class="prose">
           <Content />
         </div>
+
+        {
+          d.faq && d.faq.length > 0 && !hasVisibleFaq && (
+            <section class="mt-12 border-t border-line pt-8" id="faq">
+              <h2 class="text-[22px]">{copy.content.faqHeading}</h2>
+              <dl class="mt-6 space-y-5">
+                {d.faq.map((item) => (
+                  <div class="border-l-2 border-accent pl-5">
+                    <dt class="text-[17px] leading-relaxed font-medium">{item.question}</dt>
+                    <dd class="mt-1.5 text-[16px] leading-relaxed text-muted">{item.answer}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )
+        }
+
+        {
+          scopedJurisdictions.length > 0 && (
+            <section class="mt-12 border-t border-line pt-6" aria-label={copy.content.destinationRecords}>
+              <h2 class="text-[16px] font-semibold">{copy.content.destinationRecords}</h2>
+              <ul class="mt-3 flex flex-wrap gap-2.5">
+                {scopedJurisdictions.map((j) => (
+                  <li>
+                    <a
+                      href={localizedPath(lang, `/destinations/${j.data.code}`)}
+                      class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[14px] text-accent transition-colors duration-(--dur) hover:border-accent"
+                    >
+                      {j.data.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
 
         <SourceList sources={d.sources} />
 

@@ -7,13 +7,20 @@ category: agencies
 topic: choice
 published: true
 publishedOn: "2026-10-31"
-updatedOn: "2026-10-31"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-30"
 jurisdictions: []
 evidence: framework
 relatedTools: ["tools/destination-research-checklist", "tools/agency-question-checklist"]
 sources: []
-related: ["guides/choosing-a-surrogacy-agency", "guides/how-to-read-a-clinic-published-success-rate", "guides/egg-sperm-and-surrogate-options", "guides/surrogacy-process"]
+related: ["guides/choosing-a-surrogacy-agency", "guides/how-to-read-a-clinic-published-success-rate", "guides/surrogacy-success-rates-40177-transfers", "guides/egg-sperm-and-surrogate-options", "guides/surrogacy-process"]
+faq:
+  - question: "Can one company be both the agency and the clinic?"
+    answer: "Sometimes, and then the four documents may collapse into two. That is not automatically worse. It does mean the fourth question above matters more, because replacing half of the arrangement is no longer possible, and the party answering for the clinic is the same party selling it to you."
+  - question: "Should we choose the country before the clinic?"
+    answer: "Choose the country's rules before the clinic, and the clinic before the agency. A clinic can only work inside the rules of where it operates, and an agency can only match within the clinics it actually works with."
+  - question: "Do we need our own lawyer if the agency provides one?"
+    answer: "The agency's lawyer represents the agency. Your own lawyer represents you, and the two roles are not interchangeable when a question about the carrier's or the clinic's obligation comes up, which is exactly when you need the advice."
 ---
 
 Most people arrive at surrogacy planning to buy a programme, and a programme is not a thing you can hold responsible. It is an agency, a clinic, a lawyer, an escrow administrator and a carrier, gathered under one word because naming them separately would raise a question the brochure would rather answer later: who is accountable for whom.

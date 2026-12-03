@@ -1,7 +1,7 @@
 ---
 title: "Surrogacy Cost by Country: Published Total Figures Compared"
 titleTag: "Surrogacy Cost by Country"
-description: "What published sources say a full surrogacy program costs in the US, UK, Georgia, Ukraine and Colombia — with the year, the source, and what each total does and does not include."
+description: "What published sources say a full surrogacy program costs in the US, UK, Georgia, Ukraine and Colombia, with the year, the source, and what each total includes."
 type: guide
 category: cost
 topic: cost

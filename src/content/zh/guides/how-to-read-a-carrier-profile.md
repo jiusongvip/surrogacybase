@@ -8,12 +8,19 @@ topic: choice
 featured: true
 published: true
 publishedOn: "2026-10-28"
-updatedOn: "2026-10-28"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-28"
 jurisdictions: ["us"]
 evidence: verified
 relatedTools: ["tools/agency-question-checklist"]
-related: ["guides/egg-sperm-and-surrogate-options", "guides/choosing-a-surrogacy-agency", "guides/documents-before-embryo-transfer"]
+related: ["guides/egg-sperm-and-surrogate-options", "guides/choosing-a-surrogacy-agency", "guides/documents-before-embryo-transfer", "guides/surrogacy-clinic-vs-agency"]
+faq:
+  - question: "按美国 ASRM 指引，代孕者档案应当核查哪些生育史条件？"
+    answer: "ASRM 实践委员会建议代孕者年龄在21至45岁之间、至少有过一次足月无并发症妊娠、总分娩不超过五次且剖宫产不超过三次，并已完成宫腔评估与孕前传染病筛查。"
+  - question: "机构档案里写着已完成心理筛查，就等于诊所已经批准移植了吗？"
+    answer: "不是。按 ASRM 指引，标准化心理评估及防胁迫访谈有效期通常为一年，且主治生殖医生仍需独立审阅全部医院原始病历并做出最终医学放行决定。"
+  - question: "美国 FDA 是否强制要求代孕机构在发档案前完成全部传染病筛查？"
+    answer: "FDA 对匿名配子捐献者与妊娠代孕者的监管要求不同。意向父母在看档案时，必须书面追问哪些检查已由执业生殖诊所完成，哪些只是机构自填问卷。"
 sources:
   - label: "关于使用妊娠代孕者的项目的建议：委员会意见（2022）"
     url: "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/"

@@ -7,12 +7,19 @@ category: agencies
 topic: choice
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-14"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-14"
 jurisdictions: ["us"]
 evidence: verified
 relatedTools: ["tools/agency-quote-comparison", "tools/agency-question-checklist"]
-related: ["guides/surrogacy-cost", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-costs-outside-a-quote", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-refund-guarantee"]
+related: ["guides/surrogacy-cost", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-costs-outside-a-quote", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-refund-guarantee", "guides/surrogacy-compensation-and-payment", "guides/surrogacy-quote-insurance"]
+faq:
+  - question: "代孕托管资金应该由谁来保管？"
+    answer: "按照AAARA财务指引，托管资金应由中立的独立第三方托管机构或持牌受托方保管，而不应直接存放在代孕机构自己的日常经营账户中。"
+  - question: "代孕托管账户通常在什么时候注资？"
+    answer: "多数美国妊娠代孕协议要求在正式合同签署完毕后、代孕者开始移植前用药之前，向托管账户完成首期注资。"
+  - question: "审核代孕托管协议时最需要确认哪五个问题？"
+    answer: "应核实资金名义持有人与受托责任、账户是否独立分账及受保险保护、每笔放款的触发条件、双方有争议时谁有权暂停放款，以及提前终止后余额如何退回。"
 sources:
   - label: "财务条款与托管账户"
     url: "https://adoptionart.org/assisted-reproduction/financial-terms-escrow-accounts/"

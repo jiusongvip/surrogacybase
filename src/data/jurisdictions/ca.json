@@ -2,6 +2,28 @@
   "code": "ca",
   "name": "Canada",
   "region": "North America",
+  "titleTag": "Surrogacy in Canada: Laws & Expenses",
+  "metaDescription": "Surrogacy in Canada: federal Assisted Human Reproduction Act reimbursement rules (SOR-2019-193), 6-year receipt rules, and provincial parentage jurisdiction.",
+  "countrySummary": "Canada prohibits paying consideration to a surrogate under the federal Assisted Human Reproduction Act, permitting only receipted reimbursement of enumerated expenses under SOR-2019-193 (in force since June 2020). Eligibility and post-birth parentage orders are governed separately by each province or territory rather than by federal statute.",
+  "contractNote": "In Canada, federal law regulates what may be reimbursed rather than setting national contract or parentage rules. Every reimbursable item (travel, childcare, counselling, legal fees, medication, lost work income) requires a receipt and six-year record retention, while parentage and contract enforceability depend on provincial or territorial law.",
+  "faq": [
+    {
+      "q": "Are surrogates paid a commercial fee in Canada?",
+      "a": "No. Federal law allows reimbursement of specific out-of-pocket expenditures incurred in relation to the surrogacy under SOR-2019-193, not commercial payment for carrying a child."
+    },
+    {
+      "q": "What expenses can be reimbursed to a surrogate in Canada?",
+      "a": "Health Canada lists enumerated categories including travel, childcare, counselling, legal fees, medications, maternity clothing, prenatal classes, delivery, insurance, and lost work-related income during pre-pregnancy and post-partum periods, all requiring receipts kept for six years."
+    },
+    {
+      "q": "How is legal parentage decided in Canada?",
+      "a": "Parentage after birth is governed by provincial and territorial law rather than federal legislation, so requirements vary depending on which province or territory the birth takes place in."
+    },
+    {
+      "q": "Is there an official total cost published for surrogacy in Canada?",
+      "a": "No. Federal sources regulate what may be reimbursed and publish no average or total program cost figure."
+    }
+  ],
   "basis": "assisted-reproduction-law",
   "eligibility": "No eligibility rule is set by the federal sources available here; they govern reimbursement rather than who may commission a surrogacy. Confirm your own position with a lawyer in the relevant province or territory.",
   "paymentModel": "Reimbursement only. Under the Assisted Human Reproduction Act regulations, expenditures incurred by a surrogate mother in relation to her surrogacy may be reimbursed. Regulated reimbursement is permitted; paying a person to act as a surrogate is not. Health Canada's guidance enumerates reimbursable costs, requires receipts, and requires records to be kept for six years.",

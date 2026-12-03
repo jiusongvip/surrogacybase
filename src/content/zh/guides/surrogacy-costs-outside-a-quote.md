@@ -8,12 +8,19 @@ topic: cost
 featured: true
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-19"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-14"
 jurisdictions: ["us", "ca"]
 evidence: verified
 relatedTools: ["tools/agency-quote-comparison", "tools/cost-figures"]
-related: ["guides/surrogacy-cost", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/why-no-average-surrogacy-cost"]
+related: ["guides/surrogacy-cost", "guides/surrogacy-cost-by-country", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-compensation-and-payment", "guides/surrogacy-refund-guarantee"]
+faq:
+  - question: "代孕基础报价单最常漏掉哪些大额开支？"
+    answer: "最常见被排除在套餐价之外的支出包括：新生儿NICU及产后医疗保险、二次或多次胚胎移植费、代孕者误工与卧床保胎照护费、剖宫产及多胎附加费、独立律师费，以及产后文件海牙认证与差旅费用。"
+  - question: "为什么总价接近的两份代孕报价，实际花销可能差出数万美元？"
+    answer: "因为不同报价的口径不同，有的把IVF药费、代孕者筛查、托管管理费或新生儿保险算进总价，有的则完全不写。逐项拆解才能看出低价是否只是省略了第三方账单。"
+  - question: "怎么确认报价里某项费用是封顶包干还是实报实销？"
+    answer: "要求机构书面写明该项属于固定收费、预估预算，还是按实际发票从托管账户实报实销，并确认超出预估后由哪一方补足。"
 sources:
   - label: "财务条款与托管账户"
     url: "https://adoptionart.org/assisted-reproduction/financial-terms-escrow-accounts/"

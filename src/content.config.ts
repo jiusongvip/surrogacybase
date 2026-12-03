@@ -171,6 +171,16 @@ const jurisdictions = defineCollection({
       code: z.string(),
       name: z.string(),
       region: z.string(),
+      /** Concise search-result title (< 46 half-width units before site suffix). */
+      titleTag: z.string().max(46).optional(),
+      /** Country-specific search snippet, distinct from the shared template description. */
+      metaDescription: z.string().optional(),
+      /** Two-to-three sentence summary of eligibility, payment and parentage for this country. */
+      countrySummary: z.string().optional(),
+      /** Jurisdiction-specific contract and enforceability note. */
+      contractNote: z.string().optional(),
+      /** Country-specific Q&A pairs rendered visibly and emitted as FAQPage JSON-LD. */
+      faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
       /** What the law itself does, not how friendly the place is. */
       basis: z.enum([
         'mixed-patchwork',

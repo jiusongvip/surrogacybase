@@ -7,13 +7,20 @@ category: cost
 topic: cost
 published: true
 publishedOn: "2026-10-31"
-updatedOn: "2026-10-31"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-30"
 jurisdictions: []
 evidence: framework
 relatedTools: ["tools/agency-quote-comparison", "tools/agency-question-checklist"]
 sources: []
-related: ["guides/surrogacy-cost", "guides/surrogacy-costs-outside-a-quote", "guides/failed-surrogacy-cycle", "guides/surrogacy-escrow-accounts-and-payment-stages"]
+related: ["guides/surrogacy-cost", "guides/surrogacy-costs-outside-a-quote", "guides/failed-surrogacy-cycle", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-refund-guarantee"]
+faq:
+  - question: "报价里那条保险，保不保孩子？"
+    answer: "这一行通常写的是某一份保单，不是保障范围。要启动孩子保障的那条条款，和它依据的日期。在这之前，写着「保险」的那一行，关于孩子什么也没说。"
+  - question: "保险可以自己安排吗？"
+    answer: "有时可以，成不成看时点。能不能申请、谁来申请、过了哪一步就不再受理，这些都要问保险方和相关国家；而且值得在移植之前问，不要等账单到了再问。"
+  - question: "把备用金提高，是不是更省事的答案？"
+    answer: "它答的是账单，不是问题。备用金吸收的是一笔已经向您收过的费，它不告诉您这笔钱本来该谁出。而义务归谁，正是保单、托管条款或合同存在的理由。"
 ---
 
 代孕报价是一张活清单：筛查、用药、移植、代孕者的报酬、法律文件。每一项对上一个数字，数字一加，出来一个能抄进一栏的合计。

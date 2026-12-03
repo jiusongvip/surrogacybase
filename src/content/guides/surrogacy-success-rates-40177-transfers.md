@@ -1,18 +1,25 @@
 ---
 title: "40,177 Transfers: What Surrogacy Success Rates Count"
 titleTag: "Surrogacy Success Rates: 40,177 Transfers"
-description: "The largest published study of United States carrier transfers counts transfers, not journeys. What that difference does to a success rate — and how to read it."
+description: "The largest published study of United States carrier transfers counts transfers, not journeys. What that difference does to a success rate and how to read it."
 type: guide
 category: process
 topic: process
 published: true
 publishedOn: "2026-10-15"
-updatedOn: "2026-10-19"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-15"
 jurisdictions: ["us"]
 evidence: verified
 relatedTools: ["tools/agency-quote-comparison", "tools/agency-question-checklist"]
-related: ["guides/surrogacy-process", "guides/surrogacy-cost", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-escrow-accounts-and-payment-stages"]
+related: ["guides/surrogacy-process", "guides/surrogacy-cost", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/how-to-read-a-clinic-published-success-rate", "guides/failed-surrogacy-cycle"]
+faq:
+  - question: "What live birth rate did the 40,177-transfer US study report?"
+    answer: "Based on 2014 to 2020 SART CORS data, the study reported 62.4 percent clinical pregnancy and 47.9 percent live birth per embryo transfer, with 28.9 percent multiple births among those live births."
+  - question: "Does a 47.9 percent live birth rate mean half of intended parents leave without a baby?"
+    answer: "No. That figure is per embryo transfer, not per intended parent or per complete journey. The published study reports no mean or median number of transfers performed per journey."
+  - question: "What does SART CORS not tell you about a surrogacy program?"
+    answer: "SART CORS holds clinical cycle data from over 90 percent of US ART clinics, but it does not record surrogacy agreements, legal costs, refund terms or program outcomes."
 sources:
   - label: "Gestational carrier embryo transfers in the United States"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10978240/"

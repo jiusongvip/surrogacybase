@@ -7,13 +7,20 @@ category: agencies
 topic: choice
 published: true
 publishedOn: "2026-10-31"
-updatedOn: "2026-10-31"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-30"
 jurisdictions: []
 evidence: framework
 relatedTools: ["tools/destination-research-checklist", "tools/agency-question-checklist"]
 sources: []
-related: ["guides/choosing-a-surrogacy-agency", "guides/how-to-read-a-clinic-published-success-rate", "guides/egg-sperm-and-surrogate-options", "guides/surrogacy-process"]
+related: ["guides/choosing-a-surrogacy-agency", "guides/how-to-read-a-clinic-published-success-rate", "guides/surrogacy-success-rates-40177-transfers", "guides/egg-sperm-and-surrogate-options", "guides/surrogacy-process"]
+faq:
+  - question: "同一家公司可以既是机构又是诊所吗？"
+    answer: "有时会。这种情况下，上面四份文件可能并成两份。这不必然更差，但它意味着第四个问题更重要了：换掉一半已经不可能，而替诊所作答的那一方，正是把诊所卖给您的同一方。"
+  - question: "是否应先选国家，再选诊所？"
+    answer: "先定国家的规则，再选诊所，最后选机构。诊所只能在它运营地的规则里运作，机构只能在它确实有合作的诊所范围内匹配。"
+  - question: "机构提供了律师，我们还需要自己的律师吗？"
+    answer: "机构请的律师代表机构。您自己的律师代表您，一旦出现涉及代孕者或诊所义务的问题，这两种角色换不了；而那一刻，恰好是您最需要这份意见的时候。"
 ---
 
 多数人是抱着「买一个项目」的想法开始规划的，可「项目」不是一个能承担责任的主体。它由机构、诊所、律师、托管账户管理人和代孕者组成，之所以被打包成一个词，是因为挨个点名会牵出一个宣传材料宁愿晚点再答的问题：谁对谁负责。

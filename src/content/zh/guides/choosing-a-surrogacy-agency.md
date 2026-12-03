@@ -7,12 +7,19 @@ category: agencies
 topic: choice
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-19"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-14"
 jurisdictions: ["us", "gb", "ca"]
 evidence: verified
 relatedTools: ["tools/agency-question-checklist", "tools/agency-quote-comparison"]
-related: ["guides/surrogacy-cost", "guides/surrogacy-legal-considerations", "guides/surrogacy-process", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-law-questions-by-destination"]
+related: ["guides/surrogacy-cost", "guides/surrogacy-legal-considerations", "guides/surrogacy-process", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-law-questions-by-destination", "guides/surrogacy-clinic-vs-agency", "guides/surrogacy-refund-guarantee"]
+faq:
+  - question: "各国对代孕机构的监管和牌照要求是一样的吗？"
+    answer: "不一样。例如在英国，《1985年代孕安排法》禁止商业中介与广告，HFEA 监管的是生殖诊所而非代孕机构；在美国，诊所与实验室受医疗监管，而商业机构则取决于各州法律与行业自律。"
+  - question: "签合同前应当要求代孕机构出示哪五份关键文件？"
+    answer: "签约前应索取：机构服务费与退费明细表、第三方托管协议样本、合作诊所与代孕者筛查标准、转介费或利益冲突书面披露，以及真正签署协议的法律实体全称。"
+  - question: "应当先选代孕机构，还是先定国家和诊所？"
+    answer: "应先核对目的地的法律资格与亲权路径，再确认合作诊所的医疗方案，最后挑选真正与该诊所配合的机构。机构无法绕开国家法律门槛或诊所的医疗拒收。"
 sources:
   - label: "代孕：情况说明"
     url: "https://www.hfea.gov.uk/about-us/media-centre/surrogacy-a-factsheet/"

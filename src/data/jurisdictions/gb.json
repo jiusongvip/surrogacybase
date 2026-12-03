@@ -2,6 +2,28 @@
   "code": "gb",
   "name": "United Kingdom",
   "region": "Northern Europe",
+  "titleTag": "UK Surrogacy Laws for Intended Parents",
+  "metaDescription": "UK surrogacy guide for intended parents: eligibility and genetic link rules, unenforceable agreements, 6-month parental orders, and reasonable expenses rules.",
+  "countrySummary": "In the United Kingdom, intended parents (couples or individuals with a genetic link) must apply for a post-birth parental order within six months, because the surrogate is the legal mother at birth and agreements are unenforceable. Only reasonable expenses (typically 10,000 to 15,000 pounds) may be paid without family court authorisation, and commercial advertising or brokering is illegal.",
+  "contractNote": "For intended parents in the UK, a written surrogacy agreement is not legally binding and cannot compel the surrogate's consent after birth. Under the Surrogacy Arrangements Act 1985, commercial brokering and advertising are criminalised, and any payment above reasonable expenses requires family court authorisation before a parental order is granted.",
+  "faq": [
+    {
+      "q": "Who can apply for a UK parental order as intended parents?",
+      "a": "Under DHSC guidance for England and Wales, intended parents may be married, civil-partnered or cohabiting couples (opposite-sex or same-sex), or single individuals, provided at least one applicant has a genetic link to the child and UK domicile or permanent residence requirements are met."
+    },
+    {
+      "q": "How much can intended parents pay a surrogate in the UK?",
+      "a": "Only reasonable expenses (such as maternity clothes, travel and loss of earnings) may be paid without court scrutiny, with HFEA citing Surrogacy UK reports of 10,000 to 15,000 pounds typically reimbursed. Payments beyond reasonable expenses require family court authorisation."
+    },
+    {
+      "q": "When do intended parents become legal parents in the UK?",
+      "a": "Only after the family court grants a post-birth parental order (applied for within 6 months of birth on form C51 with the surrogate's A101A consent). Until then, the surrogate is the legal mother at birth."
+    },
+    {
+      "q": "Did UK surrogacy law reform take effect?",
+      "a": "No. Although the Law Commission published a draft Bill in March 2023, an April 2025 government letter recorded that surrogacy law reform is not currently a priority, so existing HFEA 2008 and 1985 Act rules remain in force."
+    }
+  ],
   "basis": "assisted-reproduction-law",
   "eligibility": "A government guidance page on the legal process describes who may use the route: intended parents may be a different-sex or a same-sex couple, married, in a civil partnership or living together, or an individual regardless of relationship status, and a parental order application requires at least one applicant to be genetically related to the child. What that page does not settle is the money question, or how a court weighs an application once it is filed; the facts below keep those separate. Domicile in the United Kingdom is treated on this site as its own question, and the guide about bringing a child home names the source that raises it.",
   "admits": [

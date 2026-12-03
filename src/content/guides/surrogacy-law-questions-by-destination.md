@@ -7,13 +7,20 @@ category: destinations
 topic: legal
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-14"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-10-14"
 jurisdictions: ["us", "gb", "ca", "co", "gr"]
 evidence: framework
 relatedTools: ["tools/destination-research-checklist", "tools/agency-question-checklist"]
 sources: []
-related: ["guides/surrogacy-legal-considerations", "guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-costs-outside-a-quote"]
+related: ["guides/surrogacy-legal-considerations", "guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-law-changes-by-date", "guides/kazakhstan-surrogacy-ban-for-foreigners"]
+faq:
+  - question: "Why do 'where is surrogacy legal' rankings mislead intended parents?"
+    answer: "Most ranking pages are written by agencies selling programs in a specific country. Without primary statutory citations and post-birth parentage steps, a ranking confuses commercial marketing with legal enforceability."
+  - question: "What six questions should decide a surrogacy destination?"
+    answer: "Compare enforceability of the contract, how legal parentage transfers, intended parent eligibility, payment and compensation rules, exit passport/consular processing, and effective statute dates."
+  - question: "Why should intended parents check statutory effective dates before choosing a destination?"
+    answer: "Surrogacy access rules can change quickly by statute, as happened in Greece in May 2025 and Kazakhstan in July 2026. Checking enacted dates prevents relying on outdated guides."
 ---
 
 Almost every "where is surrogacy legal" page on the internet is written by someone who sells programs in the countries it recommends. That is not a conspiracy. It is simply that the parties with the most traffic are the parties with a commercial reason to rank destinations, and ranking is not something anyone can do honestly without data.

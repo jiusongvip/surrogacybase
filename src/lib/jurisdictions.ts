@@ -20,9 +20,15 @@ type ZhSubJurisdiction = {
   status: 'permitted' | 'restricted' | 'prohibited' | 'unlegislated';
   note?: string;
 };
+type ZhFaq = { q: string; a: string };
 type ZhRecord = {
   name: string;
   region: string;
+  titleTag?: string;
+  metaDescription?: string;
+  countrySummary?: string;
+  contractNote?: string;
+  faq?: ZhFaq[];
   eligibility: string;
   paymentModel: string;
   parentage: string;
@@ -64,6 +70,9 @@ export function localize(data: Jurisdiction, lang: Lang): Jurisdiction {
   if (zh.openQuestions.length !== data.openQuestions.length) {
     throw new Error(`${data.code}: ${data.openQuestions.length} open questions in English, ${zh.openQuestions.length} in Chinese`);
   }
+  if (data.faq.length > 0 && (!zh.faq || zh.faq.length !== data.faq.length)) {
+    throw new Error(`${data.code}: ${data.faq.length} FAQ items in English, ${zh.faq?.length ?? 0} in Chinese`);
+  }
 
   /*
    * The timeline is optional on the Chinese side because a record can gain one without every
@@ -98,6 +107,11 @@ export function localize(data: Jurisdiction, lang: Lang): Jurisdiction {
     ...data,
     name: zh.name,
     region: zh.region,
+    titleTag: zh.titleTag ?? data.titleTag,
+    metaDescription: zh.metaDescription ?? data.metaDescription,
+    countrySummary: zh.countrySummary ?? data.countrySummary,
+    contractNote: zh.contractNote ?? data.contractNote,
+    faq: zh.faq ?? data.faq,
     eligibility: zh.eligibility,
     paymentModel: zh.paymentModel,
     parentage: zh.parentage,

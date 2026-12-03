@@ -8,12 +8,19 @@ topic: process
 featured: true
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-19"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-10-14"
 jurisdictions: ["us", "gb", "ca"]
 evidence: verified
 relatedTools: ["tools/destination-research-checklist", "tools/agency-question-checklist"]
-related: ["guides/surrogacy-cost", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-legal-considerations", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-law-questions-by-destination"]
+related: ["guides/surrogacy-cost", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-legal-considerations", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-law-questions-by-destination", "guides/surrogacy-clinic-vs-agency", "guides/surrogacy-success-rates-40177-transfers", "guides/bringing-your-child-home"]
+faq:
+  - question: "How long does a gestational surrogacy journey usually take from start to birth?"
+    answer: "A typical journey spans 14 to 24 months across destination review, embryo creation or transfer prep, surrogate screening, contract execution, pregnancy, and post-birth parentage or passport paperwork. Delays happen most often around surrogate matching, medical clearance, and post-birth consular appointments."
+  - question: "When do independent lawyers review the gestational carrier contract?"
+    answer: "Under professional guidelines such as FIGO and AAARA practice, medical and psychological screening finish first, then separate legal counsel for the intended parents and the surrogate finalize and sign the contract before escrow funding or transfer medications begin."
+  - question: "Why should intended parents prepare embryos or fertility testing before signing with an agency?"
+    answer: "Clinic clearance and embryo creation often take two to four months on their own. Separating clinic readiness from agency matching avoids locking money into an agency agreement before knowing your viable embryo count."
 sources:
   - label: "FIGO position statement on surrogacy"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12553094/"

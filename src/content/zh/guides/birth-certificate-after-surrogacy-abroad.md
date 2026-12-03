@@ -8,12 +8,19 @@ topic: legal
 featured: true
 published: true
 publishedOn: "2026-10-15"
-updatedOn: "2026-10-22"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-15"
-jurisdictions: ["us", "ca", "gb", "co", "gr"]
+jurisdictions: ["us", "ca", "gb", "co", "gr", "ge"]
 evidence: verified
 relatedTools: ["tools/destination-research-checklist"]
-related: ["guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/bringing-your-child-home", "guides/uk-parental-order-six-month-limit", "guides/surrogacy-costs-outside-a-quote"]
+related: ["guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/bringing-your-child-home", "guides/uk-parental-order-six-month-limit", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-contracts-in-georgia", "guides/colombia-surrogacy-laws-and-parentage"]
+faq:
+  - question: "为什么境外代孕的出生证明没有附加证明书会被退回？"
+    answer: "本国户籍登记或护照审批部门无法直接核验境外印章真伪。根据1961年《海牙取消外国公文书认证要求公约》，必须先由出生国主管机关出具附加证明书，证明原件上的签名与印章属实。"
+  - question: "加盖了附加证明书，就说明本国承认出生证明上的父母身份吗？"
+    answer: "不是。附加证明书仅核验公文书签署机关和印章的真实性，并不审查或取代本国实体亲权法；意向父母是否被本国承认为法律父母，仍取决于本国法律与领事或法院登记规则。"
+  - question: "出生证明办了附加证明书后，还需要认证翻译件吗？"
+    answer: "通常仍需要。接收机关一般要求将认证翻译件与附加证明书原件一并提交，部分司法辖区还会要求连同附加证明书页面一起翻译。"
 sources:
   - label: "1961 年 10 月 5 日取消外国公文书认证要求的公约：现状表"
     url: "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41"

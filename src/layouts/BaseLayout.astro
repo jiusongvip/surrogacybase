@@ -74,9 +74,17 @@ const orgLd = {
   '@type': 'Organization',
   '@id': `${Astro.site!.origin}/#organization`,
   name: SITE.team,
-  url: Astro.site!.origin,
+  alternateName: SITE.name,
+  url: `${Astro.site!.origin}/`,
   logo: `${Astro.site!.origin}/logo.png`,
   description: SITE.description,
+  publishingPrinciples: absoluteFromPath(Astro.site, localizedPath(lang, '/editorial-policy')),
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'editorial corrections and privacy requests',
+    email: SITE.contactEmail,
+    url: `${absoluteFromPath(Astro.site, localizedPath(lang, '/about'))}#contact`,
+  },
 };
 ---
 

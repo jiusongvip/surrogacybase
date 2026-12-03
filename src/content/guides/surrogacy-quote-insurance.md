@@ -7,13 +7,20 @@ category: cost
 topic: cost
 published: true
 publishedOn: "2026-10-31"
-updatedOn: "2026-10-31"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-30"
 jurisdictions: []
 evidence: framework
 relatedTools: ["tools/agency-quote-comparison", "tools/agency-question-checklist"]
 sources: []
-related: ["guides/surrogacy-cost", "guides/surrogacy-costs-outside-a-quote", "guides/failed-surrogacy-cycle", "guides/surrogacy-escrow-accounts-and-payment-stages"]
+related: ["guides/surrogacy-cost", "guides/surrogacy-costs-outside-a-quote", "guides/failed-surrogacy-cycle", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-refund-guarantee"]
+faq:
+  - question: "Does the insurance line in a quote cover the baby?"
+    answer: "The line usually names a policy rather than a scope. Ask for the clause that begins the child's cover and the date it is written against. Until you have that, a line labelled insurance has not told you anything about the child."
+  - question: "Can we arrange cover ourselves instead?"
+    answer: "Sometimes, and the timing decides whether it is possible at all. Whether an application can be made, by whom, and at which point it stops being accepted are questions for an insurer and for the country involved, and they are worth asking before the transfer rather than after a bill arrives."
+  - question: "Is a larger contingency reserve the simpler answer?"
+    answer: "It answers the bill and not the question. A reserve absorbs a cost you have already been charged. It does not tell you who was obliged to pay it, and the obligation is what a policy, an escrow term or a contract is for."
 ---
 
 A surrogacy quote is an inventory. It lists work: screening, medication, the transfer, the carrier's fee, the legal file. Every line has a number, the numbers add up, and the total fits in a column.

@@ -10,15 +10,33 @@ import PageLayout from '@/layouts/PageLayout.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import HeroPurpose from '@/components/ui/HeroPurpose.astro';
 import Icon from '@/components/ui/Icon.astro';
+import NextStep from '@/components/content/NextStep.astro';
 import QuoteComparison from '@/components/tools/QuoteComparison.astro';
+import { NEXT_STEP } from '@/data/next-steps';
 import { QUOTE_PAGE, TOOLS_INDEX_PAGE } from '@/data/tool-pages';
-import { langFromPath, localizedPath } from '@/i18n/paths';
+import { LANG_META } from '@/i18n/config';
+import { absoluteFromPath, langFromPath, localizedPath } from '@/i18n/paths';
 
 const lang = langFromPath(Astro.url.pathname);
 const copy = QUOTE_PAGE[lang];
+const pageUrl = absoluteFromPath(Astro.site, localizedPath(lang, '/tools/agency-quote-comparison'));
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: copy.title,
+    description: copy.description,
+    url: pageUrl,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    inLanguage: LANG_META[lang].htmlLang,
+    isAccessibleForFree: true,
+    publisher: { '@id': `${Astro.site!.origin}/#organization` },
+  },
+];
 ---
 
-<PageLayout title={copy.title} titleTag={copy.titleTag} description={copy.description}>
+<PageLayout title={copy.title} titleTag={copy.titleTag} description={copy.description} jsonLd={jsonLd}>
   <Breadcrumbs
     crumbs={[{ label: TOOLS_INDEX_PAGE[lang].label, href: localizedPath(lang, '/tools') }, { label: copy.h1 }]}
   />
@@ -92,5 +110,7 @@ const copy = QUOTE_PAGE[lang];
     </div>
   </section>
 
-  <div class="h-16"></div>
+  <section class="shell mt-12 pb-16">
+    <NextStep secondaryHref={localizedPath(lang, '/tools/cost-figures')} secondaryLabel={NEXT_STEP[lang].costGuide} />
+  </section>
 </PageLayout>

@@ -10,18 +10,34 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import Icon from '@/components/ui/Icon.astro';
+import { SITE } from '@/const';
 import { EDITORIAL_PAGE, EDITORIAL_REVISION } from '@/data/policy-pages';
+import { LANG_META } from '@/i18n/config';
 import { formatDate } from '@/lib/dates';
-import { langFromPath } from '@/i18n/paths';
+import { absoluteFromPath, langFromPath, localizedPath } from '@/i18n/paths';
 import { fill } from '@/i18n/ui';
 
 const UPDATED_ON = EDITORIAL_REVISION;
 
 const lang = langFromPath(Astro.url.pathname);
 const copy = EDITORIAL_PAGE[lang];
+const pageUrl = absoluteFromPath(Astro.site, localizedPath(lang, '/editorial-policy'));
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: copy.title,
+    description: copy.description,
+    url: pageUrl,
+    inLanguage: LANG_META[lang].htmlLang,
+    dateModified: UPDATED_ON,
+    publisher: { '@id': `${Astro.site!.origin}/#organization` },
+    reviewedBy: { '@type': 'Organization', name: SITE.board },
+  },
+];
 ---
 
-<PageLayout title={copy.title} titleTag={copy.titleTag} description={copy.description} updatedOn={UPDATED_ON}>
+<PageLayout title={copy.title} titleTag={copy.titleTag} description={copy.description} updatedOn={UPDATED_ON} jsonLd={jsonLd}>
   <Breadcrumbs crumbs={[{ label: copy.title }]} />
 
   <article class="shell py-10 max-w-[74ch]">

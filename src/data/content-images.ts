@@ -185,6 +185,42 @@ export const CONTENT_IMAGES: Record<string, ContentImage> = {
     en: 'A handwritten ledger page with three blank price tags tied on and a pencil laid beside it',
     zh: '一张手写的账页，页边系着三张空白标签，旁边搁着一支铅笔',
   }),
+
+  /* Cut from src/assets/images/article-cost-lines.jpg, already in the repository. */
+  'surrogacy-compensation-and-payment': image('surrogacy-compensation-and-payment', null, {
+    en: 'Columns of printed cost figures and payment notes arranged on a wooden desk',
+    zh: '木桌上铺着几页打印的费用条目表与付款记录',
+  }),
+
+  /* Cut from src/assets/images/cost-breakdown.jpg, already in the repository. */
+  'surrogacy-cost-by-country': image('surrogacy-cost-by-country', null, {
+    en: 'A notebook, calculator and printed financial breakdown laid out side by side',
+    zh: '记事本、计算器与打印的费用拆解表并排放在桌面上',
+  }),
+
+  /* Cut from src/assets/images/article-destinations.jpg, already in the repository. */
+  'surrogacy-law-changes-by-date': image('surrogacy-law-changes-by-date', null, {
+    en: 'An open atlas and dated reference bookmarks laid across a table',
+    zh: '摊开的地图集与标有日期的参考书签放在桌面上',
+  }),
+
+  /* Cut from src/assets/images/stage-compass.jpg, already in the repository. */
+  'kazakhstan-surrogacy-ban-for-foreigners': image('kazakhstan-surrogacy-ban-for-foreigners', null, {
+    en: 'A brass compass resting beside a folded map and legal reference notes',
+    zh: '一只黄铜指南针放在折叠地图与法规参考笔记旁',
+  }),
+
+  /* Cut from src/assets/images/verify-standards.jpg, already in the repository. */
+  'surrogacy-contracts-in-georgia': image('surrogacy-contracts-in-georgia', null, {
+    en: 'Printed contract pages with a fountain pen and reference volume on a desk',
+    zh: '书桌上放着打印好的合同文本、一支钢笔与参考法典',
+  }),
+
+  /* Cut from src/assets/images/article-parentage.jpg, already in the repository. */
+  'colombia-surrogacy-laws-and-parentage': image('colombia-surrogacy-laws-and-parentage', null, {
+    en: 'Bound civil registry documents and a brass seal on a wooden reading desk',
+    zh: '木质阅览桌上放着装订好的民事登记文件与一枚黄铜印章',
+  }),
 };
 
 /** Entries are namespaced by collection and language, so the slug is the last path segment. */

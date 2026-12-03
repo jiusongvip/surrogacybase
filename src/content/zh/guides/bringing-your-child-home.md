@@ -7,12 +7,19 @@ category: process
 topic: process
 published: true
 publishedOn: "2026-10-17"
-updatedOn: "2026-10-22"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-17"
 jurisdictions: ["us", "gb"]
 evidence: verified
 relatedTools: ["tools/destination-research-checklist"]
-related: ["guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/birth-certificate-after-surrogacy-abroad", "guides/uk-parental-order-six-month-limit"]
+related: ["guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/birth-certificate-after-surrogacy-abroad", "guides/uk-parental-order-six-month-limit", "guides/surrogacy-contracts-in-georgia", "guides/colombia-surrogacy-laws-and-parentage"]
+faq:
+  - question: "境外代孕宝宝出生后凭什么证件乘机回国？"
+    answer: "仅凭出生证明无法跨国登机或入境。父母通常需要向驻当地使领馆申请本国护照或旅行证件，或在美国等实行出生地公民权的国家先凭出生国护照离境。"
+  - question: "使领馆通常在什么情况下会要求做DNA亲子鉴定？"
+    answer: "当孩子需要依据血缘父母取得国籍或确认亲子关系时（例如美国海外出生领事报告CRBA或部分国家领事核验），领事官员经常会要求经认证实验室出具的DNA检测报告。"
+  - question: "为什么父母要按出境和领事办理周期预留停留时间？"
+    answer: "新生儿出生证明签发、附加证明书、认证翻译、使领馆预约制证以及当地出境许可往往需要数周时间，预留充足预算和工作安排可以避免漏办关键文件。"
 sources:
   - label: "代孕：通过法院裁定成为父母"
     url: "https://selfhelp.courts.ca.gov/parentage/surrogacy"

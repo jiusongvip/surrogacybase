@@ -175,6 +175,7 @@ function inboxText(fields: {
   sourceTitle: string;
   sourceButton: string;
   language: string;
+  utm: string;
 }): string {
   const lines = [
     'New enquiry — SurrogacyBase',
@@ -190,6 +191,7 @@ function inboxText(fields: {
     fields.sourceTitle ? `Page title: ${fields.sourceTitle}` : '',
     `Button: ${fields.sourceButton || '—'}`,
     `Language: ${fields.language || '—'}`,
+    fields.utm ? `Campaign: ${fields.utm}` : '',
     `Received: ${new Date().toISOString()}`,
   ];
   return lines.filter(Boolean).join('\n');
@@ -239,6 +241,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
   const sourceTitle = line(body.sourceTitle, 200);
   const sourceButton = line(body.sourceButton, 20);
   const language = line(body.language, 8);
+  const utm = line(body.utm, 150);
 
   const fields: string[] = [];
   if (!phone || !PHONE.test(phone) || (phone.match(/\d/g) ?? []).length < 6) fields.push('phone');
@@ -259,6 +262,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
     sourceTitle,
     sourceButton,
     language,
+    utm,
   });
 
   const tasks: { channel: string; run: () => Promise<void> }[] = [];

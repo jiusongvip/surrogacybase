@@ -11,8 +11,10 @@ import Icon from '@/components/ui/Icon.astro';
 import NextStep from '@/components/content/NextStep.astro';
 import ArticleCard from '@/components/content/ArticleCard.astro';
 import { NEXT_STEP } from '@/data/next-steps';
+import { SITE } from '@/const';
 import type { CollectionEntry } from 'astro:content';
-import { langFromPath, localizedPath } from '@/i18n/paths';
+import { LANG_META } from '@/i18n/config';
+import { absoluteFromPath, langFromPath, localizedPath } from '@/i18n/paths';
 import { BASIS_LABELS, SUB_STATUS_LABELS, UI, fill } from '@/i18n/ui';
 import { formatDate } from '@/lib/dates';
 import { localize } from '@/lib/jurisdictions';
@@ -119,11 +121,47 @@ const positions = [
   { label: copy.positions.payment, value: d.paymentModel },
   { label: copy.positions.parentage, value: d.parentage },
 ];
+
+const pageTitle = fill(copy.title, { name: d.name });
+const pageTitleTag = d.titleTag ?? pageTitle;
+const pageDescription = d.metaDescription ?? fill(copy.description, { name: d.name });
+const faqs = d.faq.length > 0 ? d.faq : copy.guide.faq;
+const pageUrl = absoluteFromPath(Astro.site, localizedPath(lang, `/destinations/${d.code}`));
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: pageTitle,
+    description: pageDescription,
+    url: pageUrl,
+    inLanguage: LANG_META[lang].htmlLang,
+    dateModified: d.statusVerifiedOn,
+    about: { '@type': 'Country', name: d.name },
+    publisher: { '@id': `${Astro.site!.origin}/#organization` },
+    reviewedBy: { '@type': 'Organization', name: SITE.board },
+  },
+];
+
+if (faqs.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
 ---
 
 <PageLayout
-  title={fill(copy.title, { name: d.name })}
-  description={fill(copy.description, { name: d.name })}
+  title={pageTitle}
+  titleTag={pageTitleTag}
+  description={pageDescription}
+  updatedOn={d.statusVerifiedOn}
+  jsonLd={jsonLd}
 >
   <Breadcrumbs
     crumbs={[{ label: copy.breadcrumb, href: localizedPath(lang, '/destinations') }, { label: d.name }]}
@@ -136,6 +174,11 @@ const positions = [
       <p class="mt-4 text-[17px] leading-relaxed text-muted">
         {copy.intro}
       </p>
+      {d.countrySummary && (
+        <p class="mt-4 border-l-2 border-accent pl-4 text-[16px] leading-relaxed text-text">
+          {d.countrySummary}
+        </p>
+      )}
       <p class="mt-4 tnum text-[14px] text-muted">
         {fill(copy.checked, { date: formatDate(d.statusVerifiedOn, lang) })}
       </p>
@@ -366,7 +409,7 @@ const positions = [
 
     <section class="mt-12">
       <h2 class="text-[22px]">{copy.guide.contractHeading}</h2>
-      <p class="mt-2 max-w-[62ch] text-[16px] leading-relaxed text-muted">{copy.guide.contractIntro}</p>
+      <p class="mt-2 max-w-[62ch] text-[16px] leading-relaxed text-muted">{d.contractNote ?? copy.guide.contractIntro}</p>
       <a href={localizedPath(lang, '/guides/surrogacy-legal-considerations')} class="textlink mt-4">{copy.guide.contractLink}</a>
     </section>
 
@@ -379,7 +422,7 @@ const positions = [
     <section class="mt-12">
       <h2 class="text-[22px]">{copy.guide.faqHeading}</h2>
       <dl class="mt-6 space-y-5">
-        {copy.guide.faq.map((item) => (
+        {faqs.map((item) => (
           <div class="border-l-2 border-accent pl-5">
             <dt class="text-[17px] leading-relaxed font-medium">{item.q}</dt>
             <dd class="mt-1.5 text-[16px] leading-relaxed text-muted">{item.a}</dd>

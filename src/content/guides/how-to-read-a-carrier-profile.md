@@ -8,12 +8,19 @@ topic: choice
 featured: true
 published: true
 publishedOn: "2026-10-28"
-updatedOn: "2026-10-28"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-28"
 jurisdictions: ["us"]
 evidence: verified
 relatedTools: ["tools/agency-question-checklist"]
-related: ["guides/egg-sperm-and-surrogate-options", "guides/choosing-a-surrogacy-agency", "guides/documents-before-embryo-transfer"]
+related: ["guides/egg-sperm-and-surrogate-options", "guides/choosing-a-surrogacy-agency", "guides/documents-before-embryo-transfer", "guides/surrogacy-clinic-vs-agency"]
+faq:
+  - question: "What medical history should a gestational carrier profile show under US ASRM guidance?"
+    answer: "ASRM Practice Committee guidance recommends carriers aged 21 to 45 with at least one prior term uncomplicated pregnancy, no more than five prior deliveries or three prior cesarean deliveries, plus uterine cavity evaluation and preconception infectious disease screening."
+  - question: "Does a psychological screening in an agency profile guarantee final clinic clearance?"
+    answer: "No. Standardized psychological testing and coercion assessment must be current (within one year under ASRM guidance), and the treating IVF physician still reviews full medical records and makes the final medical clearance decision."
+  - question: "Are agencies required by the FDA to run full carrier screening before sending a profile?"
+    answer: "Under FDA regulations and ASRM commentary, gestational carriers are distinct from anonymous gamete donors in regulatory rules, so intended parents must ask whether clinic-standard screening has already been completed or only agency questionnaire intake."
 sources:
   - label: "Recommendations for practices using gestational carriers: a committee opinion (2022)"
     url: "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/"

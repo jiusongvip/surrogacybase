@@ -182,6 +182,8 @@ export const UI: Record<Lang, {
     keepReading: string;
     keepReadingNote: string;
     workingList: string;
+    destinationRecords: string;
+    faqHeading: string;
     reviewedBy: string;
     /** The board that carries the clinical review when no individual is named. */
     reviewedByTeam: string;
@@ -477,8 +479,22 @@ export const UI: Record<Lang, {
         heading: 'Explore',
         links: [
           { label: 'Home', href: '/' },
-          { label: 'Destinations', href: '/destinations' },
+          { label: 'All destinations', href: '/destinations' },
           { label: 'The process', href: '/#process' },
+          { label: 'Tools', href: '/tools' },
+        ],
+      },
+      {
+        heading: 'Destinations',
+        links: [
+          { label: 'United States', href: '/destinations/us' },
+          { label: 'Georgia', href: '/destinations/ge' },
+          { label: 'Colombia', href: '/destinations/co' },
+          { label: 'Ukraine', href: '/destinations/ua' },
+          { label: 'Kazakhstan', href: '/destinations/kz' },
+          { label: 'United Kingdom', href: '/destinations/gb' },
+          { label: 'Canada', href: '/destinations/ca' },
+          { label: 'Greece', href: '/destinations/gr' },
         ],
       },
       {
@@ -486,21 +502,18 @@ export const UI: Record<Lang, {
         links: [
           { label: 'All guides', href: '/guides' },
           { label: 'Cost guide', href: '/guides/surrogacy-cost' },
+          { label: 'Cost by country', href: '/guides/surrogacy-cost-by-country' },
           { label: 'Law and parentage', href: '/guides/surrogacy-legal-considerations' },
-          { label: 'Tools', href: '/tools' },
+          { label: 'Law changes by date', href: '/guides/surrogacy-law-changes-by-date' },
+          { label: 'Refund guarantees', href: '/guides/surrogacy-refund-guarantee' },
         ],
       },
       {
-        heading: 'About',
+        heading: 'About and legal',
         links: [
           { label: 'About us', href: '/about' },
-          { label: 'Contact us', href: '/about#contact' },
           { label: 'Editorial policy', href: '/editorial-policy' },
-        ],
-      },
-      {
-        heading: 'Legal',
-        links: [
+          { label: 'Contact us', href: '/about#contact' },
           { label: 'Privacy policy', href: '/privacy' },
           { label: 'Terms of use', href: '/terms' },
         ],
@@ -611,6 +624,8 @@ export const UI: Record<Lang, {
       keepReading: 'Keep reading',
       keepReadingNote: 'Each of these pages covers another part of the same decision.',
       workingList: 'Turn this into a working list',
+      destinationRecords: 'Destination records cited',
+      faqHeading: 'Questions people ask',
       reviewedBy: 'Reviewed by {name}, {role}.',
       reviewedByTeam: 'Reviewed by the {board}.',
       credential: 'Public credential',
@@ -1063,8 +1078,22 @@ export const UI: Record<Lang, {
         heading: '探索',
         links: [
           { label: '首页', href: '/zh' },
-          { label: '全球代孕国家', href: '/zh/destinations' },
+          { label: '全部目的地', href: '/zh/destinations' },
           { label: '代孕流程', href: '/zh#process' },
+          { label: '决策工具', href: '/zh/tools' },
+        ],
+      },
+      {
+        heading: '热门目的地',
+        links: [
+          { label: '美国', href: '/zh/destinations/us' },
+          { label: '格鲁吉亚', href: '/zh/destinations/ge' },
+          { label: '哥伦比亚', href: '/zh/destinations/co' },
+          { label: '乌克兰', href: '/zh/destinations/ua' },
+          { label: '哈萨克斯坦', href: '/zh/destinations/kz' },
+          { label: '英国', href: '/zh/destinations/gb' },
+          { label: '加拿大', href: '/zh/destinations/ca' },
+          { label: '希腊', href: '/zh/destinations/gr' },
         ],
       },
       {
@@ -1072,21 +1101,18 @@ export const UI: Record<Lang, {
         links: [
           { label: '全部指南', href: '/zh/guides' },
           { label: '费用指南', href: '/zh/guides/surrogacy-cost' },
+          { label: '各国费用对比', href: '/zh/guides/surrogacy-cost-by-country' },
           { label: '法律与亲权', href: '/zh/guides/surrogacy-legal-considerations' },
-          { label: '工具', href: '/zh/tools' },
+          { label: '法律变更时间线', href: '/zh/guides/surrogacy-law-changes-by-date' },
+          { label: '退款保证解析', href: '/zh/guides/surrogacy-refund-guarantee' },
         ],
       },
       {
-        heading: '关于',
+        heading: '关于与法律',
         links: [
           { label: '关于我们', href: '/zh/about' },
-          { label: '联系我们', href: '/zh/about#contact' },
           { label: '编辑方针', href: '/zh/editorial-policy' },
-        ],
-      },
-      {
-        heading: '法律',
-        links: [
+          { label: '联系我们', href: '/zh/about#contact' },
           { label: '隐私政策', href: '/zh/privacy' },
           { label: '使用条款', href: '/zh/terms' },
         ],
@@ -1187,6 +1213,8 @@ export const UI: Record<Lang, {
       keepReading: '继续阅读',
       keepReadingNote: '以下页面各自涉及同一项决定的另一个部分。',
       workingList: '将上述内容转化为一份可执行的清单',
+      destinationRecords: '本文涉及的目的地记录',
+      faqHeading: '常见问题',
       reviewedBy: '由 {name}（{role}）审阅。',
       reviewedByTeam: '由 {board} 审阅。',
       credential: '公开资历',

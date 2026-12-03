@@ -1,18 +1,27 @@
 ---
 title: "英国亲权令：六个月期限，以及它卡住谁"
 titleTag: "英国亲权令的六个月期限"
-description: "六个月截止期、基因联系、居住要求与代孕者的同意，对按英国法律规划分娩的意向父母意味着什么。"
+description: "六个月截止期、基因联系、住所地要求与代孕者同意，对按英国法律规划代孕的意向父母意味着什么。漏掉任何一项都会导致申请受阻。"
 type: guide
 category: process
 topic: process
 published: true
 publishedOn: "2026-10-15"
-updatedOn: "2026-10-15"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-15"
 jurisdictions: ["gb"]
 evidence: verified
 relatedTools: ["tools/agency-question-checklist", "tools/destination-research-checklist"]
-related: ["guides/surrogacy-legal-considerations", "guides/surrogacy-process", "guides/surrogacy-law-questions-by-destination"]
+related: ["guides/surrogacy-legal-considerations", "guides/surrogacy-process", "guides/surrogacy-law-questions-by-destination", "guides/bringing-your-child-home", "guides/birth-certificate-after-surrogacy-abroad"]
+faq:
+  - question: "英国意向父母超过六个月期限还能申请亲权令吗？"
+    answer: "《2008年人类受精与胚胎学法案》第54条规定申请应在孩子出生后六个月内提出。英国高等法院在少数个案中基于儿童福祉批准过逾期申请，但逾期会带来显著法律风险。"
+  - question: "申请英国亲权令是否必须有至少一位意向父母与孩子有基因联系？"
+    answer: "是的。根据第54条与第54A条，至少一位意向父母（或单一申请人）必须提供自身配子，使孩子与申请人之间存在遗传联系。"
+  - question: "代孕者什么时候出具的亲权令同意书才有效？"
+    answer: "在分娩前或出生后六周内签署的同意不符合法定要求。代孕者（及其配偶或民事伴侣，如适用）必须在孩子出生满六周后自由且无条件地签署同意。"
+  - question: "如果境外代孕后未及时办理英国亲权令会怎样？"
+    answer: "即使境外出生证明上写了意向父母的名字，英国法律也不会自动承认其法律父母身份。父母通常还需先为孩子办理护照或旅行证件才能回国，并仍须在英国法院完成亲权令程序。"
 sources:
   - label: "使用代孕者或配子捐赠者时的法律权利：成为孩子的法律父母"
     url: "https://www.gov.uk/legal-rights-when-using-surrogates-and-donors/become-the-childs-legal-parent"

@@ -1,17 +1,26 @@
 ---
-title: "After a Failed Transfer, Should You Change Clinics?"
-titleTag: "Surrogacy: Change Clinics After a Failure"
-description: "A failed transfer is an outcome, not a verdict on the clinic: what the clinic owes you before you decide, which signals belong to it and what leaving costs."
+title: "After a Failed Transfer: Change Clinics or Change Surrogates?"
+titleTag: "Failed Transfer: Change Clinic or Surrogate"
+description: "After a failed embryo transfer, separate clinic protocol questions from carrier factors: what records the clinic owes you, when rematching a surrogate applies, and what changing costs."
 type: guide
 category: agencies
 topic: choice
 published: true
 publishedOn: "2026-10-31"
-updatedOn: "2026-10-31"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-30"
 jurisdictions: []
 evidence: framework
 relatedTools: ["tools/agency-question-checklist"]
+faq:
+  - question: "Is one failed transfer enough to change clinics?"
+    answer: "There is no rule, and a page that supplied one would be inventing it. The useful test is not the number of failures but whether the record explains what happened. An explanation you can evaluate is worth more than a fresh start you cannot."
+  - question: "Will a new clinic tell us the last one got it wrong?"
+    answer: "Rarely in writing, and a clinic that criticises a competitor too readily is telling you something about how it will describe you later. The question that produces usable information is not whether the last clinic was wrong but what this one would do differently."
+  - question: "Does changing the clinic change the surrogacy agreement?"
+    answer: "It can. The agreement usually names a clinic, sometimes a country, and often a fee schedule tied to both. Read the replacement clause before you read the new clinic's brochure, and check whose consent the clause requires."
+  - question: "After a failed transfer, should we change clinics or change surrogates?"
+    answer: "They solve different problems. Embryo grading, lab records, stimulation or transfer protocol point toward a clinic review, while repeated lining issues, carrier withdrawal or medical re-clearance point toward rematch clauses in your agency and carrier agreements."
 sources:
   - label: "Your Medical Records (HIPAA)"
     url: "https://www.hhs.gov/hipaa/for-individuals/medical-records/index.html"
@@ -19,12 +28,12 @@ sources:
     publishedOn: "2025-05-30"
     verifiedOn: "2026-12-02"
     supports: "The Privacy Rule gives covered patients, with few exceptions, the right to inspect and receive a copy of their medical and billing records; a provider may charge reasonable copying and mailing costs but not for searching or retrieving; psychotherapy notes are excluded; and the guidance is limited by the Ciox Health v. Azar court order. Read as a US rule, not a statement about other jurisdictions."
-related: ["guides/failed-surrogacy-cycle", "guides/how-to-read-a-clinic-published-success-rate", "guides/surrogacy-clinic-vs-agency", "guides/surrogacy-escrow-accounts-and-payment-stages"]
+related: ["guides/failed-surrogacy-cycle", "guides/how-to-read-a-clinic-published-success-rate", "guides/surrogacy-clinic-vs-agency", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-refund-guarantee", "guides/choosing-a-surrogacy-agency"]
 ---
 
-A failed transfer arrives as a verdict when it is only an outcome. The appointment where it is announced is often the worst possible moment to decide anything, because the two questions that matter have not been separated: did this arrangement do something wrong, and would another arrangement do better.
+A failed transfer arrives as a verdict when it is only an outcome. The appointment where it is announced is often the worst possible moment to decide anything, because three questions have not been separated: did this clinic's protocol or laboratory miss something, is changing the surrogate or carrier a contract rematch question, and would another clinic actually do better.
 
-The first question is answered by the record. The second is answered by a clinic's reasoning about that record. Neither is answered by how the news was delivered, which is what everyone remembers.
+The first question is answered by the cycle record. The second sits inside your agency and carrier agreements, where [surrogacy refund guarantees and rematch clauses](/guides/surrogacy-refund-guarantee) set out whether a rematch is covered. Neither is answered by how the news was delivered, which is what everyone remembers.
 
 ## What a failed transfer is evidence of
 
@@ -85,7 +94,7 @@ The last question is the one that reveals whether the clinic has done this befor
 
 Whether changing clinics is the right clinical decision belongs to a consultation with a doctor who has read the record, and possibly to a second opinion obtained deliberately. This page describes what to obtain before deciding and what the change costs, not whether to make it.
 
-It also cannot tell you whether the first clinic was at fault. That question has a legal form, and whether a complaints route exists — and what it can decide — is a question for the rules where you are.
+It also cannot tell you whether the first clinic was at fault. That question has a legal form, and whether a complaints route exists, and what it can decide, is a question for the rules where you are.
 
 ## Questions people ask
 

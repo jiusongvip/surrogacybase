@@ -7,12 +7,19 @@ category: process
 topic: process
 published: true
 publishedOn: "2026-10-28"
-updatedOn: "2026-10-28"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-28"
 jurisdictions: ["us"]
 evidence: verified
 relatedTools: ["tools/agency-question-checklist", "tools/cost-figures"]
-related: ["guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/documents-before-embryo-transfer", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-success-rates-40177-transfers", "guides/how-to-read-a-carrier-profile", "guides/changing-clinics-after-a-failed-transfer"]
+related: ["guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/documents-before-embryo-transfer", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/surrogacy-success-rates-40177-transfers", "guides/how-to-read-a-carrier-profile", "guides/changing-clinics-after-a-failed-transfer", "guides/surrogacy-refund-guarantee"]
+faq:
+  - question: "一次代孕周期失败之后，后续步骤由谁拍板？"
+    answer: "分别由三方决定：已签署合同限制剩余移植尝试次数上限与重新匹配费用；诊所与意向父母决定冷冻胚胎的保管与使用；代孕者本人保留是否继续用药移植的身体自主决定权。"
+  - question: "一般代孕合同里约定包含多少次胚胎移植尝试？"
+    answer: "依 ASRM 实务指引，治疗开始前律师向医生出具的放行确认函中应明确写出双方约定的最大移植次数及期限。超过约定上限通常需签署补充协议或重新匹配。"
+  - question: "周期失败后应该更换生殖诊所，还是更换代孕者？"
+    answer: "应先调取完整胚胎培养记录、内膜厚度与激素监测数据再作判断。换诊所主要改变实验室与促排/内膜方案，换代孕者则涉及重新医学筛查与机构重配条款。"
 sources:
   - label: "关于使用妊娠代孕者的项目的建议：委员会意见（2022）"
     url: "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/"

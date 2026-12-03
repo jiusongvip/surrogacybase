@@ -7,13 +7,20 @@ category: destinations
 topic: legal
 published: true
 publishedOn: "2026-10-14"
-updatedOn: "2026-10-14"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-10-14"
 jurisdictions: ["us", "gb", "ca", "co", "gr"]
 evidence: framework
 relatedTools: ["tools/destination-research-checklist", "tools/agency-question-checklist"]
 sources: []
-related: ["guides/surrogacy-legal-considerations", "guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-costs-outside-a-quote"]
+related: ["guides/surrogacy-legal-considerations", "guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-law-changes-by-date", "guides/kazakhstan-surrogacy-ban-for-foreigners"]
+faq:
+  - question: "为什么网上的「代孕合法国家排名」容易误导意向父母？"
+    answer: "多数排名页面由在特定国家销售项目的机构撰写。如果没有一手法律条文出处和产后亲权转移路径作为依据，所谓排名往往会把商业营销当成法律可执行性。"
+  - question: "比较代孕目的地应该先确认哪六个问题？"
+    answer: "应依次核对协议是否可执行、法律亲权如何转移、意向父母资格限制、付款与补偿规则、新生儿出境证件与领事流程，以及相关法条的生效日期。"
+  - question: "选定国家前为什么要核对法律生效日期？"
+    answer: "代孕准入规则可能因修法而迅速变化，例如希腊在2025年5月收紧居住要求、哈萨克斯坦在2026年7月关闭外国人代孕。核对生效日期可以避免被过时信息误导。"
 ---
 
 网上那些「代孕在哪儿合法」的页面，几乎都是被页面上推荐的那个国家里卖项目的人写的。这不是什么阴谋，只是最容易搜到的那一方，恰好就是有生意理由给目的地排名的那一方，而排名这件事，没有数据谁也做不诚实。

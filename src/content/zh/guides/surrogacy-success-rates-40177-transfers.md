@@ -7,12 +7,19 @@ category: process
 topic: process
 published: true
 publishedOn: "2026-10-15"
-updatedOn: "2026-10-19"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-15"
 jurisdictions: ["us"]
 evidence: verified
 relatedTools: ["tools/agency-quote-comparison", "tools/agency-question-checklist"]
-related: ["guides/surrogacy-process", "guides/surrogacy-cost", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-escrow-accounts-and-payment-stages"]
+related: ["guides/surrogacy-process", "guides/surrogacy-cost", "guides/why-no-average-surrogacy-cost", "guides/surrogacy-escrow-accounts-and-payment-stages", "guides/how-to-read-a-clinic-published-success-rate", "guides/failed-surrogacy-cycle"]
+faq:
+  - question: "美国 40,177 次妊娠代孕移植研究报告的活产率是多少？"
+    answer: "基于 2014 至 2020 年 SART CORS 数据，该研究报告每次胚胎移植的临床妊娠率为 62.4%，活产率为 47.9%，其中多胎占活产的 28.9%。"
+  - question: "47.9% 的活产率是否意味着一半意向父母最终没有抱回孩子？"
+    answer: "不是。这一数字是以单次胚胎移植为分母，而不是以每对意向父母或整段周期为分母；该研究并未公布每个家庭平均经历了几次移植。"
+  - question: "SART CORS 登记系统无法告诉您关于代孕项目的哪些信息？"
+    answer: "SART CORS 收录了美国九成以上辅助生殖诊所的临床周期数据，但并不记录代孕协议、法律与托管费用、退款条款或机构的整体项目交付结果。"
 sources:
   - label: "美国的妊娠代孕者胚胎移植"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10978240/"

@@ -7,12 +7,19 @@ category: preparation
 topic: choice
 published: true
 publishedOn: "2026-10-23"
-updatedOn: "2026-10-23"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-23"
 jurisdictions: ["gb", "us"]
 evidence: verified
 relatedTools: ["tools/agency-question-checklist", "tools/cost-figures"]
-related: ["guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-success-rates-40177-transfers", "guides/surrogacy-law-questions-by-destination"]
+related: ["guides/surrogacy-process", "guides/choosing-a-surrogacy-agency", "guides/surrogacy-clinic-vs-agency", "guides/surrogacy-success-rates-40177-transfers", "guides/surrogacy-law-questions-by-destination"]
+faq:
+  - question: "为什么诊所首页写的 IVF 成功率容易误导代孕意向父母？"
+    answer: "诊所或监管年报公布的主标题数据往往统计常规自怀周期，有时还排除了使用供卵、PGT 基因筛查或代孕的周期。判断前必须同时看分子定义与分母样本。"
+  - question: "「单次移植临床妊娠率」与「活产率」有什么本质差别？"
+    answer: "临床妊娠率只看移植后早期胎心确认，并不等于足月抱婴回家；而按启动周期或按人数计算的活产率，才反映取消周期、流产以及多次移植后的最终结局。"
+  - question: "大型代孕移植研究（如 40,177 次移植研究）和诊所自报数字有什么关系？"
+    answer: "美国大型 SART 队列研究显示代孕者单次移植活产率通常高于常规自怀患者，但此类论文依然以「移植次数」而非「意向父母家庭数」为统计单位。"
 sources:
   - label: "辅助生殖治疗 2024：趋势与数字"
     url: "https://www.hfea.gov.uk/about-us/publications/research-and-data/fertility-treatment-2024-trends-and-figures/"

@@ -2,6 +2,28 @@
   "code": "ua",
   "name": "Ukraine",
   "region": "Eastern Europe",
+  "titleTag": "Surrogacy in Ukraine: Laws & Process",
+  "metaDescription": "Surrogacy in Ukraine: married-couple eligibility, direct birth registration, commercial contracts, Bill 15507 on foreign parents, and 2026 reported cost figures.",
+  "countrySummary": "Ukraine permits gestational surrogacy exclusively for married opposite-sex couples under commercial contracts, with direct birth registration upon proof of genetic link and notarised carrier consent. Foreigners currently remain eligible, though parliamentary Bill 15507 (registered August 2026, not adopted) proposes restricting access to citizens and long-term residents.",
+  "contractNote": "Ukrainian surrogacy operates commercially under a written agreement between a married couple and the carrier, with no statutory payment cap recorded in legal-aid guidance. Parentage relies on documentary registration (genetic kinship certificate plus the carrier's notarised consent) rather than a pre-birth court judgment.",
+  "faq": [
+    {
+      "q": "Who can pursue surrogacy in Ukraine?",
+      "a": "Ukrainian rules restrict surrogacy to married couples without children; single men, single women and same-sex couples have no right to take part. Only gestational surrogacy is contemplated."
+    },
+    {
+      "q": "Is surrogacy in Ukraine still open to foreigners?",
+      "a": "Currently yes, but legislative risk is active. Bill 15507, registered in the Verkhovna Rada on 13 August 2026, proposes banning surrogacy for foreigners unless one spouse is Ukrainian and imposing a three-year permanent residence requirement; it has not been adopted."
+    },
+    {
+      "q": "How is parentage established on a Ukrainian birth certificate?",
+      "a": "Intended spouses are entered directly at birth without a court order by submitting their application, a certificate proving genetic kinship of a parent to the child, and the carrier's notarised consent."
+    },
+    {
+      "q": "How much does surrogacy cost in Ukraine?",
+      "a": "Ukraine publishes no statutory price cap. A May 2026 BBC report documented one couple paying around 65,000 pounds (87,770 US dollars) through a Kyiv agency and a carrier expecting 12,500 pounds (17,000 US dollars)."
+    }
+  ],
   "basis": "assisted-reproduction-law",
   "eligibility": "Surrogacy is applied to a married couple only: the account of the rule in Ukraine's free secondary legal aid system states that single men, single women and same-sex couples have no right to take part in a surrogacy programme, and that the procedure is available to married couples without children. Foreign citizens may commission one. Only gestational surrogacy is contemplated, and the arrangement is made on a commercial basis under a contract between the married couple and the woman carrying. The status of this route is the part a family has to watch: a bill registered in parliament in August 2026 would remove foreign intended parents altogether, and it has not been adopted, so the rule that applies today is the permissive one and the risk is legislative rather than settled.",
   "admits": [

@@ -8,12 +8,19 @@ topic: legal
 featured: true
 published: true
 publishedOn: "2026-10-15"
-updatedOn: "2026-10-22"
+updatedOn: "2026-12-03"
 reviewDueOn: "2027-04-15"
-jurisdictions: ["us", "ca", "gb", "co", "gr"]
+jurisdictions: ["us", "ca", "gb", "co", "gr", "ge"]
 evidence: verified
 relatedTools: ["tools/destination-research-checklist"]
-related: ["guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/bringing-your-child-home", "guides/uk-parental-order-six-month-limit", "guides/surrogacy-costs-outside-a-quote"]
+related: ["guides/surrogacy-process", "guides/surrogacy-legal-considerations", "guides/bringing-your-child-home", "guides/uk-parental-order-six-month-limit", "guides/surrogacy-costs-outside-a-quote", "guides/surrogacy-contracts-in-georgia", "guides/colombia-surrogacy-laws-and-parentage"]
+faq:
+  - question: "Why is a foreign surrogacy birth certificate rejected without an apostille?"
+    answer: "Domestic registrars and passport offices cannot verify foreign seals directly. Under the 1961 Hague Apostille Convention, a designated competent authority certifies the origin of the signature and seal before another member state accepts the document."
+  - question: "Does an apostille confirm that the facts on the birth certificate are legally valid in the parents' home country?"
+    answer: "No. An apostille only authenticates the public official's signature and stamp on the original certificate. Whether intended parents are recognized as legal parents at home still depends on domestic parentage law and court or consular registration."
+  - question: "Is a certified translation still required when a birth certificate already carries an apostille?"
+    answer: "Yes. Receiving authorities normally require a certified or sworn translation attached alongside the apostilled original, and some jurisdictions require translating the apostille page as well."
 sources:
   - label: "Convention of 5 October 1961 Abolishing the Requirement of Legalisation for Foreign Public Documents: status table"
     url: "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41"

@@ -1,0 +1,24 @@
+---
+import { fill } from '@/i18n/ui';
+
+type Props = {
+  template: string;
+  email: string;
+  tokens?: Record<string, string | number>;
+};
+
+const { template, email, tokens = {} } = Astro.props;
+const PLACEHOLDER = '__SB_EMAIL_TOKEN__';
+const resolved = fill(template, { ...tokens, email: PLACEHOLDER });
+const parts = resolved.split(PLACEHOLDER);
+const safeEmailHtml = `<!--email_off-->${email.replace(/[<>&"']/g, '')}<!--/email_off-->`;
+---
+
+{
+  parts.map((part, idx) => (
+    <>
+      {part}
+      {idx < parts.length - 1 && <Fragment set:html={safeEmailHtml} />}
+    </>
+  ))
+}

@@ -2,6 +2,28 @@
   "code": "us",
   "name": "United States",
   "region": "North America",
+  "titleTag": "Surrogacy in USA: State Laws & Costs",
+  "metaDescription": "Surrogacy in the United States: 21 expressly permissive states, restricted states, state-court parentage orders, and published USD 20,000 to 200,000 cost components.",
+  "countrySummary": "The United States has no federal surrogacy statute: 21 states expressly permit gestational surrogacy by statute, while states such as Arizona, Indiana, Nebraska and Louisiana restrict or void agreements. Compensation and parentage orders are set state by state, with peer-reviewed sources citing program costs up to 200,000 US dollars.",
+  "contractNote": "In the United States, enforceability depends entirely on which state's law governs the agreement and where the child is born. Contracts in states such as Indiana and Nebraska are unenforceable, Louisiana limits agreements to married heterosexual genetic parents, and independent legal counsel for each party is standard or required in permissive states.",
+  "faq": [
+    {
+      "q": "Is surrogacy legal across the entire United States?",
+      "a": "No. There is no federal surrogacy law. According to ASRM's state-by-state survey, 21 states expressly permit gestational surrogacy by statute, several states have no specific statute or case law, and states such as Arizona, Indiana and Nebraska prohibit or refuse to enforce gestational carrier contracts."
+    },
+    {
+      "q": "How much does surrogacy cost in the United States?",
+      "a": "A peer-reviewed overview citing 2020 figures puts US medical costs at 20,000 to 80,000 US dollars, legal support at 3,000 to 15,000 dollars, recruiting programs at 6,000 to 54,000 dollars, carrier compensation at 20,000 to 55,000 dollars, and a complete process ceiling at up to 200,000 dollars."
+    },
+    {
+      "q": "How is legal parentage established in the US?",
+      "a": "Parentage is established under state law and state court practice rather than federally. Whether a US parentage order, birth certificate or US passport leads to legal recognition in your home country is a separate legal question to verify before starting."
+    },
+    {
+      "q": "Can international intended parents use US surrogacy?",
+      "a": "No federal law bars foreign intended parents from US surrogacy, and state rules determine eligibility and court orders. You still must verify whether your home country recognises a US parentage order and what travel documents your child will need to return home."
+    }
+  ],
   "basis": "mixed-patchwork",
   "eligibility": "There is no federal surrogacy law. Each state sets its own rules, and they differ enough that a state has to be examined on its own. ASRM's survey of state law lists gestational surrogacy as expressly permitted by statute in California, Colorado, Connecticut, Florida, Idaho, Illinois, Iowa, Massachusetts, Michigan, Nevada, New Hampshire, New Jersey, New York, Oklahoma, Rhode Island, Texas, Utah, Vermont, Virginia, Washington and West Virginia, and records other states as having no statutes or published case law either permitting or prohibiting it.",
   "paymentModel": "Not a single national rule. Compensation is governed state by state, and no statement about what may be paid across the whole country is supported by the sources available here.",
