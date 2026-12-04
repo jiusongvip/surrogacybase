@@ -464,14 +464,14 @@ export const UI: Record<Lang, {
     siteDescription: SITE.description,
     nav: [
       { label: 'Destinations', href: '/destinations' },
+      { label: 'Costs & Quotes', href: '/costs' },
       { label: 'Guides', href: '/guides' },
-      { label: 'Tools', href: '/tools' },
-      { label: 'About', href: '/about' },
+      { label: 'How We Help', href: '/about' },
     ],
-    cta: { label: 'Free plan review', href: '/#assessment' },
+    cta: { label: 'Free 1-on-1 Q&A', href: '/#assessment' },
     enquiryDialog: {
-      title: 'Free plan review and quote check',
-      subtitle: 'Compare destinations for your situation, or have an independent advisor check an agency quote for missing costs. Free, reply in 1 to 2 working days, and nothing is shared with any clinic or agency without your permission.',
+      title: 'Free 1-on-1 chat on WhatsApp or WeChat',
+      subtitle: 'Stuck on country rules, an agency quote, or parentage paperwork? Leave your handle and someone who knows these rules will reply in 1 to 2 working days, text or voice. We don’t pass your details to any clinic or agency unless you ask.',
       close: 'Close',
     },
     footerGroups: [
@@ -480,8 +480,9 @@ export const UI: Record<Lang, {
         links: [
           { label: 'Home', href: '/' },
           { label: 'All destinations', href: '/destinations' },
+          { label: 'Costs & quotes', href: '/costs' },
           { label: 'The process', href: '/#process' },
-          { label: 'Tools', href: '/tools' },
+          { label: 'All tools', href: '/tools' },
         ],
       },
       {
@@ -556,9 +557,9 @@ export const UI: Record<Lang, {
       insufficient: 'Not enough verified material to recommend it',
     },
     admits: {
-      heading: 'Which families this route is open to',
+      heading: 'Which families can actually use this route',
       intro:
-        'These rows come from the same record as the legal position above, and each one names the source that states it. A family type appears only where that type is written into the provision.',
+        'Every row below comes from the same legal sources above. A family type only shows up here if the law actually mentions it.',
       notEstablished: 'No source listed above settles the position for: {families}.',
       noneForRecord:
         'None of the sources behind this record states which family types may use this route, so no answer is claimed here for any of them.',
@@ -586,18 +587,18 @@ export const UI: Record<Lang, {
         'genetic-link': 'At least one applicant has to be genetically related to the child.',
       },
       matrix: {
-        heading: 'Who each destination admits',
+        heading: 'Who each country lets apply',
         intro:
-          'Read across a row for one destination, down a column for one kind of family. A cell reading "not settled" describes how far this site\'s sources go, not the destination itself.',
+          'Read across for one country, down for one family type. "Not settled" means our sources don’t clearly say one way or the other, not that the country has no rule.',
         caption: 'Which family types each destination admits, limited to what the sources listed here establish',
         destination: 'Destination',
         legend: 'The conditions behind a marked cell, with the record they come from',
       },
     },
     costs: {
-      heading: 'Cost figures published for this destination',
+      heading: 'What public sources say it costs here',
       intro:
-        "Each number below is one a named source published, in that source's own currency, for the year stated. It is a published figure with a citation rather than a quote, and the source that printed it is linked from the row.",
+        "Every number below was published by a named source, in its own currency, for the year shown. Treat these as dated reference points rather than a quote, and click any row to check the original page.",
       none:
         'No cost figure is published here. The payment position above says what may be paid under the rules of this destination, and the questions below say what no source settled.',
       table: 'Cost figures',
@@ -621,11 +622,11 @@ export const UI: Record<Lang, {
       currency: { USD: 'US$', GBP: '£', EUR: '€', CAD: 'C$', COP: 'COL$' },
     },
     content: {
-      keepReading: 'Keep reading',
-      keepReadingNote: 'Each of these pages covers another part of the same decision.',
-      workingList: 'Turn this into a working list',
-      destinationRecords: 'Destination records cited',
-      faqHeading: 'Questions people ask',
+      keepReading: 'Worth reading next',
+      keepReadingNote: 'These pick up the next piece of the same decision.',
+      workingList: 'Put this into a working checklist',
+      destinationRecords: 'Country records mentioned here',
+      faqHeading: 'Questions people usually ask',
       reviewedBy: 'Reviewed by {name}, {role}.',
       reviewedByTeam: 'Reviewed by the {board}.',
       credential: 'Public credential',
@@ -637,28 +638,28 @@ export const UI: Record<Lang, {
         description:
           'Guides on surrogacy law, cost, destinations, agency selection, process and preparation, each written to one standard and citing a source you can open.',
         intro:
-          'Every piece answers a question you actually face, from eligibility and cost to choosing an agency, the process and the paperwork a child needs, and names the source behind its answer.',
-        startHeading: 'Start with the decision in front of you',
-        startIntro: 'You do not have to read these in order. Pick the question you need answered now.',
+          'Every guide tackles one real sticking point: eligibility, costs, vetting an agency, the timeline, or getting the baby’s paperwork sorted, with the original source linked right under it.',
+        startHeading: 'Jump to whatever you’re stuck on right now',
+        startIntro: 'No need to read from top to bottom. Pick the decision sitting in front of you.',
         paths: [
           {
-            title: 'You are building a budget',
-            body: 'Why no average exists, what a quote leaves out, how the money moves, and what a guarantee actually covers.',
+            title: 'Trying to figure out the real budget',
+            body: 'Why there’s no real average, what quotes leave off, how escrow works, and what refund guarantees actually cover.',
           },
           {
-            title: 'You are choosing a destination',
-            body: 'The questions a legal system has to answer, the paperwork your child needs, and the deadlines around it.',
+            title: 'Narrowing down a country',
+            body: 'The legal questions that rule places out, the paperwork your child needs to fly home, and the deadlines nobody mentions early.',
           },
           {
-            title: 'You are choosing who does the work',
-            body: 'Agency, clinic and carrier are three different decisions: what a profile leaves out, and what has to be signed before the first transfer.',
+            title: 'Deciding who you’re going to trust',
+            body: 'Agency, clinic, and carrier are three separate calls: what a profile skips, and what has to be signed before a transfer.',
           },
           {
-            title: 'You are weighing the odds',
-            body: 'How a clinic reports a success rate, what the largest US transfer study counts, and what a failed cycle changes.',
+            title: 'Making sense of success rates',
+            body: 'How clinics count success rates, what the biggest US transfer dataset actually shows, and what changes after a failed cycle.',
           },
         ],
-        allHeading: 'All guides',
+        allHeading: 'All guides by topic',
         standardsLink: 'How sources are checked',
         emptyTitle: 'No guides published yet',
         emptyBody:
@@ -670,51 +671,51 @@ export const UI: Record<Lang, {
         destinationConditionsNote: 'Compare what the law actually says.',
       },
       jurisdiction: {
-        title: 'Surrogacy in {name}: a complete guide',
+        title: 'Surrogacy in {name}',
         description:
           'Surrogacy in {name}: legal basis, the process, costs, contracts and how parentage is set after birth. Every position carries its source and check date.',
-        heading: 'Surrogacy in {name}: the complete guide to law, process, cost and contract',
+        heading: 'Surrogacy in {name}: the law, the costs, and how contracts hold up',
         intro:
-          'Each position below names its source and the date it was last checked. Where a rule depends on your circumstances, it says so instead of guessing.',
+          'Every point below links to its original source and the date someone checked it. When a rule depends on your specific setup, we say so instead of filling in the blank.',
         checked: 'Positions checked {date}',
         insufficient:
           'There is not enough verifiable public material on {name} for us to present it as a workable destination. Read it as a list of open questions, and take it to a lawyer qualified there before making any plan.',
         positions: {
           legalBasis: 'Legal basis',
-          whoMayCommission: 'Who may commission',
-          payment: 'Payment',
-          parentage: 'Parentage',
+          whoMayCommission: 'Who can apply',
+          payment: 'What can be paid',
+          parentage: 'Parentage at birth',
         },
         atGlance: {
           basis: 'Legal basis',
           international: 'Intended parents from abroad',
-          families: 'Families the route names',
+          families: 'Families named in the rule',
           cost: 'Published cost',
           noCost: 'None published',
         },
         atGlanceNone: 'No family type is named',
-        timelineTitle: 'What changed, and when',
+        timelineTitle: 'What changed, and when it happened',
         timelineIntro:
-          'Dates come from the same sources as the positions below. An entry that says a bill was not adopted is there because the record would be misleading without it.',
-        restsTitle: 'What each position rests on',
+          'Dates come from the same sources below. If a bill was proposed and never passed, we still list it because leaving it out creates rumors.',
+        restsTitle: 'Sources behind every point on this page',
         citeChecked: ', checked {date}',
-        openTitle: 'What still needs local advice',
+        openTitle: 'Questions you still need a local lawyer for',
         openIntro:
-          'These are the questions a source in {name} did not settle. They are the ones worth paying a locally qualified lawyer for.',
-        compareTitle: 'Comparing more than one place?',
+          'Public sources in {name} don’t settle these cleanly. These are the exact questions worth paying a local lawyer to answer in writing.',
+        compareTitle: 'Weighing a few countries at once?',
         compareBody:
-          'The comparison only means something when each destination is read against the same set of questions: eligibility, parentage, payment rules and what happens if the plan changes.',
+          'Comparing countries only helps if you hold them to the same questions: who qualifies, how parentage works, what you can pay, and what happens if plans change.',
         legalFramework: 'Legal framework',
         openChecklist: 'Work through the checklist',
         compareBoard: 'Compare destinations side by side',
         documentsGuide: 'Documents after birth',
         costFiguresLink: 'See every published cost figure',
         breadcrumb: 'Destinations',
-        relatedTitle: 'Related reading for {name}',
-        relatedIntro: 'Articles that focus on {name} and the questions people ask about going there.',
+        relatedTitle: 'More reading on {name}',
+        relatedIntro: 'Guides that dig into {name} and the snags people usually hit there.',
         legalMap: {
-          title: 'Where surrogacy is legal',
-          intro: 'This jurisdiction sets the rules below the national level, so whether surrogacy is open depends on where you go. The states named here are taken from the same sources as the positions below.',
+          title: 'Which states or regions allow it',
+          intro: 'Here the rules aren’t set nationally, so where you go inside the country changes everything. Every region below comes from the same sources cited on this page.',
           permittedLabel: 'Expressly permitted by statute',
           restrictedLabel: 'Restricted or unenforceable',
           prohibitedLabel: 'Prohibited',
@@ -723,23 +724,23 @@ export const UI: Record<Lang, {
             'The remaining states and territories have no statute or published case law that this record found specifically permitting or prohibiting surrogacy. Each still has to be checked on its own before any plan is made.',
         },
         guide: {
-          processHeading: 'The process, stage by stage',
+          processHeading: 'How the process runs here, step by step',
           processIntro:
-            'A surrogacy programme is a run of separate stages, not one decision. The order shifts with the destination and with whether you need donated eggs or sperm. The full walkthrough, with the questions each stage raises:',
+            'Surrogacy isn’t one big decision, it’s nine smaller ones stacked together. The order shifts by country and whether you need donor eggs or sperm. For the full walkthrough:',
           processLink: 'Read the full process guide',
           processStages: [
             {
-              title: 'Set out your own situation',
+              title: 'Start with your own limits',
               blurb:
                 'Your medical, legal and financial facts come first, because they decide which destinations are open to you at all.',
             },
             {
-              title: 'Choose a destination before a clinic',
+              title: 'Pick the country before the clinic',
               blurb:
                 'The place is chosen on legal grounds, before any money moves. The legal-considerations guide lists what to confirm.',
             },
             {
-              title: 'Screening, both ways',
+              title: 'Screening on both sides',
               blurb:
                 'Your fertility work-up and the carrier’s medical and psychological screening. FIGO’s position is that psychological screening and ongoing support should be mandatory.',
             },
@@ -749,12 +750,12 @@ export const UI: Record<Lang, {
                 'How a programme pairs you with a carrier is where marketed and delivered service differ most. Ask in writing what happens if a match is not reached.',
             },
             {
-              title: 'The agreement, and the money behind it',
+              title: 'Contract and escrow',
               blurb:
                 'Before treatment, the arrangement is set down in writing and should carry the funds, not just point at them. Escrow is usually funded before the first transfer.',
             },
             {
-              title: 'Treatment and transfer',
+              title: 'Meds and transfer',
               blurb:
                 'Medication and monitoring, then the embryo transfer. From here the timeline is no longer yours: clinic schedule and the carrier’s cycle decide.',
             },
@@ -769,20 +770,20 @@ export const UI: Record<Lang, {
                 'The parentage path decides what happens in the delivery room and after. Only a lawyer in that jurisdiction can say which path applies to you.',
             },
             {
-              title: 'Bringing the child home',
+              title: 'Getting the baby home',
               blurb:
                 'Registration, passport or consular documents, and whatever your home country requires. Parents who travel to another country to give birth are not rare: a third of US surrogate transfers involved them.',
             },
           ],
-          contractHeading: 'The contract is the legal core',
+          contractHeading: 'How much weight the contract actually carries',
           contractIntro:
-            'Before any treatment begins, the arrangement should be written down and should carry the money, not merely point at it. What every contract must cover, and the clauses worth insisting on:',
+            'Before any treatment starts, the deal should be on paper and tied to real escrow funds, not vague promises. What a solid contract needs to cover:',
           contractLink: 'Read the legal-considerations guide',
-          agencyHeading: 'Choosing an agency',
+          agencyHeading: 'Picking an agency without getting sold to',
           agencyIntro:
-            'The agency is the one party whose incentives are not yours by default. We do not name agencies on this site: what follows is how to ask, and how to judge whether an agency is sound, before you sign.',
+            'An agency is the one party whose incentives don’t automatically line up with yours. We don’t publish recommended agency lists; instead, here is how to test one before you sign.',
           agencyLink: 'Read the agency-evaluation guide',
-          faqHeading: 'Questions people ask',
+          faqHeading: 'Questions people usually ask',
           faq: [
             {
               q: 'Is surrogacy legal everywhere?',
@@ -821,24 +822,24 @@ export const UI: Record<Lang, {
         description:
           'Compare surrogacy destinations on eligibility, parentage at birth, payment rules, cost scope and attendance, with every legal position sourced and dated.',
         breadcrumb: 'Destinations',
-        eyebrow: 'Verified destination records',
-        h1: 'Which surrogacy destinations suit your situation?',
+        eyebrow: 'Sourced country records',
+        h1: 'Which countries are actually open to your family?',
         lede:
-          'Four conditions decide whether a destination works: whether the rule names a family like yours, who is a legal parent at birth, what the money covers, and whether you have to attend in person. The records here set those four out for eight legal systems.',
+          'Four things usually cut a country list down fast: whether the law covers your family setup, who goes on the birth certificate, what your budget actually buys, and how many trips you can make. Here is how eight legal systems stack up.',
         notice:
           'Surrogacy law varies between countries, and inside federal countries between states and provinces. It also turns on marital status, on whether a child is genetically yours, and on nationality and residence, and those are separate tests. Nothing here is legal advice about your situation: a country that permits surrogacy has not established that you may use that route, or that the country you live in will accept the birth result.',
         ctaPick: 'Read the records',
-        ctaFactors: 'The four conditions',
+        ctaFactors: 'The four filters',
         ctaCompare: 'Compare side by side',
         stats: {
-          recorded: 'Destination records',
-          sourced: 'Positions with an openable source',
+          recorded: 'Country records',
+          sourced: 'Positions with a linkable source',
           lastCheck: 'Last checked',
         },
         picker: {
-          heading: 'Choose a destination',
+          heading: 'Pick a country to look inside',
           intro:
-            'One record per place: the legal basis, the cost figures a source has published, and the questions still open. Open a record to read the whole of it.',
+            'Each card opens the full record: legal basis, any published cost figures, and the open questions our sources couldn’t settle.',
           count: '{n} records, sorted by region',
           open: 'Open the record',
           noCost: 'None published',
@@ -853,30 +854,30 @@ export const UI: Record<Lang, {
             'A destination appears here once a dated primary legal source supports its position. The list grows at the pace of that.',
         },
         factors: {
-          heading: 'The four conditions, in order',
+          heading: 'Four filters that cut the shortlist fast',
           intro:
-            'Each one removes candidates faster than reading about it does, and each comes down to a single question you can put to a provider or to a lawyer.',
+            'Ask these four in order. Each one drops unusable countries way faster than reading brochures.',
           items: [
             {
-              q: 'Does the rule name a family like yours?',
+              q: 'Does the law actually name a family like yours?',
               a: 'That surrogacy is permitted there and that you are eligible are two different things. Where a provision says who may commission, it usually turns on marital status, a genetic link to the child, or the make-up of the family. A country described as surrogacy-friendly has answered another question.',
               test:
                 'Something a person can point at in the text of a rule is a rule. Something that comes from how many families like yours a provider has placed is practice.',
             },
             {
-              q: 'Who is the legal parent at birth?',
+              q: 'Who’s the legal parent on the day the baby is born?',
               a: 'In some systems an intended parent is named at birth. In others the woman who gives birth is the legal mother whatever the agreement said, and parentage only moves afterwards through a court. That one difference decides whether your planning ends at the delivery room or starts there.',
               test:
                 'Ask for the sequence: who is a parent on the day of birth, what application exists afterwards, who hears it, and how long a determination actually takes.',
             },
             {
-              q: 'How far does the money go?',
+              q: 'What does your budget actually cover there?',
               a: 'A destination outside your budget is not worth researching, but what decides feasibility is scope rather than the total: which stages a program includes, what may lawfully be paid to the carrier, what bills outside the quote, and what returns to you if the program stops.',
               test:
                 'Two quotes forty per cent apart can contain the same medicine. Compare item lists before comparing headline figures.',
             },
             {
-              q: 'Can you be where you are needed?',
+              q: 'Can you actually fly in when they need you there?',
               a: 'Signing before treatment, attending a court, collecting documents and staying after the birth are four separate requirements, and they usually come from clinic practice, the registrar and the court rather than from the statute. How much you can travel often settles the field before the budget does.',
               test:
                 'Get the attendance schedule in writing from whoever handles each step, and say up front how many travel windows you have.',
@@ -884,11 +885,11 @@ export const UI: Record<Lang, {
           ],
         },
         dimensions: {
-          heading: 'The ten things a comparison has to cover',
+          heading: 'The ten things we check for every country',
           paraA:
-            'Most families end up with a table of countries and one price column, and that column hides what actually decides feasibility: whether you can be named at birth, how many trips are required, and who holds the money while you wait. These are the ten fields every destination page here is written against.',
+            'Most people start with a spreadsheet of countries and one price column, which hides everything that actually decides whether a route works: birth parentage, how many trips you have to take, and who holds the cash while you wait. These ten fields are what every record here is built on.',
           paraB:
-            'A field is filled where a source supports it and left open where one does not, with the unanswered question printed under the record.',
+            'If a primary source backs it, we fill it in. If not, we leave it open and list the exact question at the bottom of the record.',
           link: 'How this site checks a source',
           items: [
             {
@@ -896,7 +897,7 @@ export const UI: Record<Lang, {
               ask: 'Statute, case law, an assisted-reproduction act, or a state-by-state patchwork?',
             },
             {
-              q: 'Who may commission',
+              q: 'Who can apply',
               ask: 'Which intended parents the rule names, and whether a genetic link is required.',
             },
             {
@@ -934,12 +935,12 @@ export const UI: Record<Lang, {
           ],
         },
         models: {
-          heading: 'Legal systems come in three shapes',
-          intro: 'The shape a system has decides how much its name can tell you. Every sentence below is quoted from a record and carries its own citation.',
+          heading: 'Three very different ways countries regulate surrogacy',
+          intro: 'Knowing which bucket a country sits in saves a lot of confusion later. Every bullet below comes straight from a sourced record.',
           cite: 'published {published}, read {verified}',
           items: [
             {
-              name: 'Parentage is transferred after the birth',
+              name: 'Parentage only moves after the birth',
               where: 'United Kingdom, and any system with a court route after delivery',
               plan:
                 'Planning cannot finish at the delivery. There is an application, a hearing, and a period in which the child is legally someone else\'s.',
@@ -950,7 +951,7 @@ export const UI: Record<Lang, {
               ],
             },
             {
-              name: 'Payment is regulated, parentage sits elsewhere',
+              name: 'National law handles money; provinces handle parentage',
               where: 'Canada, and any federal system that legislates on money but not on birth',
               plan:
                 'A country can be lawful to enter and still not be where your parentage order comes from. Read the reimbursement rules and the provincial birth rules as two separate documents.',
@@ -960,7 +961,7 @@ export const UI: Record<Lang, {
               ],
             },
             {
-              name: 'No single national rule; the state or province sets it',
+              name: 'No national rule at all; every state or province is different',
               where: 'United States, and any country where sub-national law governs',
               plan:
                 'A country name tells you almost nothing. The state, province or region sets the rule, and recognition where you live is a further legal system on top of it.',
@@ -973,9 +974,9 @@ export const UI: Record<Lang, {
           ],
         },
         questions: {
-          heading: 'Five questions that need written answers before a shortlist',
+          heading: 'Five questions to get in writing before you shortlist a country',
           intro:
-            'A destination that cannot answer these in writing is not ready to sit beside another one.',
+            'If nobody can answer these five on paper, that country isn’t ready to sit on your shortlist.',
           items: [
             'Which provision says who may commission here, and where is it published?',
             'Who is the legal mother and the legal father at birth, before any order exists?',
@@ -1009,13 +1010,13 @@ export const UI: Record<Lang, {
           ],
         },
         band: {
-          heading: 'Bring what you have found to a consultation',
+          heading: 'Bring your shortlist and any quotes you already have',
           body:
-            'This site issues no legal opinion and represents no clinic or agency. What it does hold is the documents: bring your shortlist and any quote you already have, and the unclear parts turn into specific questions to put to a lawyer.',
-          enquiry: 'Talk to an advisor',
+            'We don’t give legal opinions and we don’t represent clinics or agencies. What we can do is look through your shortlist and quotes with you and turn the fuzzy parts into sharp questions for a local lawyer.',
+          enquiry: 'Ask in a free chat',
         },
         standard: {
-          heading: 'What is inside a destination record',
+          heading: 'What goes into every country record',
           items: [
             'The legal basis: statute, case law, an assisted-reproduction act, or no single national rule.',
             'Who may commission, described as far as the sourced material goes.',
@@ -1027,10 +1028,10 @@ export const UI: Record<Lang, {
           ],
         },
         why: {
-          heading: 'How to read a record',
+          heading: 'How to read one of these records',
           body:
-            'Read the legal basis first, then who is a parent at birth, then the figures. The cost lines are grouped at the foot of a record, and a field no source reaches is left as it stands.',
-          readTitle: 'Permitted is not the same as workable',
+            'Start with the legal basis, then check who is legally the parent at birth, and look at the price last. Whatever our sources couldn’t verify stays blank on purpose.',
+          readTitle: 'Legal in the country doesn’t mean workable for you',
           readBody:
             'Eligibility, parentage, which court handles it, and what the child leaves the country on are four separate questions, and any one of them can fail alone.',
           link: 'Open the legal considerations guide',
@@ -1062,15 +1063,15 @@ export const UI: Record<Lang, {
     disclaimerEnd: '。',
     siteDescription: '代孕的独立指引：比较目的地，把费用拆成条目，厘清亲权与国籍，在付款之前核对报价。',
     nav: [
-      { label: '各国规则', href: '/zh/destinations' },
+      { label: '选国家', href: '/zh/destinations' },
+      { label: '费用与报价', href: '/zh/costs' },
       { label: '避坑指南', href: '/zh/guides' },
-      { label: '实用工具', href: '/zh/tools' },
-      { label: '关于我们', href: '/zh/about' },
+      { label: '服务与关于', href: '/zh/about' },
     ],
-    cta: { label: '免费评估方案', href: '/zh#assessment' },
+    cta: { label: '免费 1 对 1 答疑', href: '/zh#assessment' },
     enquiryDialog: {
-      title: '免费方案评估与报价审核',
-      subtitle: '不确定该选哪个国家，或手里已有机构报价单想查隐形坑，都可以在这里提交。独立顾问将在 1 至 2 个工作日内免费回复，未经您同意绝不转给任何诊所或机构。',
+      title: '微信或 WhatsApp 免费聊一次',
+      subtitle: '不管卡在选国家、看不懂机构报价单，还是对亲权和流程拿不准，留个联系方式就行。一般 1 到 2 个工作日内文字或语音回复，不经过你同意绝不转给任何诊所或机构。',
       close: '关闭',
     },
     footerGroups: [
@@ -1078,9 +1079,10 @@ export const UI: Record<Lang, {
         heading: '探索',
         links: [
           { label: '首页', href: '/zh' },
-          { label: '全部目的地', href: '/zh/destinations' },
+          { label: '选国家', href: '/zh/destinations' },
+          { label: '费用与报价', href: '/zh/costs' },
           { label: '代孕流程', href: '/zh#process' },
-          { label: '决策工具', href: '/zh/tools' },
+          { label: '全部决策工具', href: '/zh/tools' },
         ],
       },
       {
@@ -1153,8 +1155,8 @@ export const UI: Record<Lang, {
       insufficient: '可核实的材料不足，无法作为目的地推荐',
     },
     admits: {
-      heading: '这条路径向哪些家庭开放',
-      intro: '上述条目与其上的法律立场出自同一份记录，每一条均点名载明其来源。仅条文写明的家庭类型会列于此处。',
+      heading: '这里具体向哪些家庭开放',
+      intro: '下面几行跟上面的法律结论来自同一批文件，只有法条明确写到的家庭类型才会标出来。',
       notEstablished: '上面列出的来源没有就以下类型给出结论：{families}。',
       noneForRecord: '这份记录背后的来源都没有写明这条路径向哪些家庭类型开放，因此这里不为其中任何一类给出答案。',
       join: '、',
@@ -1176,17 +1178,17 @@ export const UI: Record<Lang, {
         'genetic-link': '至少一位申请人必须与孩子存在基因关系。',
       },
       matrix: {
-        heading: '各个目的地允许哪些家庭',
-        intro: '横向的一行为一个目的地，纵向的一列为一类家庭。标注「尚无结论」表明的是本站来源已核实的范围，而非该目的地本身。',
+        heading: '各国分别允许哪类家庭申请',
+        intro: '横着看是一个国家，竖着看是一类家庭。标着“尚无结论”的意思是我们查到的来源还没写明，不代表那个国家不管这事。',
         caption: '各目的地允许的家庭类型，以本处所列来源所能确定为限',
         destination: '目的地',
         legend: '标记单元格所对应的条件，及其出自哪一份记录',
       },
     },
     costs: {
-      heading: '本目的地已公布的费用数据',
+      heading: '目前能查到的当地公开费用',
       intro:
-        '下面每一项费用数据都由具名来源公布，沿用该来源的币种，并注明数据对应的年份。它是附有引证的公开数据，不是报价；公布该数据的来源就链接在这一行。',
+        '下面这些数都出自具名来源，保留原币种和统计年份。它们是有出处的参考数，不是报价单，点开每一行就能看到原文。',
       none:
         '这里没有已公布的费用数据。上面的付款立场写明了该目的地规则允许支付什么，下面的问题列出了来源无法回答的内容。',
       table: '费用数据',
@@ -1210,11 +1212,11 @@ export const UI: Record<Lang, {
       currency: { USD: '美元', GBP: '英镑', EUR: '欧元', CAD: '加元', COP: '哥伦比亚比索' },
     },
     content: {
-      keepReading: '继续阅读',
-      keepReadingNote: '以下页面各自涉及同一项决定的另一个部分。',
-      workingList: '将上述内容转化为一份可执行的清单',
-      destinationRecords: '本文涉及的目的地记录',
-      faqHeading: '常见问题',
+      keepReading: '可以接着看这几篇',
+      keepReadingNote: '这几页接着讲同一个决定的下一环。',
+      workingList: '把这些落到核对清单里',
+      destinationRecords: '这篇提到的国家档案',
+      faqHeading: '大家常问的几个问题',
       reviewedBy: '由 {name}（{role}）审阅。',
       reviewedByTeam: '由 {board} 审阅。',
       credential: '公开资历',
@@ -1225,28 +1227,28 @@ export const UI: Record<Lang, {
         titleTag: '代孕指南：法律、费用与流程',
         description: '关于代孕法律、费用、目的地、机构选择、流程与准备的指南，均按同一标准撰写，并附上可开启的来源。',
         intro:
-          '每篇都只回答一个您实际会遇到的问题：资格、费用、机构选择、流程，以及孩子出生后所需的证件，并写明其所依据的来源。',
-        startHeading: '从眼前的决定开始',
-        startIntro: '无须自第一篇读至末篇。请择取您当前最需要回答的一个问题。',
+          '每篇只死磕一个真会遇到的卡点：资格、费用、挑机构、走流程，或者孩子出生后的证件，每条结论下面都挂着原始出处。',
+        startHeading: '现在卡在哪一步，就从哪块看起',
+        startIntro: '不用从头一篇篇往下翻，直接点你眼下最犯愁的那件事。',
         paths: [
           {
-            title: '正在编制预算',
-            body: '为何不存在平均费用、报价通常不含哪些项目、资金如何流转，以及保障条款实际覆盖什么。',
+            title: '正在算预算和看报价',
+            body: '为什么没有靠谱的均价、报价单常漏什么、托管怎么运作，以及退款保证到底兜什么底。',
           },
           {
-            title: '正在选择目的地',
-            body: '法律必须回答的问题，孩子须办理的证件，以及决定亲权的期限。',
+            title: '还在纠结去哪个国家',
+            body: '哪些法律问题会直接一票否决，孩子回国要办哪些证件，以及最容易漏算的时间期限。',
           },
           {
-            title: '正在选择由谁来办',
-            body: '机构、诊所与代孕者是三个彼此独立的决定：简介不会告诉您什么，第一次移植前必须写明什么。',
+            title: '不知道该信哪家机构或诊所',
+            body: '机构、诊所和代孕者本来就是三个分开的选择：资料页不会写什么，第一次移植前必须签清什么。',
           },
           {
-            title: '正在掂量成功的可能',
-            body: '诊所如何报告成功率、美国规模最大的移植研究统计了什么，以及周期失败会改变什么。',
+            title: '想弄清成功率到底怎么算',
+            body: '诊所宣传页上的成功率在数什么、美国那份大样本数据说了什么，以及一次移植没成以后怎么办。',
           },
         ],
-        allHeading: '全部指南',
+        allHeading: '按主题翻全部指南',
         standardsLink: '来源如何核查',
         emptyTitle: '尚无已发布的指南',
         emptyBody: '仅在每一条结论均具备您可查阅的来源之后，指南方发布于此处。',
@@ -1257,17 +1259,17 @@ export const UI: Record<Lang, {
         destinationConditionsNote: '核对法律实际写了什么。',
       },
       jurisdiction: {
-        title: '{name}代孕全攻略',
-        description: '关于{name}代孕的完整攻略：法律基础、流程、费用、合同要点，以及亲权如何确定。每一项立场都附上来源与核查日期。',
-        heading: '{name}代孕全攻略：法律、流程、费用与合同要点',
-        intro: '每项立场都标着它的来源和最近一次核对的日期。规则取决于您的个人情况时，页面会直接写明这一点，而不是替您猜一个。',
+        title: '{name}代孕规则与费用',
+        description: '关于{name}代孕的核查记录：法律基础、流程、费用、合同要点，以及亲权如何确定。每一项立场都附上来源与核查日期。',
+        heading: '{name}代孕现在什么情况：法律、流程、费用和合同',
+        intro: '下面每一条判断都挂着原始出处和上次核对的日期。遇到得看你个人情况才能定的地方，我们会直说，不瞎猜。',
         checked: '立场核查于 {date}',
-        insufficient: '关于{name}，可核实的公开资料不足以将其作为可行目的地呈现。请将本记录作为问题清单阅读，并在作出任何计划之前交由当地有资格的律师处理。',
+        insufficient: '关于{name}，目前能查到的公开资料不够支撑把它当成一个稳妥选项。建议把这页当问题清单，真要考虑先找当地有执业资格的律师核实。',
         positions: {
-          legalBasis: '法律基础',
-          whoMayCommission: '谁可以委托',
-          payment: '付款',
-          parentage: '亲权',
+          legalBasis: '法律依据',
+          whoMayCommission: '谁能办',
+          payment: '能付什么钱',
+          parentage: '出生亲权',
         },
         atGlance: {
           basis: '法律基础',
@@ -1277,25 +1279,25 @@ export const UI: Record<Lang, {
           noCost: '未公布',
         },
         atGlanceNone: '未写明任何家庭类型',
-        timelineTitle: '变了什么，什么时候变的',
-        timelineIntro: '日期与下方的立场同源。某条写着「草案未获通过」，是因为少了这一句，整条记录就会误导人。',
-        restsTitle: '每一项立场依据什么',
+        timelineTitle: '最近变过什么，哪天变的',
+        timelineIntro: '日期跟下面的档案来自同一批来源。哪怕某个法案最后没通过，我们也会记上一笔，省得被网上传言带偏。',
+        restsTitle: '这页每一条结论对应的出处',
         citeChecked: '，核查于 {date}',
-        openTitle: '仍需要当地法律意见的问题',
-        openIntro: '上述问题未能由来自{name}的资料回答，也正是应付费请当地具执业资格的律师作答的部分。',
-        compareTitle: '需比较多个目的地？',
-        compareBody: '只有当每个目的地均按同一组问题加以阅读，比较方有意义：资格、亲权、付款规则，以及计划变更时的处理方式。',
+        openTitle: '这几个问题，公开资料给不了准话，得问当地律师',
+        openIntro: '关于{name}，下面这几件事公开文件里没有写死，也是最值得花钱请当地律师书面确认的地方。',
+        compareTitle: '手里同时在看几个国家？',
+        compareBody: '把几个国家摆一起比才有意义，前提是问同一套问题：谁能办、亲权怎么走、钱怎么付、万一中途有变怎么退。',
         legalFramework: '法律框架',
         openChecklist: '逐条过一遍核查清单',
         compareBoard: '并排对比目的地',
         documentsGuide: '孩子出生后的证件',
         costFiguresLink: '查看全部已公布的费用数据',
         breadcrumb: '目的地',
-        relatedTitle: '关于{name}的相关阅读',
-        relatedIntro: '聚焦{name}、以及围绕前往该国而被反复问到的问题的文章。',
+        relatedTitle: '关于{name}还可以顺手看这几篇',
+        relatedIntro: '专门讲{name}以及去那边常撞上的几个问题。',
         legalMap: {
-          title: '哪些地区可以合法代孕',
-          intro: '这个国家的代孕规则由各地区自行决定，因此能否进行取决于您前往哪里。下面列出的地区，与下方各项立场出自同一批来源。',
+          title: '哪些州或地区明确允许',
+          intro: '这个国家不是全国一刀切，去哪个州或地区，规则差别非常大。下面列出的分区跟本页引用的来源完全一致。',
           permittedLabel: '成文法明确允许',
           restrictedLabel: '受限或不可执行',
           prohibitedLabel: '禁止',
@@ -1304,57 +1306,57 @@ export const UI: Record<Lang, {
             '其余各州与属地，本记录未发现任何专门允许或禁止代孕的成文法或已公布判例。在作出任何计划前，每地仍需单独核查。',
         },
         guide: {
-          processHeading: '代孕流程，逐阶段说明',
+          processHeading: '走下来大概要过这九步',
           processIntro:
-            '代孕项目是一连串各自独立的阶段，而非一个决定。先后顺序会因目的地、也因您是否需要捐赠卵子或精子而变化。完整的逐阶段说明，以及每个阶段抛出的问题：',
-          processLink: '阅读完整流程攻略',
+            '代孕不是签一次字就完的事，而是九个接力棒。具体顺序看国家，也看用不用供卵供精。想看每一步细拆的，点下面这篇：',
+          processLink: '看完整流程拆解',
           processStages: [
             {
-              title: '确定自身情形',
-              blurb: '您自身的医学、法律与财务事实应当最先理清，因为它们决定哪些目的地对您根本开放。',
+              title: '先摸清自己的底牌',
+              blurb: '自己的病史、家庭法律身份和预算必须排在最前面，它们直接决定了你能去哪些地方。',
             },
             {
-              title: '先于诊所选定目的地',
-              blurb: '在资金开始流动之前，依据法律理由选定地点；法律考量攻略列明了需要确认的内容。',
+              title: '先定国家，再去挑诊所',
+              blurb: '掏钱之前先按法律挑国家，别反过来。具体要查哪几条，法律指南里列得很细。',
             },
             {
-              title: '双向筛查',
-              blurb: '您自身的生育能力评估，以及代孕者的医学与心理筛查。FIGO 的立场是，心理筛查与持续支持应当为强制。',
+              title: '两边都要过筛查',
+              blurb: '一边是你的生育评估，一边是代孕者的体检和心理筛查。FIGO 的立场是心理筛查和持续支持不能省。',
             },
             {
-              title: '匹配',
-              blurb: '项目将您与代孕者对接的方式，正是宣传所说与实际交付差异最大之处。若未能达成匹配，应以书面形式问清如何处理。',
+              title: '匹配代孕者',
+              blurb: '这一步最容易出现“宣传说得很好、实际等很久”的落差。没匹配上怎么退费，一定要写进书面。',
             },
             {
-              title: '协议与协议背后的资金',
-              blurb: '治疗开始前，安排应落于书面，且应承载资金而非仅指向资金；托管账户通常在第一次胚胎移植之前完成注资。',
+              title: '签合同，把钱放进托管',
+              blurb: '治疗前先签白纸黑字，而且合同得把资金怎么管写实。托管账户通常在第一次移植前就得注资。',
             },
             {
-              title: '医疗与移植',
-              blurb: '用药与监测，然后是胚胎移植。至此时间表已不再由您掌控：取决于诊所日程与代孕者的周期。',
+              title: '用药和移植',
+              blurb: '促排、监测、移植。从这步开始节奏就不归你管了，全听诊所排期和代孕者的生理周期。',
             },
             {
-              title: '孕期',
-              blurb: '产前护理由产科医生负责；您支付什么、由谁决定，是早应确定的合同问题。',
+              title: '孕期这九个月',
+              blurb: '产检归产科医生，但哪些开支算你的、突发医疗决定听谁的，都该在签合同那会儿就谈妥。',
             },
             {
-              title: '出生与亲权',
-              blurb: '亲权路径决定产房内及之后发生的事；只有该辖区的律师能回答哪一种适用于您。',
+              title: '孩子出生和亲权',
+              blurb: '生下来在产房和之后要办什么，全看当地的亲权路径。具体套在你身上走哪条，只能当地律师拍板。',
             },
             {
-              title: '把孩子带回家',
-              blurb: '出生登记、护照或领事文件，以及您的母国所要求的任何材料。居住在其他国家的意向父母并不罕见：美国的妊娠代孕移植中，有三分之一属于他们。',
+              title: '办证件带孩子回家',
+              blurb: '出生登记、护照或领事证明，再加上你本国认不认的材料。跨国办这事其实很常见，美国代孕移植里大约三分之一都是境外父母。',
             },
           ],
-          contractHeading: '合同是法律核心',
+          contractHeading: '合同到底管多大用',
           contractIntro:
-            '在开始任何治疗之前，这项安排应当落于书面，且应当承载资金，而非仅仅指向资金。每一份合同都必须涵盖的内容，以及值得坚持的条款：',
-          contractLink: '阅读法律考量攻略',
-          agencyHeading: '选择机构',
+            '开始治疗之前，协议必须落到纸上，并且跟托管资金挂钩，别只靠口头说明。一份靠谱合同至少要写清这些：',
+          contractLink: '看法律和合同指南',
+          agencyHeading: '挑机构的时候别光听介绍',
           agencyIntro:
-            '机构是各方之中，利益默认不与您一致的一方。本站不点名任何机构：下文只说明该问什么、以及如何判断一家机构是否靠谱，供您签约前判断。',
-          agencyLink: '阅读机构评估攻略',
-          faqHeading: '常见问题',
+            '在一整个流程里，机构的利益默认是不完全跟你站一边的。我们不做机构推荐榜，下面只讲签约前怎么查一家机构靠不靠谱。',
+          agencyLink: '看机构核查指南',
+          faqHeading: '大家最常问的几个问题',
           faq: [
             {
               q: '代孕在所有地方都合法吗？',
@@ -1392,85 +1394,85 @@ export const UI: Record<Lang, {
         titleTag: '代孕目的地：比较法律与费用',
         description: '按资格、出生时的亲权、付款规则、费用范围与到场要求比较代孕目的地，每一条法律立场都附有来源与日期。',
         breadcrumb: '目的地',
-        eyebrow: '已核实的目的地记录',
-        h1: '哪些代孕目的地适合您的情况？',
-        lede: '一处目的地是否可行，取决于四项条件：条文是否载明您这类家庭、出生时谁是法律上的父母、资金涵盖至何范围，以及是否须由本人到场。此处即按上述四项对八个法律体系加以比较。',
-        notice: '代孕法律因国家而异；在联邦制国家，州与省之间亦不相同。其另取决于婚姻状况、孩子与您是否存在基因关系，以及国籍与居住地，此数项属各自独立的检验。以下内容不构成针对您个人情况的法律意见：一国允许代孕，并不等于您可采用该路径，亦不等于您居住的国家会承认此次出生的结果。',
-        ctaPick: '阅读这些记录',
-        ctaFactors: '四个条件',
-        ctaCompare: '并排对比候选目的地',
+        eyebrow: '带出处的各国档案',
+        h1: '按你现在的家庭情况，到底哪些国家真能去？',
+        lede: '一个国家行不行，通常看四关：法条里有没有你这种家庭、生下来谁算法律父母、手里的预算到底够不够、以及你本人能不能按时飞过去。下面按这四关把八个法律体系摊开给你看。',
+        notice: '代孕法律每个国家都不一样，到了联邦制国家还得拆到州和省。而且婚姻状况、基因关系、国籍和常住地是分开查的几道杠。以下内容不算给你的正式法律意见：一个国家允许代孕，不代表你一定符合资格，也不代表回国以后你本国一定认。',
+        ctaPick: '直接看各国档案',
+        ctaFactors: '先看四道门槛',
+        ctaCompare: '并排对比备选国家',
         stats: {
-          recorded: '目的地记录',
-          sourced: '附有出处的立场',
-          lastCheck: '最近一次核查',
+          recorded: '国家档案',
+          sourced: '带原始出处的核查项',
+          lastCheck: '最近核查',
         },
         picker: {
-          heading: '选择目的地',
-          intro: '一个地方一条记录：法律基础、来源公布过的费用数据、以及还没有结论的问题。点开看全部。',
+          heading: '点进具体国家看细节',
+          intro: '每个国家一份完整档案：法律依据、公开过的费用数，还有查不到准话、必须问当地律师的遗留问题。',
           count: '{n} 条记录，按地区排列',
-          open: '打开记录',
+          open: '打开档案',
           noCost: '未公布',
           insufficient: '尚未核实完整',
-          thinNote: '部分记录带有此标记，因可打开的来源尚不足以支撑一项可用的结论：{names}。其仍保留于列表之中；您在别处见过的名称，不应在此处毫无说明。',
+          thinNote: '标着“尚未核实完整”的国家，是目前公开来源还撑不起可用结论：{names}。留在列表里是怕你在别处听过名字，过来找却发现直接消失了。',
           thinJoin: '、',
-          costNote: '全部已公布数据按费用条目归类：',
-          costLink: '按条目查看全部费用数据',
+          costNote: '全部公开费用按花钱项目归类看：',
+          costLink: '按项目查看公开费用表',
           emptyTitle: '尚无已核实的内容',
-          emptyBody: '一处目的地须先有一份带日期的一手法律来源支持其立场，方会出现在此处。本名单依文件出现的速度而增长。',
+          emptyBody: '每个国家必须先有带日期的一手法律来源才会上架，名单会跟着核查进度慢慢加。',
         },
         factors: {
-          heading: '四个条件，按它们生效的顺序',
-          intro: '上述每一项均能以快于阅读介绍的速度排除若干地点，且均可归结为一个问题。该问题既可向机构提出，亦可向律师提出。',
+          heading: '先过这四道筛子，比看几十篇宣传册快得多',
+          intro: '按顺序问完下面四个问题，不适合的国家很快就能划掉，而且每一题都能直接拿去问机构或律师。',
           items: [
             {
-              q: '条文里点名了您这样的家庭吗？',
-              a: '某一目的地允许代孕，与您是否具备委托资格，属两件事。凡载明谁可委托的规定，通常以婚姻状况、与孩子是否存在基因关系，或家庭构成作为限制条件。被称作「对代孕友好」的国家，回答的并非这一问题。',
-              test: '若能指出条文中的某一条规定，此即规则；若答案出自某家机构经手过多少类似家庭，此即惯例。',
+              q: '当地法条里，真写了你这种家庭吗？',
+              a: '一个国家允许代孕，跟你符不符合资格完全是两件事。法条通常会卡婚姻状态、基因关系或者家庭构成。机构口中的“代孕友好国家”，往往避开了最要命的这一问。',
+              test: '能直接指给你看法条原文的，才算规矩；只跟你说“我们帮过多少类似家庭”的，那顶多算以往惯例。',
             },
             {
-              q: '孩子于出生时的法律父母为何人？',
-              a: '部分体系于出生时即将意向父母登记在内。另一些体系中，无论协议载明何种内容，分娩的女性均为法律上的母亲，亲权仅可事后经法院转移。仅此一项差别，即决定您的规划止于孩子出生之时，抑或自彼处方才开始。',
-              test: '应要求对方给出顺序：出生当日何者为父母、其后存在哪一种申请、由何人审理、一项裁定实际所需时长。',
+              q: '孩子生下来那一刻，法律认谁当爹妈？',
+              a: '有的国家出生证直接写意向父母名字；另一些国家不管合同怎么写，生孩子的女性就是法律母亲，亲权要等出生后去法院一步步转。就这一条差别，决定了你生完孩子是准备回家，还是漫长手续才刚开始。',
+              test: '让对方把顺序写清楚：出生当天谁是父母、之后要办什么申请、归谁审、实际要等多久。',
             },
             {
-              q: '资金可涵盖至何范围？',
-              a: '超出预算的目的地不值得研究，但决定可行性的是范围而非总额：一项疗程包含哪些阶段、法律允许向代孕者支付何种款项、哪些账单在报价之外另行计费、以及疗程中止时有何款项退回给您。',
-              test: '两份相差四成的报价，其医疗项目可能完全相同；应先比较条目，再比较总额。',
+              q: '你手里的预算，在当地到底能兜住哪几块？',
+              a: '超预算的地方确实不用多看，但决定能不能落地的往往不是总价，而是范围：套餐包了哪几步、法律允许给代孕者付什么、哪些账单会在套餐外冒出来、中途停了能退多少。',
+              test: '两份差了四成的报价，背后做的医疗可能完全一样。先一条条对齐项目，再比总价。',
             },
             {
-              q: '须到您到场之时，您能否抵达？',
-              a: '治疗前签字、出庭、领取文件、孩子出生后停留，为四项彼此独立的要求，且多源自诊所惯例、登记处与法院，而非法律条文。可出行几次，往往比预算更快地缩小范围。',
-              test: '应请各环节的负责人将到场时间表以书面形式提供，并先行说明您具备几个可行的出行窗口。',
+              q: '需要你本人飞过去的时候，你真能请得出假吗？',
+              a: '治疗前签字、出庭、领证件，还有生完在当地等手续，这几件事分别归诊所、登记处和法院管。很多人最后筛掉一个国家，不是因为钱，是因为实在飞不了那么多趟。',
+              test: '找每个环节的经办方要一份书面到场时间表，一开始就摊开讲自己能腾出几个时间窗口。',
             },
           ],
         },
         dimensions: {
-          heading: '比较一个目的地要覆盖的十项',
-          paraA: '多数家庭最终取得的是一张国家对照表加一列价格，而决定可行性的因素恰隐藏于该列价格之中：您能否于出生时被登记入父母栏、需出行几次、以及等待期间资金由何人保管。以下十项，即每一份目的地记录逐条对应的字段。',
-          paraB: '凡有来源支持的项目均已填入，未能核实的则保留为空，未回答的问题印在那条记录下方。',
-          link: '本站如何核查一份来源',
+          heading: '我们核查每个国家时，固定要过这十项',
+          paraA: '大多数人一开始做的对比表，都是国家名字后面跟一列价格。可真正决定走不走得通的，全藏在价格后面：出生时写不写你名字、要飞几趟、等周期的时候钱存在谁名下。下面十项就是本站每份国家档案的固定骨架。',
+          paraB: '查得到一手出处的就填上，查不到的直接空着，并把没着落的问题列在档案最下面。',
+          link: '看我们怎么核查每一条来源',
           items: [
-            { q: '当地法律框架', ask: '成文法、法院判决、一部辅助生殖法，抑或各州互不相同的组合？' },
-            { q: '何者可以委托', ask: '规则点名为何种意向父母，以及是否要求基因联系。' },
-            { q: '国籍与居住', ask: '规则所规范者为公民、居民，抑或任何前往当地之人。' },
-            { q: '出生时的法律亲权', ask: '于任何裁定成立之前，法律将何人视为母亲、将何人视为父亲。' },
-            { q: '出生之后的程序', ask: '申请、受理它的法院或登记机关，以及实际所需的时间。' },
-            { q: '孩子的国籍与文件', ask: '孩子取得何种国籍，以及凭何种文件离开该国。' },
-            { q: '付款规则', ask: '得以支付何种款项、付予何人、金额如何，以及须经何人批准。' },
-            { q: '牌照与监管', ask: '由何机构向诊所颁发牌照，该项牌照实际覆盖何种范围。' },
-            { q: '到场要求', ask: '何人必须出席、出席多久、位于哪些阶段。' },
-            { q: '来源与核查日期', ask: '此十项中的任何一条，其后均须有一份带日期的文件。' },
+            { q: '当地法律框架', ask: '成文法、法院判例、辅助生殖法，还是各州各省各管各的？' },
+            { q: '谁可以申请', ask: '法条具体点名了哪些家庭，要不要和孩子有基因关系。' },
+            { q: '国籍和居住要求', ask: '这条路是只给本国公民、常住居民，还是外国父母也能办。' },
+            { q: '出生时的法律亲权', ask: '在任何法院裁定出来之前，法律上谁算母亲、谁算父亲。' },
+            { q: '出生后要走的手续', ask: '办什么申请、去哪个法院或登记处、实际大概要等多久。' },
+            { q: '孩子的国籍和回国证件', ask: '孩子生下来拿什么国籍，最后凭什么证件出境。' },
+            { q: '付款规则', ask: '法律允许付什么钱、付给谁、有没有上限、要不要法院批。' },
+            { q: '牌照和监管', ask: '哪个部门给诊所发牌照，这张牌照实际管到哪一块。' },
+            { q: '本人到场要求', ask: '谁必须本人飞过去、要待多久、卡在哪个阶段。' },
+            { q: '来源和核查日期', ask: '以上九条，每一条后面都必须挂一份带日期的原始文件。' },
           ],
         },
         models: {
-          heading: '法律体系有三种形态',
-          intro: '一处目的地属于何种形态，决定其名称能够告知您的多寡。下文每一条均摘自一份记录，出处与查阅日期即标注于其旁。',
+          heading: '各国管代孕的方式，大致分这三种路数',
+          intro: '先弄清一个国家属于哪种路数，很多事就不容易想歪。下面每条要点都直接摘自站里的国家档案。',
           cite: '发布于 {published}，阅读于 {verified}',
           items: [
             {
-              name: '亲权在出生之后才转移',
+              name: '生完孩子以后，再去法院转亲权',
               where: '英国，以及任何分娩后须经法院程序的体系',
-              plan: '规划无法在分娩那一刻结束：其后仍有一份申请、一次庭审，以及一段孩子在法律上尚不属于您的等待期。',
+              plan: '规划绝对不能在孩子出生那天画句号：后面还有申请、开庭，以及一段孩子在法律上还不属于你的等待期。',
               points: [
                 '除非取得亲权令，分娩的女性即为法律上的母亲；书面安排不具法律约束力；付款以她的合理开支为限。',
                 '支付超过合理开支的部分，必须在作出亲权令之前经家事法院批准；依《1985 年代孕安排法》，为代孕刊登广告或以代孕者身份刊登广告均属违法。',
@@ -1478,18 +1480,18 @@ export const UI: Record<Lang, {
               ],
             },
             {
-              name: '付款受监管，亲权在别处决定',
+              name: '国家只管怎么付钱，亲权归各省自己定',
               where: '加拿大，以及联邦层面仅规范资金、不规范出生的体系',
-              plan: '一个国家可以合法进入，却未必是您亲权裁定的作出地。报销规则与省级出生规则，应作为两份独立的文件分别阅读。',
+              plan: '一个国家进得去、能做，不等于亲权裁定也归全国统一管。报销规定和各省的出生登记规则，得当成两份分开的文件看。',
               points: [
                 '依《辅助生育法》第 12(1) 条及据其制定的条例，代孕母亲因该代孕安排发生的开支可以被报销。',
                 '监管机构列出的可报销项目包括交通、托育、辅导、律师费、药物、孕妇装、产前课程、分娩、保险，以及孕前与产后期间损失的工作收入；需要保留票据，记录保存六年。',
               ],
             },
             {
-              name: '规则不在全国层面，由州或省来定',
+              name: '全国没有统一法，全看具体哪个州或省',
               where: '美国，以及任何规则由州、省一级决定的国家',
-              plan: '国名几乎不能说明任何信息。规则由州、省或地区制定；而您居住地的承认问题，是在此之上再加一整套法律体系。',
+              plan: '光说去哪个国家几乎说明不了什么，真正管事的是具体的州或省；等孩子生完回国，你本国认不认又是另一套法。',
               points: [
                 '各州对代孕是否允许、以及如何监管各有自己的法律；不存在联邦框架。',
                 '在我们阅读的这项调查里，21 个州以成文法明确允许妊娠代孕，另有若干州既没有允许也没有禁止的成文法或公开判例。',
@@ -1499,8 +1501,8 @@ export const UI: Record<Lang, {
           ],
         },
         questions: {
-          heading: '列入候选之前，应取得书面答复的五个问题',
-          intro: '若某一目的地无法给出书面答复，它还不具备与其他目的地并列比较的条件。',
+          heading: '放进候选名单之前，先让对方书面答清这五个问题',
+          intro: '要是连这五道题都没人肯白纸黑字回你，这个国家先别急着放进备选名单里比。',
           items: [
             '哪一条规定写明此处谁可以委托，它发表在哪里？',
             '在任何裁定存在之前，出生时的法律母亲和法律父亲分别是谁？',
@@ -1508,28 +1510,28 @@ export const UI: Record<Lang, {
             '可以向代孕者支付或报销什么，是否有事项需要法院或监管机构批准？',
             '哪些阶段要求本人到场，若本人无法到场将如何处理？',
           ],
-          footnote: '完整清单共七组三十三个问题，每个问题旁均留有位置，用以记录答复人与答复日期。',
+          footnote: '完整清单共七组三十三个问题，每题旁边都留了写回复人和日期的空位。',
           cta: '打开完整清单',
         },
         next: {
-          heading: '下一步前往何处',
+          heading: '接着可以往哪边走',
           items: [
             {
               label: '法律与亲权',
-              body: '可执行性、出生时的亲权、资格、可支付款项、您居住地的承认问题，依此顺序处理。',
+              body: '可执行性、出生亲权、资格、付款限制、回国承认，按这个顺序看。',
             },
-            { label: '费用指南', body: '预算的构成、报价通常不含哪些项目，以及资金的实际流转方式。' },
-            { label: '研究清单', body: '上面提出的问题，集中在一份可以逐条填写、也能留下的清单里。' },
-            { label: '报价对比', body: '将两个疗程填入相同的条目，逐行读出差异。' },
+            { label: '费用指南', body: '预算由哪几块组成、报价单常漏什么，以及钱实际怎么流转。' },
+            { label: '研究清单', body: '上面提到的问题全收在一张可以边问边勾、还能下载留底的表里。' },
+            { label: '报价对比', body: '把两份方案填进同一组 9 项费用里，一行行看差在哪。' },
           ],
         },
         band: {
-          heading: '将现有材料带去咨询',
-          body: '本站不出具法律意见，也不代表任何诊所或机构。本站提供的是文件本身：请携带您的候选名单与已获得的报价前来，含糊之处随之变成可以具体向律师提出的问题。',
-          enquiry: '找顾问聊聊',
+          heading: '把手里的备选名单和报价单发过来一起看',
+          body: '我们不开法律意见书，也不替任何诊所和机构站台。但你可以把正在纠结的国家和手里的报价发过来，我们帮你把模糊的地方理成可以直接问当地律师的具体问题。',
+          enquiry: '约一次免费聊天',
         },
         standard: {
-          heading: '一条目的地记录里有什么',
+          heading: '每份国家档案里都装了什么',
           items: [
             '法律基础：成文法、法院判决、一部辅助生殖法，还是没有全国统一规则。',
             '谁可以委托，按已核实材料所能达到的范围描述。',
@@ -1541,10 +1543,10 @@ export const UI: Record<Lang, {
           ],
         },
         why: {
-          heading: '如何阅读一条记录',
-          body: '先看法律基础一行，再看出生时的父母身份，然后才看数字。费用条目按类别列于记录底部，来源无法覆盖之处即保留为空。',
-          readTitle: '允许，不等于对您可行',
-          readBody: '资格、亲权、由哪个法院处理、孩子凭哪一份文件出境，是四个各自独立的问题，其中任何一项单独都可能无法成立。',
+          heading: '这份国家档案怎么看最省力',
+          body: '先看法律依据，再看出生时谁算父母，最后再看费用数字。公开资料里查不到的地方，我们故意留空，不硬编。',
+          readTitle: '当地允许，不等于你真能走通',
+          readBody: '资格、亲权、归哪个法院管、孩子凭什么证件出境，这是四道分开的坎，哪一道卡住都走不下去。',
           link: '打开《代孕的法律考量》指南',
         },
       },

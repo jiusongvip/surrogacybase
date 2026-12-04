@@ -1,0 +1,233 @@
+---
+/*
+ * Costs & Quotes Hub (/costs and /zh/costs).
+ *
+ * Brings together the two interactive cost tools (9-line agency quote comparison & published
+ * cost figures), a live overview of published country benchmarks, and the core cost guides so
+ * visitors never have to hunt across Guides and Tools to check money questions.
+ */
+import PageLayout from '@/layouts/PageLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ArticleCard from '@/components/content/ArticleCard.astro';
+import NextStep from '@/components/content/NextStep.astro';
+import { COSTS_HUB } from '@/data/costs-hub';
+import { contentImage } from '@/data/content-images';
+import { NEXT_STEP } from '@/data/next-steps';
+import { LANG_META } from '@/i18n/config';
+import { absoluteFromPath, langFromPath, localizedPath } from '@/i18n/paths';
+import { UI, fill } from '@/i18n/ui';
+import { resolveRefs } from '@/lib/content';
+import { costText, headlineCost } from '@/lib/costs';
+import { getJurisdictions } from '@/lib/jurisdictions';
+
+const lang = langFromPath(Astro.url.pathname);
+const copy = COSTS_HUB[lang];
+const costsCopy = UI[lang].costs;
+const lp = (path: string) => localizedPath(lang, path);
+const home = localizedPath(lang, '/');
+
+const records = await getJurisdictions(lang);
+const withCost = records
+  .map((row) => {
+    const figure = headlineCost(row.data.costs);
+    if (!figure) return null;
+    const source = row.data.facts[figure.fact]?.source;
+    return {
+      code: row.data.code,
+      name: row.data.name,
+      region: row.data.region,
+      href: lp(`/destinations/${row.data.code}`),
+      figure,
+      source,
+    };
+  })
+  .filter((x): x is NonNullable<typeof x> => x !== null);
+
+const withoutCost = records.filter((row) => !headlineCost(row.data.costs));
+
+const COST_GUIDE_REFS = [
+  'guides/surrogacy-cost',
+  'guides/surrogacy-cost-by-country',
+  'guides/surrogacy-costs-outside-a-quote',
+  'guides/surrogacy-compensation-and-payment',
+  'guides/surrogacy-escrow-accounts-and-payment-stages',
+  'guides/surrogacy-quote-insurance',
+  'guides/surrogacy-refund-guarantee',
+  'guides/why-no-average-surrogacy-cost',
+];
+const costGuides = await resolveRefs(COST_GUIDE_REFS, lang);
+
+const pageUrl = absoluteFromPath(Astro.site, lp('/costs'));
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: copy.title,
+    description: copy.description,
+    url: pageUrl,
+    inLanguage: LANG_META[lang].htmlLang,
+    publisher: { '@id': `${Astro.site!.origin}/#organization` },
+  },
+];
+---
+
+<PageLayout title={copy.title} titleTag={copy.titleTag} description={copy.description} jsonLd={jsonLd}>
+  <Breadcrumbs crumbs={[{ label: copy.breadcrumb }]} />
+
+  <header class="border-b border-line bg-linear-to-b from-surface-2/70 to-paper py-10 sm:py-14">
+    <div class="shell max-w-[76ch] mx-0 lg:mx-auto lg:max-w-[1240px]">
+      <div class="max-w-[68ch]">
+        <h1 class="text-[clamp(2rem,4vw,2.9rem)] font-bold leading-[1.12] text-text">
+          {copy.h1}
+        </h1>
+        <p class="mt-4 text-[17px] leading-[1.7] text-muted">{copy.lede}</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={lp('/tools/agency-quote-comparison')} class="btn-primary px-6 py-3">
+            {copy.primaryCta}
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a
+            href={`${home}#assessment`}
+            class="btn-ghost bg-surface px-5 py-3"
+            data-enquiry-cta
+            data-enquiry-intent="quote_audit"
+            data-enquiry-source="costs-hub-hero"
+          >
+            {copy.secondaryCta}
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {/* 1. Flagship interactive cost tools */}
+  <section class="shell py-12 lg:py-16" aria-labelledby="cost-tools-h">
+    <h2 id="cost-tools-h" class="text-[clamp(1.55rem,2.6vw,2.1rem)] leading-[1.16]">{copy.toolsHeading}</h2>
+
+    <div class="mt-6 grid gap-5 lg:grid-cols-2">
+      <article class="card card-hover flex flex-col border-brand-fg/25 p-6 sm:p-7">
+        <h3 class="text-[21px] font-semibold leading-snug text-text">{copy.quoteCard.title}</h3>
+        <p class="mt-2.5 text-[15.5px] leading-[1.7] text-muted">{copy.quoteCard.body}</p>
+        <div class="mt-auto pt-6">
+          <a href={lp('/tools/agency-quote-comparison')} class="btn-primary text-sm">
+            {copy.quoteCard.cta}
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </div>
+      </article>
+
+      <article class="card card-hover flex flex-col p-6 sm:p-7">
+        <h3 class="text-[21px] font-semibold leading-snug text-text">{copy.figuresCard.title}</h3>
+        <p class="mt-2.5 text-[15.5px] leading-[1.7] text-muted">{copy.figuresCard.body}</p>
+        <div class="mt-auto pt-6">
+          <a href={lp('/tools/cost-figures')} class="btn-ghost text-sm">
+            {copy.figuresCard.cta}
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  {/* 2. Live published cost benchmarks by destination */}
+  <section class="border-y border-line bg-surface-2/60 py-12 lg:py-16" aria-labelledby="benchmarks-h">
+    <div class="shell">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="benchmarks-h" class="text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.18]">{copy.benchmarksHeading}</h2>
+        <a href={lp('/tools/cost-figures')} class="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-brand-fg hover:text-accent">
+          {copy.benchmarksAllLink}
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+
+      <div class="mt-7 overflow-x-auto rounded-(--radius-card) border border-line bg-surface">
+        <table class="w-full min-w-[640px] border-collapse text-left text-[15px]">
+          <thead>
+            <tr class="border-b border-line bg-paper/80 text-[13px] text-muted">
+              <th scope="col" class="px-5 py-3.5 font-semibold">{copy.colCountry}</th>
+              <th scope="col" class="px-5 py-3.5 font-semibold">{copy.colFigure}</th>
+              <th scope="col" class="px-5 py-3.5 font-semibold">{copy.colYear}</th>
+              <th scope="col" class="px-5 py-3.5 font-semibold">{copy.colSource}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              withCost.map((row) => (
+                <tr class="border-b border-line last:border-b-0">
+                  <td class="px-5 py-4 align-top">
+                    <a href={row.href} class="inline-flex items-center gap-2.5 font-semibold text-text hover:text-brand-fg">
+                      <img
+                        src={`/flags/${row.code}.svg`}
+                        alt=""
+                        width={24}
+                        height={18}
+                        class="h-[18px] w-6 shrink-0 rounded-[3px] object-cover ring-1 ring-line"
+                      />
+                      <span>{row.name}</span>
+                    </a>
+                    <span class="mt-0.5 block pl-[34px] text-[12.5px] text-muted">{row.region}</span>
+                  </td>
+                  <td class="tnum px-5 py-4 align-top font-semibold text-brand-fg">
+                    {costText(row.figure, lang)}
+                  </td>
+                  <td class="tnum px-5 py-4 align-top text-[14px] text-muted">
+                    {fill(costsCopy.asOf, { year: row.figure.asOf })}
+                  </td>
+                  <td class="px-5 py-4 align-top text-[14px] text-muted">
+                    {row.source ? (
+                      <a href={row.source.url} rel="noopener noreferrer" target="_blank" class="link-underlined">
+                        {row.source.publisher}
+                      </a>
+                    ) : null}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      {
+        withoutCost.length > 0 && (
+          <p class="mt-4 text-[14px] leading-[1.7] text-muted">
+            <span>{copy.silentNote}</span>{' '}
+            {withoutCost.map((r, i) => (
+              <>
+                {i > 0 && (lang === 'zh' ? '、' : ', ')}
+                <a href={lp(`/destinations/${r.data.code}`)} class="link-underlined">
+                  {r.data.name}
+                </a>
+              </>
+            ))}
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  {/* 3. Essential cost & escrow guides */}
+  <section class="shell py-14 lg:py-16" aria-labelledby="cost-guides-h">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="cost-guides-h" class="text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.18]">{copy.guidesHeading}</h2>
+      <a href={lp('/guides')} class="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-brand-fg hover:text-accent">
+        {copy.allGuidesLink}
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
+
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        costGuides.map((entry) => (
+          <li class="h-full">
+            <ArticleCard entry={entry} showKind={false} image={contentImage(entry.id)} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="shell pb-16">
+    <NextStep secondaryHref={lp('/destinations')} secondaryLabel={NEXT_STEP[lang].destinations} />
+  </section>
+</PageLayout>

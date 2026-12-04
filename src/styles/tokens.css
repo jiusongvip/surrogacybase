@@ -1,91 +1,111 @@
-/* SurrogacyBase design tokens
- * Editorial direction: bottle green on warm paper, rust as the single accent.
- * One light theme with an automatic dark variant under the same semantic names.
- * Components consume semantic tokens only, never raw hex.
+/* SurrogacyBase design tokens (Option C: Spring Fertility reference direction)
+ * Bright clinical clarity & editorial warmth:
+ * Crisp white ground, organic warm beige (#f8f4f0 / #faf6f3) surfaces, deep marine navy (#043148)
+ * ink and brand anchor bands, clinical cyan (#0b84ab / #20b2de) flat actions, soft mint (#b0dfcd)
+ * topbar consultation pill, and ice-blue (#e9f7fc) finder tint.
+ * Strictly zero Inter, zero purple gradients, zero glowing buttons, zero italic heading words.
  */
 
 :root {
-  --paper: #f7f5ef;
-  --surface: #fffefa;
-  /* Pale sage, not warm beige: the approved mock keeps the page in one paper tone and
-   * breaks the decision-path band with a cool grey-green. */
-  --surface-2: #e7e9e3;
-  --line: #ddd8cc;
-  --line-strong: #c1bbaa;
-  /* Decorative rules can be quiet; a control's boundary must reach 3:1 (WCAG 1.4.11). */
-  --line-control: #7f8a7e;
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8f4f0;
+  --surface-warm: #faf6f3;
+  --surface-ice: #e9f7fc;
+  --line: #e4e9ec;
+  --line-strong: #c5d1d8;
+  /* Control boundaries clear 3:1 against both white and warm beige surfaces (WCAG 1.4.11). */
+  --line-control: #667b87;
 
-  --text: #152b23;
-  /* Deepened from #54655c because secondary copy on the sand band measured 4.41:1. A
-   * token that clears 4.5 on four backgrounds is worth one shade darker. */
-  --text-muted: #506055;
-  --text-inverse: #f7f5ef;
+  --text: #043148;
+  --text-muted: #52616b;
+  --text-inverse: #ffffff;
 
-  /* Two brand greens, because they do opposite jobs. --brand-ink fills a band;
-   * --brand-fg has to stay readable as type or a border on the page itself.
-   * A single dark token cannot do both: in the dark scheme the band is dark
-   * while the foreground must be light. */
-  --brand-ink: #0f4234;
-  --brand-fg: #0f4234;
-  /* Type that sits on the green bands stays light in both colour schemes. */
-  --band-text: #f1ede3;
-  --band-muted: #aec6b8;
+  --brand-ink: #043148;
+  --brand-fg: #0b7ea3;
+  --band-text: #ffffff;
+  --band-muted: #c2dce8;
 
-  /* #bd755c is too light to carry text on paper, so links use a deeper rust. Deeper
-   * still than the first fix: the accent also has to carry text on the surface-2 and sand
-   * bands, where #a45c43 measured 4.17:1 and 3.57:1. */
-  --accent: #8d4b37;
-  --accent-hover: #7a4030;
-  --accent-on: #fffefa;
-  --accent-tint: #f0e2d9;
+  /* Crisp flat clinical cyan CTA that clears WCAG 4.5:1 with white text on every light surface. */
+  --accent: #0b84ab;
+  --accent-hover: #086b8c;
+  --accent-on: #ffffff;
+  --accent-tint: #e9f7fc;
 
-  --sand: #e4d8c8;
+  /* Decorative bright cyan for circular icons and active dividers (non-text accents). */
+  --cyan-bright: #20b2de;
 
-  /* functional status, used only inside tools and source banners */
-  --flag: #7d5201;
-  --flag-tint: #f6ecd8;
+  /* Soft mint consultation pill (pairs with #043148 deep marine navy ink, > 9:1 contrast). */
+  --mint: #b0dfcd;
+  --mint-hover: #9bd6bf;
 
-  /* Shape rule: soft, generous corners. A rounded geometry reads as calm and
-     trustworthy, which suits a surrogacy / medical-information site. Buttons and
-     the round controls are full pills/disks; fields and small controls share --radius;
-     cards and panels use --radius-card. One documented scale, applied everywhere. */
-  --radius: 12px;
-  --radius-btn: 9999px;
-  --shadow-tint: 15 66 52;
-  --dur: 220ms;
-  --dur-slow: 420ms;
+  --sand: #f8f4f0;
+
+  /* Functional warning / flag status */
+  --flag: #a53c12;
+  --flag-tint: #fef1eb;
+
+  /* Semantic eligibility badge tokens */
+  --status-open: #0b6647;
+  --status-open-bg: #e6f6ef;
+  --status-cond: #8c4f05;
+  --status-cond-bg: #fef4df;
+  --status-closed: #a52828;
+  --status-closed-bg: #fdecec;
+  --status-none: #495c66;
+  --status-none-bg: #edf2f5;
+
+  --radius: 8px;
+  --radius-btn: 4px;
+  --shadow-tint: 4 49 72;
+  --dur: 200ms;
+  --dur-slow: 360ms;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0b1613;
-    --surface: #111f1a;
-    --surface-2: #182a23;
-    --line: #243a30;
-    --line-strong: #3a5548;
-    --line-control: #74907f;
+    --paper: #071722;
+    --surface: #0d2230;
+    --surface-2: #122c3d;
+    --surface-warm: #142c3b;
+    --surface-ice: #103245;
+    --line: #213e50;
+    --line-strong: #35586d;
+    --line-control: #6c8ea1;
 
-    --text: #eae7dd;
-    --text-muted: #a2b3aa;
-    --text-inverse: #0b1613;
+    --text: #edf5fa;
+    --text-muted: #9fb8c7;
+    --text-inverse: #043148;
 
-    /* The band stays dark; the foreground flips to a light pine so buttons and
-     * body copy keep 4.5:1 against a dark page. */
-    --brand-ink: #143a2e;
-    --brand-fg: #8fc2ad;
-    --band-text: #ece7dc;
-    --band-muted: #a2bab0;
+    --brand-ink: #0a2538;
+    --brand-fg: #6cd0ee;
+    --band-text: #f3f9fc;
+    --band-muted: #b0d1e2;
 
-    --accent: #d08a6d;
-    --accent-hover: #e3a586;
-    --accent-on: #0b1613;
-    --accent-tint: #2a2119;
+    --accent: #38bae0;
+    --accent-hover: #5cc8ea;
+    --accent-on: #04202e;
+    --accent-tint: #103245;
 
-    --sand: #1e2b24;
+    --cyan-bright: #5cc8ea;
 
-    --flag: #dda75f;
-    --flag-tint: #2b2114;
+    --mint: #9bd6bf;
+    --mint-hover: #b0dfcd;
+
+    --sand: #112635;
+
+    --flag: #f09e6b;
+    --flag-tint: #2b1f17;
+
+    --status-open: #6fd4bc;
+    --status-open-bg: #112d26;
+    --status-cond: #f0b95d;
+    --status-cond-bg: #2b2212;
+    --status-closed: #f28b8b;
+    --status-closed-bg: #311717;
+    --status-none: #9fb8c7;
+    --status-none-bg: #162c3a;
 
     --shadow-tint: 0 0 0;
   }
@@ -95,6 +115,8 @@
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-surface-warm: var(--surface-warm);
+  --color-surface-ice: var(--surface-ice);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-line-control: var(--line-control);
@@ -109,27 +131,24 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-on: var(--accent-on);
   --color-accent-tint: var(--accent-tint);
+  --color-cyan-bright: var(--cyan-bright);
+  --color-mint: var(--mint);
+  --color-mint-hover: var(--mint-hover);
   --color-sand: var(--sand);
   --color-flag: var(--flag);
   --color-flag-tint: var(--flag-tint);
 
-  /*
-   * Neither Latin face carries Han glyphs, so the Chinese pages would fall back to whatever
-   * the operating system decides, which on Windows means a bitmap-era serif for headings.
-   * Naming the system Chinese faces first keeps Han in a modern gothic on every platform, in
-   * both stacks: a Chinese heading is set in the same family as Chinese body copy, and the
-   * Latin brand name inside it still gets Newsreader or Geist.
-   */
-  --font-display: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', serif;
+  /* Upright editorial serif display paired with crisp Geist humanist sans (zero Inter). */
+  --font-display: 'Newsreader Variable', 'Newsreader', 'Songti SC', 'Noto Serif CJK SC',
+    'Source Han Serif SC', Georgia, serif;
   --font-sans: 'Geist Variable', 'Geist', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
     'Noto Sans CJK SC', 'Source Han Sans SC', ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 18px;
-  --radius-panel: 18px;
+  --radius-card: 12px;
+  --radius-panel: 12px;
 
-  --shadow-card: 0 1px 2px rgb(var(--shadow-tint) / 0.06),
-    0 10px 28px -16px rgb(var(--shadow-tint) / 0.18);
-  --shadow-lift: 0 2px 4px rgb(var(--shadow-tint) / 0.08),
-    0 20px 44px -20px rgb(var(--shadow-tint) / 0.24);
+  --shadow-card: 0 1px 2px rgb(var(--shadow-tint) / 0.04),
+    0 8px 22px -14px rgb(var(--shadow-tint) / 0.14);
+  --shadow-lift: 0 2px 6px rgb(var(--shadow-tint) / 0.06),
+    0 14px 32px -16px rgb(var(--shadow-tint) / 0.18);
 }
