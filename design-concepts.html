@@ -1,0 +1,2307 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SurrogacyBase 三套独立参考设计模型对比</title>
+  <style>
+    /* ==========================================================================
+       Local Variable Fonts (directly from node_modules, zero external CDN needed)
+       ========================================================================== */
+    @font-face {
+      font-family: 'Geist Variable';
+      src: url('./node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Newsreader Variable';
+      src: url('./node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2') format('woff2');
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Newsreader Variable';
+      src: url('./node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2') format('woff2');
+      font-weight: 200 800;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    /* ==========================================================================
+       Studio Presentation Shell (One-Page Multi-Concept Comparison Sheet)
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #e5e8e6;
+      color: #161c1a;
+      font-family: 'Geist Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    /* Sticky Studio Control Bar */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(15, 23, 21, 0.94);
+      backdrop-filter: blur(12px);
+      color: #f2f5f3;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .studio-bar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .studio-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .studio-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(88, 237, 162, 0.16);
+      color: #7df3ba;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .studio-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .studio-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: #dce4e1;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .studio-pill:hover, .studio-pill.is-active {
+      background: #ffffff;
+      color: #0f1715;
+      border-color: #ffffff;
+    }
+    .studio-mode-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .studio-mode-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: #b7c4bf;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .studio-mode-btn.is-active {
+      background: #58eda2;
+      color: #09211a;
+      font-weight: 600;
+    }
+
+    /* Comparison Overview Sheet Header */
+    .sheet-intro {
+      max-width: 1380px;
+      margin: 28px auto 20px;
+      padding: 24px 28px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #d4dcd8;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.85fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .sheet-intro h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.3;
+      color: #0f241f;
+    }
+    .sheet-intro p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #4a5c56;
+    }
+    .sheet-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .sheet-matrix th, .sheet-matrix td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e7ecea;
+    }
+    .sheet-matrix th {
+      color: #566963;
+      font-weight: 600;
+      background: #f7f9f8;
+    }
+    .sheet-matrix tr:last-child td { border-bottom: 0; }
+
+    /* Concept Wrapper & 3-Up Side-by-Side Toggle */
+    .concepts-stage {
+      max-width: 1380px;
+      margin: 0 auto 72px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+    body.mode-grid .concepts-stage {
+      max-width: 100%;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    body.mode-grid .artboard-viewport {
+      overflow: hidden;
+      height: 1450px;
+      position: relative;
+    }
+    body.mode-grid .artboard-canvas {
+      width: 1280px;
+      transform-origin: top left;
+      transform: scale(0.355);
+    }
+    body.mode-grid .dna-strip {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 204px;
+    }
+
+    .concept-block {
+      scroll-margin-top: 72px;
+    }
+
+    /* Design DNA Spec Strip above each Artboard */
+    .dna-strip {
+      background: #141c1a;
+      color: #ecf1ef;
+      padding: 16px 22px;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .dna-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dna-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      shrink: 0;
+    }
+    .dna-title {
+      font-size: 16px;
+      font-weight: 650;
+      margin: 0;
+    }
+    .dna-sub {
+      font-size: 12.5px;
+      color: #a6b7b1;
+      margin: 2px 0 0;
+    }
+    .dna-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: #ced9d5;
+    }
+    .swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: inline-block;
+    }
+    .dna-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+    }
+
+    .artboard-viewport {
+      background: #ffffff;
+      border: 1px solid #cad3cf;
+      border-top: 0;
+      border-radius: 0 0 18px 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px -28px rgba(10, 26, 22, 0.25);
+    }
+
+    /* Toast feedback for interactive forms in mockups */
+    .demo-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 300;
+      background: #0f241f;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .demo-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       CONCEPT A: Independent Editorial Research (Reference: FertilityIQ #02)
+       Palette: #FFFFFF / #FCFAF5 Ivory / #F6F1E2 Sand / #E6E3D2 Line / #1E231E Ink / #D75555 Coral / #F48265 Accent
+       ========================================================================== */
+    .ca {
+      --ca-white: #ffffff;
+      --ca-ivory: #fcfaf5;
+      --ca-sand: #f6f1e2;
+      --ca-line: #e6e3d2;
+      --ca-ink: #1e231e;
+      --ca-muted: #525952;
+      --ca-coral: #d75555;
+      --ca-coral-hover: #bd4343;
+      --ca-orb: #f48265;
+      --ca-peach: #ffc8aa;
+      --ca-serif: 'Newsreader Variable', 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', Georgia, serif;
+      --ca-sans: 'Geist Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: var(--ca-white);
+      color: var(--ca-ink);
+      font-family: var(--ca-sans);
+    }
+    .ca-nav {
+      height: 74px;
+      background: var(--ca-white);
+      border-bottom: 1px solid var(--ca-line);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ca-logo {
+      font-family: var(--ca-serif);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ca-ink);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .ca-logo small {
+      font-family: var(--ca-sans);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ca-muted);
+      letter-spacing: 0.04em;
+    }
+    .ca-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ca-ink);
+    }
+    .ca-links a:hover { color: var(--ca-coral); }
+    .ca-lang {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--ca-line);
+      font-size: 12.5px;
+      color: var(--ca-muted);
+    }
+
+    /* Hero: Pure Typography + Left Coral Orb & Hairline Anchor */
+    .ca-hero {
+      position: relative;
+      background: var(--ca-ivory);
+      padding: 88px 40px 104px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--ca-line);
+    }
+    .ca-orb-anchor {
+      position: absolute;
+      left: 0;
+      top: 156px;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+    .ca-orb-line {
+      width: 44px;
+      height: 1.5px;
+      background: var(--ca-orb);
+    }
+    .ca-orb-dot {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--ca-orb);
+    }
+    .ca-hero-inner {
+      max-width: 960px;
+      margin: 0 auto 0 184px;
+    }
+    .ca-trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ca-ink);
+      margin-bottom: 24px;
+    }
+    .ca-trust-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ca-orb);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .ca-hero h2 {
+      margin: 0;
+      font-family: var(--ca-serif);
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ca-ink);
+      max-width: 16ch;
+    }
+    .ca-hero-lead {
+      margin: 26px 0 0;
+      font-family: var(--ca-serif);
+      font-size: 19px;
+      line-height: 1.72;
+      color: #363d36;
+      max-width: 58ch;
+    }
+    .ca-hero-actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .ca-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 50px;
+      padding: 0 26px;
+      border-radius: 8px;
+      border: 0;
+      background: var(--ca-coral);
+      color: var(--ca-ivory);
+      font-size: 15px;
+      font-weight: 500;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+    .ca-btn-primary:hover {
+      background: var(--ca-coral-hover);
+      transform: translateY(-1px);
+    }
+    .ca-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 50px;
+      padding: 0 22px;
+      border-radius: 8px;
+      border: 1px solid #cbc6b0;
+      background: var(--ca-white);
+      color: var(--ca-ink);
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .ca-btn-secondary:hover { border-color: var(--ca-ink); }
+
+    /* Section 2: FertilityIQ-style Popular Topics Directory (4 Dilemmas) */
+    .ca-topics {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 88px 40px;
+    }
+    .ca-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ca-muted);
+      margin: 0 0 28px;
+    }
+    .ca-topic-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--ca-line);
+    }
+    .ca-topic-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 8px;
+      border-bottom: 1px solid var(--ca-line);
+      cursor: pointer;
+      transition: background 180ms ease;
+    }
+    .ca-topic-row:hover { background: var(--ca-ivory); }
+    .ca-topic-row.is-selected { background: #fdf3ee; }
+    .ca-topic-node {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--ca-peach);
+      color: var(--ca-ink);
+      font-family: var(--ca-serif);
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .ca-topic-row:hover .ca-topic-node,
+    .ca-topic-row.is-selected .ca-topic-node {
+      background: var(--ca-orb);
+      color: #ffffff;
+    }
+    .ca-topic-title {
+      font-family: var(--ca-serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--ca-ink);
+    }
+    .ca-topic-meta {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ca-coral);
+      white-space: nowrap;
+    }
+
+    /* Section 3: Find a Country 2-Column Split (Ivory Band) */
+    .ca-countries {
+      background: var(--ca-ivory);
+      border-top: 1px solid var(--ca-line);
+      border-bottom: 1px solid var(--ca-line);
+      padding: 96px 40px;
+    }
+    .ca-countries-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 64px;
+      align-items: start;
+    }
+    .ca-section-h2 {
+      margin: 0;
+      font-family: var(--ca-serif);
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      color: var(--ca-ink);
+    }
+    .ca-countries-copy p {
+      margin: 20px 0 28px;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ca-muted);
+    }
+    .ca-country-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ca-country-card {
+      background: var(--ca-white);
+      border: 1px solid var(--ca-line);
+      border-radius: 12px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+    .ca-country-card:hover {
+      border-color: var(--ca-orb);
+      transform: translateY(-2px);
+    }
+    .ca-flag {
+      width: 40px;
+      height: 28px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid var(--ca-line);
+    }
+    .ca-country-name {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--ca-ink);
+    }
+    .ca-country-note {
+      font-size: 13.5px;
+      color: var(--ca-muted);
+      margin-top: 3px;
+    }
+    .ca-country-right {
+      text-align: right;
+    }
+    .ca-cost {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ca-ink);
+    }
+    .ca-status {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .st-open { background: #e6f4ec; color: #166534; }
+    .st-cond { background: #fef3db; color: #8c4f05; }
+    .st-closed { background: #fdecec; color: #a52828; }
+
+    /* Section 4: Sand Band Consultation & Footer */
+    .ca-consult {
+      background: var(--ca-sand);
+      padding: 84px 40px;
+    }
+    .ca-consult-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 56px;
+      align-items: center;
+    }
+    .ca-steps-mini {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .ca-step-item {
+      background: var(--ca-ivory);
+      border: 1px solid var(--ca-line);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .ca-step-item strong {
+      display: block;
+      font-size: 15px;
+      color: var(--ca-ink);
+    }
+    .ca-step-item span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ca-muted);
+    }
+    .ca-form-box {
+      background: var(--ca-white);
+      border: 1px solid var(--ca-line);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .ca-form-box h3 {
+      margin: 0 0 6px;
+      font-family: var(--ca-serif);
+      font-size: 24px;
+      font-weight: 400;
+    }
+    .ca-form-box p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--ca-muted);
+      line-height: 1.6;
+    }
+    .ca-input, .ca-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid #d4cfc0;
+      background: var(--ca-ivory);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ca-ink);
+      margin-bottom: 12px;
+    }
+    .ca-textarea { min-height: 82px; resize: vertical; }
+    .ca-footer {
+      background: var(--ca-orb);
+      color: var(--ca-ivory);
+      padding: 36px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+    }
+
+    /* ==========================================================================
+       CONCEPT B: Deep Forest Frame & Clinical Warmth (Reference: Maven Clinic #05)
+       Palette: #013126 Deepest Green / #EDE9E3 Natural Cream / #58EDA2 Electric Mint / #028C74 Maven Green
+       ========================================================================== */
+    .cb {
+      --cb-deep: #013126;
+      --cb-mid: #035748;
+      --cb-teal: #028c74;
+      --cb-mint: #58eda2;
+      --cb-mint-hover: #74f2b3;
+      --cb-cream: #ede9e3;
+      --cb-white: #ffffff;
+      --cb-sans: 'Geist Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --cb-serif: 'Newsreader Variable', 'Songti SC', 'Noto Serif CJK SC', Georgia, serif;
+      background: var(--cb-cream);
+      color: var(--cb-deep);
+      font-family: var(--cb-sans);
+    }
+    .cb-announce {
+      background: var(--cb-cream);
+      color: var(--cb-deep);
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      gap: 10px;
+    }
+    .cb-announce a { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Deep Forest Outer Frame wrapping 24px-rounded Hero */
+    .cb-hero-shell {
+      background: var(--cb-deep);
+      padding: 14px 16px 24px;
+    }
+    .cb-hero-frame {
+      position: relative;
+      min-height: 610px;
+      border-radius: 24px;
+      overflow: hidden;
+      background-image:
+        linear-gradient(96deg, rgba(1, 49, 38, 0.90) 0%, rgba(1, 49, 38, 0.72) 48%, rgba(1, 49, 38, 0.22) 100%),
+        url('./src/assets/images/hero-terrace.jpg');
+      background-size: cover;
+      background-position: center 42%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 36px 48px;
+    }
+    /* Floating White Rounded Navbar inside Hero */
+    .cb-nav {
+      height: 62px;
+      background: var(--cb-white);
+      border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cb-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--cb-teal);
+    }
+    .cb-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #213430;
+    }
+    .cb-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cb-nav-outline {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 4px;
+      border: 1px solid var(--cb-teal);
+      background: transparent;
+      color: var(--cb-teal);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+    }
+    .cb-nav-solid {
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 4px;
+      border: 0;
+      background: var(--cb-teal);
+      color: var(--cb-white);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cb-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+      padding: 46px 12px 16px;
+      color: var(--cb-white);
+    }
+    .cb-hero-content h2 {
+      margin: 0;
+      font-size: 52px;
+      font-weight: 300;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+    }
+    .cb-hero-content h2 em {
+      font-family: var(--cb-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: #dcfce9;
+    }
+    .cb-hero-content p {
+      margin: 20px 0 0;
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 48ch;
+    }
+    .cb-hero-ctas {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .cb-btn-mint {
+      height: 46px;
+      padding: 0 24px;
+      border-radius: 4px;
+      border: 0;
+      background: var(--cb-mint);
+      color: var(--cb-deep);
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      transition: background 180ms ease;
+    }
+    .cb-btn-mint:hover { background: var(--cb-mint-hover); }
+    .cb-btn-ghost {
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 4px;
+      border: 1.5px solid var(--cb-mint);
+      background: rgba(1, 49, 38, 0.35);
+      color: var(--cb-mint);
+      font-size: 15px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+    }
+    .cb-splines {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 560px;
+      height: 110px;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    /* Dark Deep Green Band: 3 Decision Pillars */
+    .cb-dark-band {
+      background: var(--cb-deep);
+      color: var(--cb-white);
+      padding: 68px 48px 88px;
+    }
+    .cb-dark-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .cb-dark-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .cb-dark-head h3 {
+      margin: 0;
+      font-size: 36px;
+      font-weight: 300;
+      line-height: 1.24;
+      max-width: 24ch;
+    }
+    .cb-dark-head h3 em {
+      font-family: var(--cb-serif);
+      font-style: italic;
+      color: var(--cb-mint);
+    }
+    .cb-dark-head p {
+      margin: 0;
+      max-width: 40ch;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #b7d2ca;
+    }
+    .cb-cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .cb-step-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 180ms ease, background 180ms ease;
+    }
+    .cb-step-card:hover {
+      border-color: var(--cb-mint);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .cb-step-num {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--cb-mint);
+    }
+    .cb-step-card h4 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--cb-white);
+    }
+    .cb-step-card p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: #c4dad4;
+      flex: 1;
+    }
+    .cb-step-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--cb-mint);
+      margin-top: 8px;
+    }
+
+    /* Cream Band: 3x2 Asymmetric Bento Grid */
+    .cb-bento-band {
+      background: var(--cb-cream);
+      padding: 88px 48px;
+    }
+    .cb-bento-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .cb-bento-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .cb-bento-head h3 {
+      margin: 0;
+      font-size: 38px;
+      font-weight: 300;
+      line-height: 1.18;
+      color: var(--cb-deep);
+    }
+    .cb-bento-head h3 em {
+      font-family: var(--cb-serif);
+      font-style: italic;
+    }
+    .cb-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .cb-bento-card {
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 240px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cb-bento-dark {
+      background: var(--cb-deep);
+      color: var(--cb-white);
+    }
+    .cb-bento-glow {
+      background: radial-gradient(circle at 88% 12%, #0d9d7e 0%, #035748 58%, #013126 100%);
+      color: var(--cb-white);
+    }
+    .cb-bento-white {
+      background: var(--cb-white);
+      border: 1px solid rgba(1, 49, 38, 0.1);
+      color: var(--cb-deep);
+    }
+    .cb-bento-photo {
+      padding: 0;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+    .cb-bento-span2 { grid-column: span 2; }
+    .cb-stat-big {
+      font-size: 46px;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--cb-mint);
+    }
+    .cb-mini-rows {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .cb-mini-country {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f6f4f0;
+      font-size: 13px;
+    }
+    .cb-mini-country-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .cb-mini-country img { width: 22px; height: 15px; border-radius: 2px; object-fit: cover; }
+
+    /* Rounded Emerald Consultation Panel inside Cream Padding */
+    .cb-panel-wrap {
+      background: var(--cb-cream);
+      padding: 0 24px 28px;
+    }
+    .cb-emerald-panel {
+      max-width: 1220px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #013126 0%, #035748 100%);
+      border-radius: 24px;
+      padding: 52px 48px;
+      color: var(--cb-white);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .cb-trust-list {
+      margin-top: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .cb-trust-item {
+      padding-left: 14px;
+      border-left: 2px solid var(--cb-mint);
+      font-size: 14px;
+      line-height: 1.6;
+      color: #d0e5de;
+    }
+    .cb-trust-item strong { color: #ffffff; display: block; margin-bottom: 2px; }
+    .cb-white-form {
+      background: var(--cb-white);
+      color: var(--cb-deep);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .cb-white-form h4 { margin: 0 0 14px; font-size: 20px; font-weight: 600; }
+    .cb-field {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 6px;
+      border: 1px solid #c9d5d1;
+      font-size: 14px;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+    .cb-dilemma-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .cb-chip {
+      padding: 6px 11px;
+      border-radius: 4px;
+      border: 1px solid #bfd2cc;
+      background: #f5f9f7;
+      color: var(--cb-deep);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .cb-chip.is-active {
+      background: var(--cb-deep);
+      color: var(--cb-mint);
+      border-color: var(--cb-deep);
+    }
+
+    /* ==========================================================================
+       CONCEPT C: Bright Editorial Split & Guided Pathways (Reference: Spring Fertility #10)
+       Palette: #043148 Deep Marine Navy / #F8F4F0 Organic Warm Beige / #20B2DE Cyan / #B0DFCD Soft Mint / #FAF6F3 Sand Card
+       ========================================================================== */
+    .cc {
+      --cc-navy: #043148;
+      --cc-muted: #5c5d60;
+      --cc-cyan: #20b2de;
+      --cc-cyan-hover: #199ac1;
+      --cc-ice: #e9f7fc;
+      --cc-mint: #b0dfcd;
+      --cc-beige: #f8f4f0;
+      --cc-card: #faf6f3;
+      --cc-white: #ffffff;
+      --cc-serif: 'Newsreader Variable', 'Songti SC', 'Noto Serif CJK SC', Georgia, serif;
+      --cc-sans: 'Geist Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: var(--cc-white);
+      color: var(--cc-navy);
+      font-family: var(--cc-sans);
+    }
+    .cc-topbar {
+      background: var(--cc-navy);
+      color: var(--cc-white);
+      height: 38px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+    .cc-header {
+      background: var(--cc-white);
+      padding: 16px 36px 14px;
+      border-bottom: 1px solid #edf0f2;
+    }
+    .cc-header-top {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+    .cc-logo {
+      grid-column: 2;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--cc-cyan);
+    }
+    .cc-logo small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: var(--cc-navy);
+      margin-top: 1px;
+    }
+    .cc-mint-btn {
+      grid-column: 3;
+      justify-self: end;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--cc-mint);
+      color: var(--cc-navy);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 0;
+    }
+    .cc-nav-row {
+      max-width: 1180px;
+      margin: 14px auto 0;
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--cc-navy);
+    }
+    .cc-nav-row a:hover, .cc-nav-row a.active { color: var(--cc-cyan); }
+
+    /* Asymmetric 48/52 Organic Curve Hero */
+    .cc-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 56px 36px 64px;
+      background: var(--cc-white);
+    }
+    .cc-hero-curve {
+      position: absolute;
+      left: -6%;
+      top: 0;
+      width: 60%;
+      height: 94%;
+      background: var(--cc-beige);
+      border-bottom-right-radius: 52% 28%;
+      pointer-events: none;
+    }
+    .cc-hero-grid {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .cc-hero-copy h2 {
+      margin: 0;
+      font-family: var(--cc-serif);
+      font-size: 46px;
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--cc-navy);
+      letter-spacing: -0.02em;
+    }
+    .cc-hero-copy p {
+      margin: 22px 0 30px;
+      font-size: 17.5px;
+      line-height: 1.72;
+      color: var(--cc-muted);
+      max-width: 44ch;
+    }
+    .cc-btn-cyan {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 34px;
+      border-radius: 4px;
+      border: 0;
+      background: var(--cc-cyan);
+      color: var(--cc-white);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: background 180ms ease;
+    }
+    .cc-btn-cyan:hover { background: var(--cc-cyan-hover); }
+
+    .cc-hero-visuals {
+      display: grid;
+      gap: 16px;
+    }
+    .cc-photo-card {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px -12px rgba(4, 49, 72, 0.16);
+    }
+    .cc-photo-card img {
+      width: 100%;
+      height: 248px;
+      object-fit: cover;
+    }
+    .cc-quote-strip {
+      background: var(--cc-white);
+      border: 1px solid #e7edf0;
+      border-radius: 10px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 140px;
+      gap: 18px;
+      align-items: center;
+    }
+    .cc-quote-strip p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--cc-navy);
+    }
+    .cc-quote-strip img {
+      width: 140px;
+      height: 86px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    /* 2-Column Pathway Cards (Spring signature) */
+    .cc-pathways {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 36px 72px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .cc-path-card {
+      background: var(--cc-card);
+      border-radius: 12px;
+      padding: 36px 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      border: 1px solid #efe7e0;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+    .cc-path-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cc-cyan);
+    }
+    .cc-path-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cc-cyan);
+      margin-bottom: 10px;
+    }
+    .cc-path-card h3 {
+      margin: 0 0 10px;
+      font-family: var(--cc-serif);
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.22;
+      color: var(--cc-navy);
+    }
+    .cc-path-card p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--cc-muted);
+    }
+    .cc-circle-arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--cc-cyan);
+      color: #ffffff;
+      border: 0;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Ice-Blue Interactive Destination Finder */
+    .cc-finder {
+      background: linear-gradient(180deg, #e9f7fc 0%, #ffffff 100%);
+      padding: 72px 36px;
+    }
+    .cc-finder-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .cc-finder-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .cc-finder-head h3 {
+      margin: 0;
+      font-family: var(--cc-serif);
+      font-size: 38px;
+      font-weight: 400;
+      color: var(--cc-navy);
+    }
+    .cc-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cc-tab {
+      padding: 8px 16px;
+      border-radius: 4px;
+      border: 1px solid #c5e2ee;
+      background: var(--cc-white);
+      color: var(--cc-navy);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .cc-tab.is-active {
+      background: var(--cc-cyan);
+      border-color: var(--cc-cyan);
+      color: var(--cc-white);
+    }
+    .cc-country-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .cc-country-item {
+      background: var(--cc-white);
+      border: 1px solid #dcebf2;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cc-country-item[hidden] { display: none; }
+    .cc-country-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cc-country-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .cc-country-id img { width: 32px; height: 22px; border-radius: 3px; object-fit: cover; border: 1px solid #e2e8ec; }
+    .cc-country-item p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--cc-muted);
+      flex: 1;
+    }
+    .cc-country-foot {
+      border-top: 1px solid #edf3f6;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* Full-Width Bright Cyan Banner + Narrowed 2-Col FAQ & White Pill-Input Footer */
+    .cc-cyan-banner {
+      background: var(--cc-cyan);
+      color: var(--cc-white);
+      padding: 44px 36px;
+    }
+    .cc-cyan-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .cc-cyan-inner h3 {
+      margin: 0 0 6px;
+      font-family: var(--cc-serif);
+      font-size: 32px;
+      font-weight: 400;
+    }
+    .cc-cyan-inner p { margin: 0; font-size: 15px; opacity: 0.94; }
+    .cc-btn-ice {
+      padding: 13px 28px;
+      border-radius: 4px;
+      border: 0;
+      background: var(--cc-ice);
+      color: var(--cc-navy);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .cc-faq-footer {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 64px 36px 56px;
+    }
+    .cc-faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 40px;
+      margin-bottom: 48px;
+    }
+    .cc-faq-item {
+      border-bottom: 1.5px solid #093249;
+      padding: 14px 0;
+      font-family: var(--cc-serif);
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--cc-navy);
+    }
+    .cc-faq-item span { color: var(--cc-cyan); font-family: var(--cc-sans); font-weight: 700; }
+    .cc-pill-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 28px;
+      border-top: 1px solid #e5ecef;
+    }
+    .cc-pill-input {
+      flex: 1;
+      min-width: 200px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 30px;
+      border: 2px solid var(--cc-navy);
+      font-size: 14px;
+      color: var(--cc-navy);
+      font-family: inherit;
+    }
+    .cc-pill-go {
+      height: 44px;
+      padding: 0 28px;
+      border-radius: 30px;
+      border: 0;
+      background: var(--cc-cyan);
+      color: var(--cc-white);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    /* Responsive safeguards for narrow viewports */
+    @media (max-width: 1024px) {
+      .sheet-intro { grid-template-columns: 1fr; }
+      .ca-hero-inner { margin-left: 0; }
+      .ca-orb-anchor { display: none; }
+      .ca-countries-grid, .ca-consult-grid, .cb-emerald-panel, .cc-hero-grid, .cc-pathways { grid-template-columns: 1fr; }
+      .cb-cards-3, .cb-bento-grid, .cc-country-grid, .cc-faq-grid { grid-template-columns: 1fr; }
+      .cb-bento-span2 { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY STUDIO COMPARISON BAR
+       ======================================================================== -->
+  <header class="studio-bar">
+    <div class="studio-bar-inner">
+      <div class="studio-title">
+        <span>SurrogacyBase 首页视觉方案评审板</span>
+        <span class="studio-badge">3 套独立参考模型</span>
+      </div>
+      <nav class="studio-nav" aria-label="快速跳转方案">
+        <a class="studio-pill is-active" href="#concept-a">方案 A · FertilityIQ</a>
+        <a class="studio-pill" href="#concept-b">方案 B · Maven Clinic</a>
+        <a class="studio-pill" href="#concept-c">方案 C · Spring Fertility</a>
+      </nav>
+      <div class="studio-mode-group" role="group" aria-label="视图切换">
+        <button type="button" class="studio-mode-btn is-active" data-mode="stack">全幅沉浸逐套看</button>
+        <button type="button" class="studio-mode-btn" data-mode="grid">三套同屏并排对比</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- One-page summary matrix -->
+  <section class="sheet-intro">
+    <div>
+      <h1>同一套真实内容，三种截然不同的视觉语言</h1>
+      <p>下面三个方案均使用 SurrogacyBase 真实中文文案、真实各国公开费用与本地实景摄影，但分别严格基于 DESIGN.md 中的三个独立行业标杆重新构建。点击上方「三套同屏并排对比」可一眼比较构图与配色，或直接按 1:1 比例逐套体验交互。</p>
+    </div>
+    <table class="sheet-matrix">
+      <thead>
+        <tr>
+          <th>方案</th>
+          <th>独立参考基准</th>
+          <th>整体视觉气质</th>
+          <th>主色与底色</th>
+          <th>首屏核心结构</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>方案 A</strong></td>
+          <td>FertilityIQ</td>
+          <td>独立研究出版物 / 克制百科</td>
+          <td>暖象牙 #FCFAF5 + 暖砂 + 珊瑚红 #D75555</td>
+          <td>零大图纯排版 + 左缘珊瑚锚点 + 目录式痛点列表</td>
+        </tr>
+        <tr>
+          <td><strong>方案 B</strong></td>
+          <td>Maven Clinic</td>
+          <td>高端临床平台 / 深浅双极对撞</td>
+          <td>极深松绿 #013126 + 暖奶油 + 电光薄荷 #58EDA2</td>
+          <td>深绿外框 24px 大圆角摄影 + 悬浮白顶栏 + Bento 网格</td>
+        </tr>
+        <tr>
+          <td><strong>方案 C</strong></td>
+          <td>Spring Fertility</td>
+          <td>精品明快工作台 / 高效分流</td>
+          <td>深海蓝 #043148 + 暖米曲底 + 天青 #20B2DE</td>
+          <td>双层顶栏 + 48/52 暖米曲底实景流 + 双栏路径大卡</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <main class="concepts-stage">
+
+    <!-- ======================================================================
+         CONCEPT A: INDEPENDENT EDITORIAL RESEARCH (Reference: FertilityIQ #02)
+         ====================================================================== -->
+    <article class="concept-block" id="concept-a">
+      <div class="dna-strip">
+        <div class="dna-head">
+          <div class="dna-letter" style="background:#f48265;color:#fcfaf5;">A</div>
+          <div>
+            <h2 class="dna-title">方案 A：独立研究编辑部风</h2>
+            <p class="dna-sub">独立参考基准：FertilityIQ（零商业推销感的纯排版出版物权威）</p>
+          </div>
+        </div>
+        <div class="dna-meta">
+          <span class="swatches" title="色板">
+            <i class="swatch" style="background:#fcfaf5"></i>
+            <i class="swatch" style="background:#f6f1e2"></i>
+            <i class="swatch" style="background:#1e231e"></i>
+            <i class="swatch" style="background:#d75555"></i>
+            <i class="swatch" style="background:#f48265"></i>
+          </span>
+          <span class="dna-tag">Newsreader 衬线 + Geist 无衬线</span>
+          <span class="dna-tag">8px 稳重按钮 · 1px 细边线卡片</span>
+          <span class="dna-tag">适合定位：最强调「中立查证、不站机构边」</span>
+        </div>
+      </div>
+
+      <div class="artboard-viewport">
+        <div class="artboard-canvas ca">
+          <!-- Nav: 74px crisp white bar -->
+          <nav class="ca-nav">
+            <div class="ca-logo">SurrogacyBase <small>独立法规与费用参考</small></div>
+            <div class="ca-links">
+              <a href="#ca-countries">各国规则</a>
+              <a href="#ca-consult">费用与报价</a>
+              <a href="#ca-topics">决策指南</a>
+              <a href="#ca-consult">编辑政策</a>
+              <span class="ca-lang">中文 / EN</span>
+            </div>
+          </nav>
+
+          <!-- Pure Typographic Hero with Left Coral Orb Anchor -->
+          <section class="ca-hero">
+            <div class="ca-orb-anchor" aria-hidden="true">
+              <span class="ca-orb-line"></span>
+              <span class="ca-orb-dot"></span>
+            </div>
+            <div class="ca-hero-inner">
+              <div class="ca-trust-pill">
+                <span class="ca-trust-check">✓</span>
+                <span>所有法规与公开费用均核对自法条、判例或监管页面，不收机构广告费</span>
+              </div>
+              <h2>别急着找机构，先把能去的国家和真账单弄清楚。</h2>
+              <p class="ca-hero-lead">代孕规矩按国家定，美国还要拆到各个州。我们把公开能查到的准入条件、亲权程序和报价漏项摊在桌面上，再陪你逐条核对。</p>
+              <div class="ca-hero-actions">
+                <a class="ca-btn-primary" href="#ca-countries">并排对比各国规则 →</a>
+                <a class="ca-btn-secondary" href="#ca-consult">约一次微信或 WhatsApp 免费聊</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- FertilityIQ-style Popular Topics Directory (4 Real Dilemmas) -->
+          <section class="ca-topics" id="ca-topics">
+            <p class="ca-eyebrow">现在最卡着你的四件事 · 点一下直接带入下方免费答疑</p>
+            <ul class="ca-topic-list" data-ca-topics>
+              <li class="ca-topic-row is-selected" data-prefill="想了解按我目前的家庭情况和预算，哪些国家的代孕规则真正合法可行。">
+                <span class="ca-topic-node">01</span>
+                <span class="ca-topic-title">还搞不清自己这情况到底能合法去哪国</span>
+                <span class="ca-topic-meta">带入咨询表单 →</span>
+              </li>
+              <li class="ca-topic-row" data-prefill="手里拿到了机构报价单，想排查是否漏报了保险、律师、医疗或应急备用金。">
+                <span class="ca-topic-node">02</span>
+                <span class="ca-topic-title">拿到机构报价了，但摸不准里面藏了多少漏项</span>
+                <span class="ca-topic-meta">带入咨询表单 →</span>
+              </li>
+              <li class="ca-topic-row" data-prefill="想确认孩子出生后的法律父母认定、出生证明及办理护照回国的实际流程。">
+                <span class="ca-topic-node">03</span>
+                <span class="ca-topic-title">最怕孩子生下来亲权卡住，或者办不出回国证件</span>
+                <span class="ca-topic-meta">带入咨询表单 →</span>
+              </li>
+              <li class="ca-topic-row" data-prefill="想知道签约前怎么核查机构资金托管、合同条款，以及怎么看诊所成功率。">
+                <span class="ca-topic-node">04</span>
+                <span class="ca-topic-title">机构和诊所都把自己说得很好，分不清哪家真靠谱</span>
+                <span class="ca-topic-meta">带入咨询表单 →</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- 2-Column Ivory Country Atlas -->
+          <section class="ca-countries" id="ca-countries">
+            <div class="ca-countries-grid">
+              <div class="ca-countries-copy">
+                <p class="ca-eyebrow">按国家核查 · 实时更新</p>
+                <h3 class="ca-section-h2">各国规则和公开费用，直接按国家看</h3>
+                <p>下面每一条都不是机构宣传册上的口径。点进任意国家都能看清楚谁能办、亲权怎么走、能查到哪些公开费用，以及每一条规则的原始出处。</p>
+                <a class="ca-btn-primary" href="#ca-consult">查看全部 9 国准入矩阵</a>
+              </div>
+              <div class="ca-country-stack">
+                <div class="ca-country-card">
+                  <img class="ca-flag" src="./public/flags/us.svg" alt="美国" />
+                  <div>
+                    <div class="ca-country-name">美国 · 北美</div>
+                    <div class="ca-country-note">各州分别规定，商业与亲权程序最成熟</div>
+                  </div>
+                  <div class="ca-country-right">
+                    <div class="ca-cost tnum">不超过 200,000 美元</div>
+                    <span class="ca-status st-open">分州开放</span>
+                  </div>
+                </div>
+                <div class="ca-country-card">
+                  <img class="ca-flag" src="./public/flags/ge.svg" alt="格鲁吉亚" />
+                  <div>
+                    <div class="ca-country-name">格鲁吉亚 · 高加索地区</div>
+                    <div class="ca-country-note">一男一女，已婚或同居</div>
+                  </div>
+                  <div class="ca-country-right">
+                    <div class="ca-cost tnum">55,000 至 85,000 美元</div>
+                    <span class="ca-status st-cond">有条件开放</span>
+                  </div>
+                </div>
+                <div class="ca-country-card">
+                  <img class="ca-flag" src="./public/flags/ua.svg" alt="乌克兰" />
+                  <div>
+                    <div class="ca-country-name">乌克兰 · 东欧</div>
+                    <div class="ca-country-note">仅限已婚夫妇；接受外国父母</div>
+                  </div>
+                  <div class="ca-country-right">
+                    <div class="ca-cost tnum">87,770 美元</div>
+                    <span class="ca-status st-cond">有条件开放</span>
+                  </div>
+                </div>
+                <div class="ca-country-card">
+                  <img class="ca-flag" src="./public/flags/co.svg" alt="哥伦比亚" />
+                  <div>
+                    <div class="ca-country-name">哥伦比亚 · 南美</div>
+                    <div class="ca-country-note">由法院逐案认定</div>
+                  </div>
+                  <div class="ca-country-right">
+                    <div class="ca-cost tnum">65,000 美元</div>
+                    <span class="ca-status st-cond">判例认定</span>
+                  </div>
+                </div>
+                <div class="ca-country-card">
+                  <img class="ca-flag" src="./public/flags/kz.svg" alt="哈萨克斯坦" />
+                  <div>
+                    <div class="ca-country-name">哈萨克斯坦 · 中亚</div>
+                    <div class="ca-country-note">已对国际委托父母关闭</div>
+                  </div>
+                  <div class="ca-country-right">
+                    <div class="ca-cost tnum">暂无公开费用</div>
+                    <span class="ca-status st-closed">已关闭</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sand Band: 3 Steps + Clean Editorial Form -->
+          <section class="ca-consult" id="ca-consult">
+            <div class="ca-consult-grid">
+              <div>
+                <p class="ca-eyebrow">掏钱签字之前的顺序</p>
+                <h3 class="ca-section-h2">按这个顺序做三件事</h3>
+                <div class="ca-steps-mini">
+                  <div class="ca-step-item">
+                    <strong>01 先把不能去的国家划掉</strong>
+                    <span>把两三个备选国家摆一起看准入、亲权与公开费用，通常名单先少一半。</span>
+                  </div>
+                  <div class="ca-step-item">
+                    <strong>02 把报价单拆开看漏了什么</strong>
+                    <span>对照 9 个固定费用项目核对机构报价，提前揪出没写进表里的隐形加价。</span>
+                  </div>
+                  <div class="ca-step-item">
+                    <strong>03 卡在具体地方，直接找人问</strong>
+                    <span>不收费，也不经过你同意绝不转介给任何诊所或机构。</span>
+                  </div>
+                </div>
+              </div>
+              <form class="ca-form-box" data-demo-form="方案 A（FertilityIQ 风格）">
+                <h3>微信或 WhatsApp 免费聊一次</h3>
+                <p>一般 1 到 2 个工作日内由熟悉各国规则的人直接回复，发文字或打语音都行。</p>
+                <input class="ca-input" type="text" placeholder="你的微信号或 WhatsApp 号码" required />
+                <textarea class="ca-textarea" data-ca-textarea>想了解按我目前的家庭情况和预算，哪些国家的代孕规则真正合法可行。</textarea>
+                <button class="ca-btn-primary" type="submit" style="width:100%;justify-content:center;">发送问题，约一次免费答疑</button>
+              </form>
+            </div>
+          </section>
+
+          <footer class="ca-footer">
+            <span>SurrogacyBase Medical Editorial Team · 独立整理，每条规则附出处</span>
+            <span>不经同意绝不共享联系方式</span>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         CONCEPT B: DEEP FOREST FRAME & CLINICAL WARMTH (Reference: Maven Clinic #05)
+         ====================================================================== -->
+    <article class="concept-block" id="concept-b">
+      <div class="dna-strip">
+        <div class="dna-head">
+          <div class="dna-letter" style="background:#58eda2;color:#013126;">B</div>
+          <div>
+            <h2 class="dna-title">方案 B：深翡翠画框与现代临床感</h2>
+            <p class="dna-sub">独立参考基准：Maven Clinic（深松绿与暖奶油双极切换 + 悬浮导航 + Bento 矩阵）</p>
+          </div>
+        </div>
+        <div class="dna-meta">
+          <span class="swatches" title="色板">
+            <i class="swatch" style="background:#013126"></i>
+            <i class="swatch" style="background:#028c74"></i>
+            <i class="swatch" style="background:#58eda2"></i>
+            <i class="swatch" style="background:#ede9e3"></i>
+            <i class="swatch" style="background:#ffffff"></i>
+          </span>
+          <span class="dna-tag">Geist 300 轻无衬线 + Newsreader 斜体强调</span>
+          <span class="dna-tag">24px 画框大圆角 · 4px 锐利按钮</span>
+          <span class="dna-tag">适合定位：高端信任背书 + 现有翡翠色系平滑升级</span>
+        </div>
+      </div>
+
+      <div class="artboard-viewport">
+        <div class="artboard-canvas cb">
+          <!-- Warm Cream Top Announcement Strip -->
+          <div class="cb-announce">
+            <span>手里已经拿到机构报价单？免费帮你按 9 个固定项目核对漏项</span>
+            <a href="#cb-panel">直接发起 1 对 1 核对 →</a>
+          </div>
+
+          <!-- Deep Forest Matte Frame wrapping 24px Rounded Photo Hero + Floating White Nav -->
+          <section class="cb-hero-shell">
+            <div class="cb-hero-frame">
+              <nav class="cb-nav">
+                <div class="cb-brand">SURROGACYBASE</div>
+                <div class="cb-nav-links">
+                  <a href="#cb-steps">三步核查</a>
+                  <a href="#cb-bento">各国规则</a>
+                  <a href="#cb-bento">费用拆解</a>
+                  <a href="#cb-panel">决策指南</a>
+                  <a href="#cb-panel">关于我们</a>
+                </div>
+                <div class="cb-nav-actions">
+                  <span class="cb-nav-outline">EN / 中文</span>
+                  <a class="cb-nav-solid" href="#cb-panel">免费聊一次</a>
+                </div>
+              </nav>
+
+              <div class="cb-hero-content">
+                <h2>别急着找机构，先把能去的<em>国家与真账单</em>弄清楚</h2>
+                <p>不卖套餐，也不替任何机构背书。我们按法条原文梳理 9 个主要国家准入条件，拆解报价单里的真实明细，提供免费 1 对 1 微信或 WhatsApp 答疑。</p>
+                <div class="cb-hero-ctas">
+                  <a class="cb-btn-mint" href="#cb-bento">并排对比各国规则</a>
+                  <a class="cb-btn-ghost" href="#cb-panel">拆开看机构报价单</a>
+                </div>
+              </div>
+
+              <!-- Maven-style delicate multi-color spline motif at bottom-left -->
+              <svg class="cb-splines" viewBox="0 0 560 110" fill="none" aria-hidden="true">
+                <path d="M-10 42 C 110 18, 220 88, 370 52" stroke="#58eda2" stroke-width="1.2" opacity="0.7" />
+                <path d="M-10 72 C 140 96, 260 20, 440 76" stroke="#f0c27b" stroke-width="1.1" opacity="0.6" />
+                <path d="M-10 92 C 120 45, 290 102, 510 64" stroke="#8fd3de" stroke-width="1.1" opacity="0.65" />
+                <circle cx="370" cy="52" r="2.8" fill="#58eda2" />
+                <circle cx="440" cy="76" r="2.5" fill="#f0c27b" />
+                <circle cx="510" cy="64" r="2.5" fill="#8fd3de" />
+              </svg>
+            </div>
+          </section>
+
+          <!-- Deep Forest Band: 3 Decision Steps -->
+          <section class="cb-dark-band" id="cb-steps">
+            <div class="cb-dark-inner">
+              <div class="cb-dark-head">
+                <h3>真要掏钱签字之前，<br />按顺序做<em>三件事</em></h3>
+                <p>多数后期扯皮和预算失控，不是合同字太小看不清，而是第一步国家选错，或者报价单压根漏写了关键项目。</p>
+              </div>
+              <div class="cb-cards-3">
+                <div class="cb-step-card">
+                  <span class="cb-step-num">STEP 01</span>
+                  <h4>先把不能去的国家划掉</h4>
+                  <p>把两三个备选国家摆一起看：谁能办、法律依据是什么、生下来算谁的孩子、公开费用是多少。通常看到这一步，名单就先少一半。</p>
+                  <a class="cb-step-link" href="#cb-bento">并排对比国家 →</a>
+                </div>
+                <div class="cb-step-card">
+                  <span class="cb-step-num">STEP 02</span>
+                  <h4>把报价单拆开看漏了什么</h4>
+                  <p>对照各国公开费用区间，把机构给你的报价填进 9 个固定项目里。把保险、律师、二次移植和应急备用金一次看清。</p>
+                  <a class="cb-step-link" href="#cb-panel">进入费用与报价专区 →</a>
+                </div>
+                <div class="cb-step-card">
+                  <span class="cb-step-num">STEP 03</span>
+                  <h4>卡在具体地方，直接找人问</h4>
+                  <p>资格拿不准，或者合同里有哪句看着别扭，留个微信或 WhatsApp 就行。不收费，也不催着签单。</p>
+                  <a class="cb-step-link" href="#cb-panel">约一次免费聊天 →</a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Warm Cream Band: Maven-style Asymmetric Bento Grid -->
+          <section class="cb-bento-band" id="cb-bento">
+            <div class="cb-bento-inner">
+              <div class="cb-bento-head">
+                <h3>各国规则与公开费用，<em>一屏可查</em></h3>
+                <a class="cb-nav-solid" href="#cb-panel" style="height:42px;padding:0 20px;">查看全部目的地矩阵</a>
+              </div>
+              <div class="cb-bento-grid">
+                <div class="cb-bento-card cb-bento-dark">
+                  <span style="font-size:12px;letter-spacing:0.08em;color:#8cd3be;">法条核验覆盖</span>
+                  <div>
+                    <div class="cb-stat-big tnum">9 国</div>
+                    <p style="margin:10px 0 0;font-size:14px;line-height:1.6;color:#c3dbd4;">逐国列出婚姻状态准入、出生亲权文件与公开费用来源。</p>
+                  </div>
+                </div>
+                <div class="cb-bento-card cb-bento-white cb-bento-span2">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="font-size:18px;">热门目的地公开费用速览</strong>
+                    <span style="font-size:12.5px;color:#4f6861;">按公开区间 · 附原始出处</span>
+                  </div>
+                  <div class="cb-mini-rows">
+                    <div class="cb-mini-country">
+                      <span class="cb-mini-country-left"><img src="./public/flags/us.svg" alt="美国" /> 美国（分州）</span>
+                      <span class="tnum" style="color:#028c74;font-weight:600;">≤ 200,000 美元</span>
+                    </div>
+                    <div class="cb-mini-country">
+                      <span class="cb-mini-country-left"><img src="./public/flags/ge.svg" alt="格鲁吉亚" /> 格鲁吉亚</span>
+                      <span class="tnum" style="color:#028c74;font-weight:600;">55,000 至 85,000 美元</span>
+                    </div>
+                    <div class="cb-mini-country">
+                      <span class="cb-mini-country-left"><img src="./public/flags/ua.svg" alt="乌克兰" /> 乌克兰</span>
+                      <span class="tnum" style="color:#028c74;font-weight:600;">87,770 美元</span>
+                    </div>
+                    <div class="cb-mini-country">
+                      <span class="cb-mini-country-left"><img src="./public/flags/co.svg" alt="哥伦比亚" /> 哥伦比亚</span>
+                      <span class="tnum" style="color:#028c74;font-weight:600;">65,000 美元</span>
+                    </div>
+                    <div class="cb-mini-country">
+                      <span class="cb-mini-country-left"><img src="./public/flags/gb.svg" alt="英国" /> 英国（报销制）</span>
+                      <span class="tnum" style="color:#028c74;font-weight:600;">10,000 至 15,000 英镑</span>
+                    </div>
+                    <div class="cb-mini-country">
+                      <span class="cb-mini-country-left"><img src="./public/flags/kz.svg" alt="哈萨克斯坦" /> 哈萨克斯坦</span>
+                      <span style="color:#a52828;font-weight:600;">已对国际关闭</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="cb-bento-card cb-bento-photo" style="background-image:url('./src/assets/images/quotes-desk.jpg');"></div>
+                <div class="cb-bento-card cb-bento-glow">
+                  <span style="font-size:12px;letter-spacing:0.08em;opacity:0.9;">9 项固定核查清单</span>
+                  <div>
+                    <h4 style="margin:0 0 8px;font-size:22px;font-weight:500;">把报价单里没写的钱提前找出来</h4>
+                    <p style="margin:0;font-size:14px;line-height:1.6;opacity:0.92;">代母保险、新生儿 NICU、律师亲权令、多胎与二次移植费用逐一核对。</p>
+                  </div>
+                </div>
+                <div class="cb-bento-card cb-bento-photo" style="background-image:url('./src/assets/images/verify-contract.jpg');"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Rounded Emerald Panel inside Cream Padding -->
+          <section class="cb-panel-wrap" id="cb-panel">
+            <div class="cb-emerald-panel">
+              <div>
+                <h3 style="margin:0;font-size:34px;font-weight:300;line-height:1.2;">看完手里还有拿不准的地方？直接发过来问</h3>
+                <p style="margin:14px 0 0;font-size:15px;line-height:1.68;color:#c3dcd4;">把你的家庭情况、在纠结的国家，或者报价单里看着不对劲的地方发过来就行。</p>
+                <div class="cb-trust-list">
+                  <div class="cb-trust-item">
+                    <strong>不经过你同意绝不转介</strong>
+                    你的联系方式只用来回复你，绝不会交给任何诊所或机构。
+                  </div>
+                  <div class="cb-trust-item">
+                    <strong>免费聊，文字语音都行</strong>
+                    选国家、看报价、问亲权和流程都直接答，不收钱也不绑定签约。
+                  </div>
+                  <div class="cb-trust-item">
+                    <strong>一般 1 到 2 个工作日内回复</strong>
+                    熟悉各国规则和报价结构的人直接通过微信或 WhatsApp 回复你。
+                  </div>
+                </div>
+              </div>
+              <form class="cb-white-form" data-demo-form="方案 B（Maven Clinic 风格）">
+                <h4>微信或 WhatsApp 免费聊一次</h4>
+                <div class="cb-dilemma-chips" data-cb-chips>
+                  <button type="button" class="cb-chip is-active" data-prefill="想确认按我的家庭情况能合法去哪国">选不清合法国家</button>
+                  <button type="button" class="cb-chip" data-prefill="手里有机构报价单，想排查漏项">核对报价漏项</button>
+                  <button type="button" class="cb-chip" data-prefill="担心出生亲权与回国证件流程">担心亲权与回国</button>
+                  <button type="button" class="cb-chip" data-prefill="想核查机构托管与诊所真实数据">核查机构靠谱度</button>
+                </div>
+                <input class="cb-field" type="text" placeholder="微信号或 WhatsApp 号码" required />
+                <textarea class="cb-field" rows="3" data-cb-textarea>想确认按我的家庭情况能合法去哪国</textarea>
+                <button class="cb-nav-solid" type="submit" style="width:100%;height:44px;justify-content:center;font-size:14.5px;">发送给顾问，约一次免费答疑</button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         CONCEPT C: BRIGHT SPLIT & GUIDED PATHWAYS (Reference: Spring Fertility #10)
+         ====================================================================== -->
+    <article class="concept-block" id="concept-c">
+      <div class="dna-strip">
+        <div class="dna-head">
+          <div class="dna-letter" style="background:#20b2de;color:#ffffff;">C</div>
+          <div>
+            <h2 class="dna-title">方案 C：明快浅底双栏与路径分流型</h2>
+            <p class="dna-sub">独立参考基准：Spring Fertility（暖米有机曲底 + 48/52 实景双栏 + 路径大卡 + 交互式地区筛选）</p>
+          </div>
+        </div>
+        <div class="dna-meta">
+          <span class="swatches" title="色板">
+            <i class="swatch" style="background:#043148"></i>
+            <i class="swatch" style="background:#f8f4f0"></i>
+            <i class="swatch" style="background:#20b2de"></i>
+            <i class="swatch" style="background:#b0dfcd"></i>
+            <i class="swatch" style="background:#e9f7fc"></i>
+          </span>
+          <span class="dna-tag">高对比衬线大标题 + 宽字距导航</span>
+          <span class="dna-tag">4px 锐利主按钮 + 柔薄荷胶囊</span>
+          <span class="dna-tag">适合定位：轻量无压迫感 + 高效工具/国家筛选</span>
+        </div>
+      </div>
+
+      <div class="artboard-viewport">
+        <div class="artboard-canvas cc">
+          <!-- Two-tier Spring Header -->
+          <div class="cc-topbar">
+            <span>独立梳理 9 个主要国家代孕法条与公开费用，每条均附核查日期</span>
+            <span>免费 1 对 1 微信 / WhatsApp 答疑 · 中文 / EN</span>
+          </div>
+          <header class="cc-header">
+            <div class="cc-header-top">
+              <div></div>
+              <div class="cc-logo">SURROGACYBASE<small>INDEPENDENT GUIDANCE</small></div>
+              <a class="cc-mint-btn" href="#cc-footer-form">免费 1 对 1 咨询</a>
+            </div>
+            <nav class="cc-nav-row">
+              <a class="active" href="#cc-paths">从哪开始</a>
+              <a href="#cc-finder">各国规则</a>
+              <a href="#cc-cyan">费用与报价</a>
+              <a href="#cc-faq">常见问题</a>
+              <a href="#cc-footer-form">核查来源</a>
+            </nav>
+          </header>
+
+          <!-- Asymmetric 48/52 Organic Beige Curve Hero -->
+          <section class="cc-hero">
+            <div class="cc-hero-curve" aria-hidden="true"></div>
+            <div class="cc-hero-grid">
+              <div class="cc-hero-copy">
+                <h2>先弄清国家与真账单，<br />再决定找谁办。</h2>
+                <p>别急着给机构打订金。先把符合你家庭情况的合法国家筛出来，再把报价单拆进 9 个固定费用栏里逐项核对。</p>
+                <a class="cc-btn-cyan" href="#cc-finder">开始按国家筛选 →</a>
+              </div>
+              <div class="cc-hero-visuals">
+                <div class="cc-photo-card">
+                  <img src="./src/assets/images/hero-desk-map.jpg" alt="桌面地图与笔记本" />
+                </div>
+                <div class="cc-quote-strip">
+                  <p><strong>不替任何机构说话：</strong>所有资格规则和费用范围均直接引用法规、法院判例或公开监管文件，方便你在签字前独立核验。</p>
+                  <img src="./src/assets/images/stage-reading.jpg" alt="窗边资料阅读" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2-Column Warm Pathway Cards -->
+          <section class="cc-pathways" id="cc-paths">
+            <a class="cc-path-card" href="#cc-finder">
+              <div>
+                <div class="cc-path-eyebrow">STAGE 01 · 刚起步还在挑地方</div>
+                <h3>先划掉不能去的国家</h3>
+                <p>按你的婚姻状态、基因联系和预算，把两三个备选国家的亲权流程与公开费用并排摆一起看。</p>
+              </div>
+              <span class="cc-circle-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="cc-path-card" href="#cc-cyan">
+              <div>
+                <div class="cc-path-eyebrow">STAGE 02 · 手里已经拿到机构报价</div>
+                <h3>把报价单拆开找漏项</h3>
+                <p>把机构发来的总价填进 9 个固定项目，一眼看出有没有漏写保险、律师费、二次移植或应急备用金。</p>
+              </div>
+              <span class="cc-circle-arrow" aria-hidden="true">→</span>
+            </a>
+          </section>
+
+          <!-- Ice-Blue Interactive Region Filter & Country Cards -->
+          <section class="cc-finder" id="cc-finder">
+            <div class="cc-finder-inner">
+              <div class="cc-finder-head">
+                <div>
+                  <div class="cc-path-eyebrow" style="margin-bottom:6px;">DESTINATION ATLAS</div>
+                  <h3>按地区筛选各国准入与费用</h3>
+                </div>
+                <div class="cc-tabs" data-cc-tabs>
+                  <button type="button" class="cc-tab is-active" data-region="all">全部国家</button>
+                  <button type="button" class="cc-tab" data-region="na">北美</button>
+                  <button type="button" class="cc-tab" data-region="eu">欧洲与高加索</button>
+                  <button type="button" class="cc-tab" data-region="other">南美与中亚</button>
+                </div>
+              </div>
+
+              <div class="cc-country-grid" data-cc-cards>
+                <div class="cc-country-item" data-region="na">
+                  <div class="cc-country-top">
+                    <span class="cc-country-id"><img src="./public/flags/us.svg" alt="美国" /> 美国</span>
+                    <span class="ca-status st-open">分州开放</span>
+                  </div>
+                  <p>各州分别规定，商业代孕与产前亲权令在友好州有成熟判例。</p>
+                  <div class="cc-country-foot">
+                    <span class="tnum">不超过 200,000 美元</span>
+                    <span style="color:#20b2de;">查看细则 →</span>
+                  </div>
+                </div>
+                <div class="cc-country-item" data-region="eu">
+                  <div class="cc-country-top">
+                    <span class="cc-country-id"><img src="./public/flags/ge.svg" alt="格鲁吉亚" /> 格鲁吉亚</span>
+                    <span class="ca-status st-cond">有条件开放</span>
+                  </div>
+                  <p>一男一女，已婚或同居，需按现行法规核对合同登记要求。</p>
+                  <div class="cc-country-foot">
+                    <span class="tnum">55,000 至 85,000 美元</span>
+                    <span style="color:#20b2de;">查看细则 →</span>
+                  </div>
+                </div>
+                <div class="cc-country-item" data-region="eu">
+                  <div class="cc-country-top">
+                    <span class="cc-country-id"><img src="./public/flags/ua.svg" alt="乌克兰" /> 乌克兰</span>
+                    <span class="ca-status st-cond">有条件开放</span>
+                  </div>
+                  <p>仅限已婚夫妇；接受外国父母，须满足医疗适应症与基因联系。</p>
+                  <div class="cc-country-foot">
+                    <span class="tnum">87,770 美元</span>
+                    <span style="color:#20b2de;">查看细则 →</span>
+                  </div>
+                </div>
+                <div class="cc-country-item" data-region="na">
+                  <div class="cc-country-top">
+                    <span class="cc-country-id"><img src="./public/flags/ca.svg" alt="加拿大" /> 加拿大</span>
+                    <span class="ca-status st-cond">无偿报销制</span>
+                  </div>
+                  <p>联邦仅规定合理开支报销，不涉及意向父母婚姻资格限制。</p>
+                  <div class="cc-country-foot">
+                    <span class="tnum">暂无公开费用</span>
+                    <span style="color:#20b2de;">查看细则 →</span>
+                  </div>
+                </div>
+                <div class="cc-country-item" data-region="other">
+                  <div class="cc-country-top">
+                    <span class="cc-country-id"><img src="./public/flags/co.svg" alt="哥伦比亚" /> 哥伦比亚</span>
+                    <span class="ca-status st-cond">判例认定</span>
+                  </div>
+                  <p>无成文单行法，由法院逐案认定亲权，须提前规划回国证件。</p>
+                  <div class="cc-country-foot">
+                    <span class="tnum">65,000 美元</span>
+                    <span style="color:#20b2de;">查看细则 →</span>
+                  </div>
+                </div>
+                <div class="cc-country-item" data-region="other">
+                  <div class="cc-country-top">
+                    <span class="cc-country-id"><img src="./public/flags/kz.svg" alt="哈萨克斯坦" /> 哈萨克斯坦</span>
+                    <span class="ca-status st-closed">已关闭</span>
+                  </div>
+                  <p>已对国际委托父母关闭，切勿轻信仍宣称可代办的过时宣传。</p>
+                  <div class="cc-country-foot">
+                    <span class="tnum">暂无公开费用</span>
+                    <span style="color:#a52828;">了解变动 →</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bright Cyan Quote Audit Banner -->
+          <section class="cc-cyan-banner" id="cc-cyan">
+            <div class="cc-cyan-inner">
+              <div>
+                <h3>看不懂机构给的总价单？把它放进 9 栏对照表里拆</h3>
+                <p>把托管账户、保险、律师、胚胎移植和应急金分开列，一眼看出漏项。</p>
+              </div>
+              <a class="cc-btn-ice" href="#cc-footer-form">打开报价核对清单</a>
+            </div>
+          </section>
+
+          <!-- Narrowed 2-Column Hairline FAQ + Spring Pill-Input Footer -->
+          <section class="cc-faq-footer" id="cc-faq">
+            <h3 style="margin:0 0 24px;font-family:var(--cc-serif);font-size:32px;font-weight:400;">刚接触这行时大家问得最多的四个问题</h3>
+            <div class="cc-faq-grid">
+              <div class="cc-faq-item">妊娠代孕和传统代孕差在哪？ <span>+</span></div>
+              <div class="cc-faq-item">孩子生下来怎么办理亲权和回国护照？ <span>+</span></div>
+              <div class="cc-faq-item">机构报价里最常漏写哪几笔大钱？ <span>+</span></div>
+              <div class="cc-faq-item">签约前怎么核查托管账户和诊所数据？ <span>+</span></div>
+            </div>
+
+            <form class="cc-pill-form" id="cc-footer-form" data-demo-form="方案 C（Spring Fertility 风格）">
+              <strong style="font-size:16px;">还有拿不准的？留个微信或 WhatsApp 免费聊一次：</strong>
+              <input class="cc-pill-input" type="text" placeholder="输入微信号或 WhatsApp，并简述卡点" required />
+              <button class="cc-pill-go" type="submit">发送</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <div class="demo-toast" id="demo-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 1. View Mode Switcher (Full-Width Stack vs 3-Up Side-by-Side Comparison)
+    const modeBtns = document.querySelectorAll('[data-mode]');
+    function updateGridScale() {
+      const canvases = document.querySelectorAll('.artboard-canvas');
+      if (!document.body.classList.contains('mode-grid')) {
+        canvases.forEach((el) => { el.style.transform = ''; });
+        document.querySelectorAll('.artboard-viewport').forEach((v) => { v.style.height = ''; });
+        return;
+      }
+      document.querySelectorAll('.artboard-viewport').forEach((vp) => {
+        const canvas = vp.querySelector('.artboard-canvas');
+        const scale = vp.clientWidth / 1280;
+        canvas.style.transform = `scale(${scale})`;
+        vp.style.height = `${Math.ceil(canvas.scrollHeight * scale)}px`;
+      });
+    }
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modeBtns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        document.body.classList.toggle('mode-grid', btn.dataset.mode === 'grid');
+        requestAnimationFrame(updateGridScale);
+      });
+    });
+    window.addEventListener('resize', updateGridScale);
+
+    // 2. Highlight active top anchor pill
+    const navPills = document.querySelectorAll('.studio-pill');
+    navPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        navPills.forEach((p) => p.classList.remove('is-active'));
+        pill.classList.add('is-active');
+      });
+    });
+
+    // 3. Concept A Interactive Dilemma Directory -> Prefills Concept A textarea
+    const caRows = document.querySelectorAll('[data-ca-topics] .ca-topic-row');
+    const caTextarea = document.querySelector('[data-ca-textarea]');
+    caRows.forEach((row) => {
+      row.addEventListener('click', () => {
+        caRows.forEach((r) => r.classList.remove('is-selected'));
+        row.classList.add('is-selected');
+        if (caTextarea) caTextarea.value = row.dataset.prefill || '';
+        document.getElementById('ca-consult')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+
+    // 4. Concept B Interactive Dilemma Chips -> Prefills Concept B textarea
+    const cbChips = document.querySelectorAll('[data-cb-chips] .cb-chip');
+    const cbTextarea = document.querySelector('[data-cb-textarea]');
+    cbChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        cbChips.forEach((c) => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+        if (cbTextarea) cbTextarea.value = chip.dataset.prefill || '';
+      });
+    });
+
+    // 5. Concept C Interactive Region Filter Tabs
+    const ccTabs = document.querySelectorAll('[data-cc-tabs] .cc-tab');
+    const ccCards = document.querySelectorAll('[data-cc-cards] .cc-country-item');
+    ccTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        ccTabs.forEach((t) => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        const region = tab.dataset.region;
+        ccCards.forEach((card) => {
+          card.hidden = region !== 'all' && card.dataset.region !== region;
+        });
+        if (document.body.classList.contains('mode-grid')) requestAnimationFrame(updateGridScale);
+      });
+    });
+
+    // 6. Demo form submission toast
+    const toast = document.getElementById('demo-toast');
+    let toastTimer;
+    document.querySelectorAll('[data-demo-form]').forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        toast.textContent = `这是 ${form.dataset.demoForm} 的交互演示，选定最终方案后会接入正式表单。`;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+      });
+    });
+  </script>
+</body>
+</html>
