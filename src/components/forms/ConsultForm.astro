@@ -11,6 +11,12 @@
  * the browser and lets the reader open it in their own mail app, copy it, or download it. The
  * status line says which of those happened rather than confirming a message that never arrived.
  *
+ * A delivery to Feishu takes a few seconds, and the answer replaces a form that may be taller
+ * than the screen, so the send says what it is doing from the first second and the answer is
+ * scrolled into view when it lands: a confirmation the reader never saw is a confirmation that
+ * did not happen. The answer repeats what was sent, so a mistyped number can be corrected before
+ * the reply goes to the wrong place.
+ *
  * The draft is stored in this browser so a half-written enquiry survives a reload. No identity
  * document, medical record or payment detail is asked for, because none of them is needed to
  * open a conversation.
@@ -334,6 +340,9 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
     </div>
 
     <button type="button" class:list={['btn-primary w-full', compact ? 'mt-4' : 'mt-6']} data-action="submit">
+      <span class="shrink-0" data-spinner hidden aria-hidden="true">
+        <Icon name="refresh" size={16} class="animate-spin" />
+      </span>
       <span data-submit-label>{copy.submit}</span>
       <Icon name="arrow-right" size={16} />
     </button>
@@ -375,14 +384,32 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
   </div>
 
   <div
-    class="rounded-(--radius) border border-line bg-surface-2 p-5"
+    class="rounded-(--radius) border border-line bg-surface-2 p-5 focus:outline-none"
     data-success
     tabindex="-1"
     hidden
   >
-    <p class="text-[17px] font-semibold">{copy.successHeading}</p>
-    <p class="mt-2 text-[15px] leading-relaxed text-muted">{copy.successBody}</p>
-    <button type="button" class="btn-ghost mt-4 text-sm" data-action="again">{copy.sendAnother}</button>
+    <p class="flex items-start gap-2.5 text-[17px] font-semibold leading-snug">
+      <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent-tint text-accent" aria-hidden="true">
+        <Icon name="check" size={15} />
+      </span>
+      {copy.successHeading}
+    </p>
+    <p class="mt-2.5 text-[15px] leading-relaxed text-muted">{copy.successBody}</p>
+    {/* What was sent, read back in the reader's own terms: a mistyped digit is cheaper to fix now
+      * than after a message that never arrives. Empty rows stay out of the list. */}
+    <dl
+      class="mt-4 grid gap-1.5 rounded-(--radius) border border-line bg-surface px-4 py-3 text-[13.5px] leading-relaxed"
+      data-success-rows
+      hidden
+    ></dl>
+    <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+      <button type="button" class="btn-ghost text-sm" data-action="edit">{copy.editDetails}</button>
+      <button
+        type="button"
+        class="border-b border-line-strong pb-0.5 text-[13.5px] font-medium text-muted transition-colors duration-(--dur) hover:border-text hover:text-text"
+        data-action="again">{copy.sendAnother}</button>
+    </div>
   </div>
 </div>
 
@@ -459,6 +486,8 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
     const website = root.querySelector<HTMLInputElement>('[data-field="website"]')!;
     const submit = root.querySelector<HTMLButtonElement>('[data-action="submit"]')!;
     const submitLabel = root.querySelector<HTMLElement>('[data-submit-label]')!;
+    const spinner = root.querySelector<HTMLElement>('[data-spinner]');
+    const successRows = root.querySelector<HTMLElement>('[data-success-rows]')!;
     const inputs = Array.from(root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('[data-field]'));
 
     const box = (name: FieldName) =>
@@ -815,6 +844,7 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
       submit.disabled = busy;
       submit.setAttribute('aria-busy', busy ? 'true' : 'false');
       submitLabel.textContent = busy ? T.submitting : T.submit;
+      if (spinner) spinner.hidden = !busy;
     }
 
     function ownerCanFocus(): boolean {
@@ -824,19 +854,106 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
       return !openDialog;
     }
 
-    function showSuccess() {
+    /* The nearest box that actually scrolls, which is the dialog's own panel for the form inside
+     * the dialog and the page for the one on the homepage. Scrolling it by hand rather than by
+     * scrollIntoView keeps a modal from dragging the page behind it. */
+    function scrollParent(node: HTMLElement): HTMLElement | null {
+      let el = node.parentElement;
+      while (el && el !== document.body) {
+        const overflow = getComputedStyle(el).overflowY;
+        if ((overflow === 'auto' || overflow === 'scroll') && el.scrollHeight > el.clientHeight + 1) {
+          return el;
+        }
+        el = el.parentElement;
+      }
+      return null;
+    }
+
+    /** Brings a freshly shown answer into view. A send can finish while the reader is looking at
+     * the bottom of a long dialog, and an answer they never see is the same as no answer. */
+    function reveal(node: HTMLElement) {
+      const pad = 12;
+      const rect = node.getBoundingClientRect();
+      const scroller = scrollParent(node);
+      const box = scroller?.getBoundingClientRect();
+      const top = box ? box.top : 0;
+      const bottom = box ? box.bottom : window.innerHeight;
+      if (rect.top >= top + pad && rect.bottom <= bottom - pad) return;
+
+      const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth';
+      /* A short line that is cut off at the bottom only needs its own height; a block taller than
+       * the window is read from its top. */
+      const cut = rect.top < top + pad || rect.height > bottom - top - pad * 2
+        ? rect.top - top - pad
+        : rect.bottom - bottom + pad;
+
+      if (scroller) {
+        scroller.scrollTo({ top: Math.max(0, scroller.scrollTop + cut), behavior });
+        return;
+      }
+      /* Inside a modal, the page behind it never moves: the dialog's own panel is the only thing
+       * allowed to scroll, and everything in it is in view once the panel does not scroll. */
+      if (node.closest('dialog')) return;
+
+      /* On the page the sticky header covers the top of the viewport, so an answer scrolled to
+       * the top would land behind it. */
+      const header = document.querySelector('header');
+      const head = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+      const above = rect.top < head + pad || rect.height > window.innerHeight - head - pad * 2;
+      const target = above
+        ? window.scrollY + rect.top - head - pad
+        : window.scrollY + rect.bottom - window.innerHeight + pad;
+      window.scrollTo({ top: Math.max(0, target), behavior });
+    }
+
+    /** What was just sent, read back with the labels the reader saw on the form. */
+    function paintRecap(v: Fields) {
+      const rows: [string, string][] = [];
+      const phone = fullPhone(v);
+      if (phone) rows.push([T.recapPhone, phone]);
+      const channel = T.channels.find((option) => option.value === v.platform);
+      if (v.platform) {
+        const named = channel?.label ?? v.platform;
+        rows.push([T.recapChannel, v.handle.trim() ? `${named} · ${v.handle.trim()}` : named]);
+      }
+      if (v.name.trim()) rows.push([T.recapName, v.name.trim()]);
+
+      successRows.replaceChildren(
+        ...rows.map(([label, value]) => {
+          const row = document.createElement('div');
+          row.className = 'flex gap-2';
+          const term = document.createElement('dt');
+          term.className = 'shrink-0 text-muted';
+          term.textContent = label;
+          const detail = document.createElement('dd');
+          detail.className = 'min-w-0 break-words text-text';
+          detail.textContent = value;
+          row.append(term, detail);
+          return row;
+        }),
+      );
+      successRows.hidden = rows.length === 0;
+    }
+
+    function showSuccess(values?: Fields, options: { reveal?: boolean } = {}) {
       save(null);
       if (prefillBanner) prefillBanner.hidden = true;
       lastPrefill = '';
+      paintRecap(values ?? read());
       body.hidden = true;
       success.hidden = false;
-      if (ownerCanFocus()) success.focus();
+      hush();
+      if (options.reveal !== false) reveal(success);
+      if (ownerCanFocus()) success.focus({ preventScroll: true });
     }
 
     function showFallback() {
       result.hidden = false;
       repaint();
       say(T.fallbackStatus);
+      reveal(result);
     }
 
     function reset() {
@@ -858,11 +975,22 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
       clearErrors();
       save(null);
       result.hidden = true;
+      successRows.hidden = true;
       success.hidden = true;
       body.hidden = false;
       hush();
       repaint();
       box('phone')?.focus();
+    }
+
+    /** Back to the form with everything still filled in, for the reader who spotted a typo. */
+    function editDetails() {
+      success.hidden = true;
+      body.hidden = false;
+      repaint();
+      const phone = box('phone');
+      phone?.focus({ preventScroll: true });
+      if (phone) reveal(phone);
     }
 
     for (const el of inputs) {
@@ -931,7 +1059,10 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
       repaint();
     });
 
-    window.addEventListener(SENT, () => showSuccess());
+    window.addEventListener(SENT, (event) => {
+      const sent = (event as CustomEvent<{ values?: Fields }>).detail?.values;
+      showSuccess(sent, { reveal: false });
+    });
 
     root.addEventListener('surrogacybase:prefill-enquiry', (event) => {
       const detail = (event as CustomEvent<{ intent?: string; prefill?: string; sourceButton?: string }>).detail ?? {};
@@ -979,7 +1110,8 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
         }
         clearErrors();
         setBusy(true);
-        say(T.submitting);
+        say(T.sendingNote);
+        reveal(status);
         try {
           const v = read();
           const params = new URLSearchParams(window.location.search);
@@ -1013,8 +1145,11 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
           } | null;
 
           if (response.ok && data?.ok === true) {
-            showSuccess();
-            window.dispatchEvent(new CustomEvent(SENT));
+            showSuccess(v);
+            /* The other copy of the form on the page is told what was sent, not just that a send
+             * happened, so its read-back says the same thing. That copy does not scroll itself:
+             * only the form the reader pressed may move. */
+            window.dispatchEvent(new CustomEvent(SENT, { detail: { values: v } }));
             return;
           }
 
@@ -1058,6 +1193,11 @@ const MARKS: Record<string, { d: string; evenOdd?: boolean }> = {
         save(draftNow());
         repaint();
         announce();
+        return;
+      }
+
+      if (action === 'edit') {
+        editDetails();
         return;
       }
 

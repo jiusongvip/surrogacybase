@@ -61,12 +61,19 @@ export type ConsultChrome = {
   consentAfter: string;
   submit: string;
   submitting: string;
+  /** Said under the button while the request is in flight, so a slow send is not read as a dead one. */
+  sendingNote: string;
   previewHeading: string;
   copy: string;
   download: string;
   sendMail: string;
   successHeading: string;
   successBody: string;
+  /** Labels for the read-back of what was sent, so a wrong number can be spotted on the spot. */
+  recapPhone: string;
+  recapChannel: string;
+  recapName: string;
+  editDetails: string;
   sendAnother: string;
   lineIntent: string;
   lineName: string;
@@ -132,6 +139,7 @@ export const CONSULT_CHROME: Record<Lang, ConsultChrome> = {
     consentAfter: '.',
     submit: 'Send your case. We’ll rule out countries.',
     submitting: 'Sending',
+    sendingNote: 'Sending. This usually takes a few seconds, so keep this page open until the reply appears.',
     previewHeading: 'Your message',
     copy: 'Copy it',
     download: 'Download as a file',
@@ -139,6 +147,10 @@ export const CONSULT_CHROME: Record<Lang, ConsultChrome> = {
     successHeading: 'Got it, we’ll reply soon',
     successBody:
       'Someone who knows these rules will message you within 1 to 2 working days on the app you picked, text or voice. Nothing goes to any clinic or agency unless you ask.',
+    recapPhone: 'Mobile',
+    recapChannel: 'Reach on',
+    recapName: 'Name',
+    editDetails: 'Edit details',
     sendAnother: 'Send another request',
     lineIntent: 'Focus: {value}',
     lineName: 'Name: {value}',
@@ -204,12 +216,17 @@ export const CONSULT_CHROME: Record<Lang, ConsultChrome> = {
     consentAfter: '。',
     submit: '把情况发顾问，先看哪国走不通',
     submitting: '正在提交',
+    sendingNote: '正在提交，通常要几秒钟，先别关掉这一页，等回复出现再走。',
     previewHeading: '提交内容预览',
     copy: '复制内容',
     download: '下载为文件',
     sendMail: '在邮件应用中打开',
     successHeading: '收到了，很快联系你',
-    successBody: '熟悉各国规则和报价结构的人会在 1 到 2 个工作日内通过你留下的微信或 WhatsApp 联系你，文字或语音聊都行。不经过你同意，不会转给任何第三方机构。',
+    successBody: '熟悉各国规则和报价结构的人会在 1 到 2 个工作日内通过你留下的联系方式找你，文字或语音聊都行。不经过你同意，不会转给任何第三方机构。',
+    recapPhone: '手机',
+    recapChannel: '联系方式',
+    recapName: '称呼',
+    editDetails: '改一下信息',
     sendAnother: '再提交一个问题',
     lineIntent: '咨询意向：{value}',
     lineName: '称呼：{value}',
