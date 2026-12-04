@@ -1,5 +1,5 @@
 ---
-title: "What 'Anonymous' on an Egg Donor Page Actually Means"
+title: "What 'anonymous' really means on an egg donor profile"
 titleTag: "Anonymous Egg Donor: What the Page Means"
 description: "The word anonymous on a donor page hides two different claims. What guidance now says, and what United Kingdom law gives by year of birth. Check both."
 type: guide
@@ -38,7 +38,7 @@ A donor's page says *anonymous*, and most readers take that as one fact about th
 
 This matters more in a surrogacy journey than in a treatment cycle, because you are usually buying a future at the same time: a child who will grow up, ask questions, and live among records kept by organisations that may not exist in twenty years.
 
-## The word has already been retired by the people who wrote the guidance
+## US medical guidelines have already dropped the word "anonymous"
 
 [United States professional guidance on gamete and embryo donor terminology](https://www.asrm.org/practice-guidance/ethics-opinions/updated-terminology-for-gamete-and-embryo-donors-directed-identied-to-replace-known-and-nonidentied-to-replace-anonymous-a-committee-opinion-2002/) asks the field to stop using *anonymous* and *known*, and to say **nonidentified** and **directed (identified)** instead. The reasoning is stated rather than implied: anonymity was historically protected by clinical protocols and by legislation about who is a legal parent, and social media plus broad access to direct-to-consumer DNA testing mean that expectations of donor anonymity can no longer be assured. The document's own summary is blunter: the era of perpetual donor anonymity has ended.
 
@@ -48,7 +48,7 @@ Two consequences follow for anyone reading a catalogue.
 
 **Traceability does not depend on your donor.** The guidance records that donors and donor-conceived people may be findable even if they never submit DNA themselves, because a relative with a genetic link may be in a database. It estimates tens of millions of Americans have genetic information held in privately owned and largely unregulated databases, and it notes facial recognition has become markedly more accurate. Its worked example is mundane rather than exotic: two families, neither of whom disclosed anything, each send a sample to a consumer service, and both are told a half-sibling has appeared.
 
-## What a law gives depends on a year of birth
+## In the UK, the rules changed depending on when the child was born
 
 The United Kingdom shows how much the guarantee varies inside one country. [The Nuffield Council on Bioethics](https://www.nuffieldbioethics.org/news-blog/lifting-donor-anonymity-proposals-for-change-to-uk-fertility-law/) sets out the position as of 2023: the Human Fertilisation and Embryology Authority keeps a register of donor conception procedures, and a person born from donated gametes used in a licensed clinic can apply for identifying information about their donor at 18. That rule came into force in 2005, so it reaches the people born from that year onward.
 
@@ -56,7 +56,7 @@ Two groups sit outside it. People conceived before 2005 have no access to identi
 
 Read as a lesson rather than as a summary of British law, that history says: the rule you contract under is a rule of a moment, and the child you are planning for will be governed by whatever the rule has become by the time they can use it. It also says something practical about destination research, which [the destination checklist](/tools/destination-research-checklist) is built around. A donor information regime is not one fact but several, and one of them is *from which year*.
 
-## What a contract can actually commit
+## What your contract can actually promise (and what it can't)
 
 Between the intention and the law sits the document. The terminology guidance describes **nonidentified** as the shared intention of everyone involved, including the clinic or bank, not to exchange identifying information, and it says that intention holds only so far as the law allows, or to whatever explicit and limited degree the paperwork states.
 
@@ -64,13 +64,13 @@ That second half is where useful detail lives. The guidance notes that a consent
 
 Which one you choose changes what you can tell a future child. The gamete donation guidance answers the part of that question you can put directly: it recommends that a donor's consent cover a future request for follow-up testing or medical information arising from a diagnosis in a donor-conceived child. That is a concrete promise you can request in writing, and it is worth more than a photograph of the donor as a teenager. The same guidance asks for a detailed three-generation family history from every donor so far as possible, and says a donor who was adopted and cannot supply one should be considered case by case. Ask which of those two situations your donor's page is actually describing.
 
-## Three things to have in writing
+## Get these three answers in writing
 
 1. **Which category applies to this donor.** Nonidentified in intention only, or a contract that arranges contact at a stated age, or an identifiable donor under a register. Ask for the word the paperwork uses, not the word on the page.
 2. **Whether the donor consented to future medical information requests**, and what the bank or clinic will do if a health condition appears in a donor-conceived child.
 3. **Who holds the records and for how long**, and what happens to them if the clinic or bank stops operating. Ask whether the same answers appear in your contract and in the donor's consent, and compare them; the [carrier-side guide](/guides/egg-sperm-and-surrogate-options) covers where those holdings usually sit.
 
-## What no donor document settles
+## Two big things donor paperwork never covers
 
 Nothing here decides parentage, and no donor document tells you how many families this donor's gametes have already been used for. The information regime you are buying into is set by a destination's law as much as by a provider's paperwork, which is why it belongs in [the six dimensions a destination page should answer](/guides/surrogacy-law-questions-by-destination) rather than in a message from a sales team.
 

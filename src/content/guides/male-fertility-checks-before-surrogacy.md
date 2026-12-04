@@ -1,5 +1,5 @@
 ---
-title: "Male Fertility Checks: The Half of the File That Gets Missed"
+title: "Why male fertility checks get overlooked before surrogacy"
 titleTag: "Male Fertility Checks Before Surrogacy"
 description: "The carrier's record runs to dozens of pages; the father's often to one. What depends on his results, who should ask, and what semen cannot settle."
 type: guide
@@ -20,7 +20,7 @@ A carrier's file arrives thick: screening, bloodwork, imaging, a psychological a
 
 That is the whole explanation. The arrangement is organised around the person who will carry, so the person who will not carry is organised around later. The gap is not usually a decision anyone made. It is a question nobody owned.
 
-## Why the file stays thin
+## Four reasons the intended father's folder stays empty
 
 Four reasons, and they compound:
 
@@ -29,7 +29,7 @@ Four reasons, and they compound:
 - **The sample is taken somewhere else.** A collection arranged near home, a report filed, a cycle planned months later. Nobody returns to the file to see whether the plan still fits it.
 - **Ownership is split.** The agency coordinates, the clinic treats, the lawyer documents. Each does its part, and the question of whether the male half is complete falls between all three.
 
-## What actually depends on it
+## Decisions that stall when his labs aren't ready
 
 This page does not say which measurement changes which treatment. That is a clinical judgement, and one that depends on results it cannot see. What can be described is where a decision waits on a record that may not exist.
 
@@ -42,7 +42,7 @@ This page does not say which measurement changes which treatment. That is a clin
 
 In each row the cost of the gap is the same: a decision made on less information than was available, and at the latest possible moment. That is a planning problem before it is a medical one.
 
-## What a semen analysis is not
+## What a single semen analysis can't tell you
 
 - **Not a verdict.** It describes a sample, produced on a day, read by a laboratory. It is not a statement about whether a pregnancy will happen.
 - **Not the same question as a transfer.** Whether a transfer works depends on the embryo, the carrier's uterus and timing. His result is upstream of that, and it does not predict it.
@@ -51,7 +51,7 @@ In each row the cost of the gap is the same: a decision made on less information
 
 None of that makes the test unimportant. It makes it a document rather than a score, and documents can be checked.
 
-## Who should be asking
+## Clinic, agency, lawyer: who's supposed to chase this
 
 | Party | What it should be asking | What it will not do |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ None of that makes the test unimportant. It makes it a document rather than a sc
 
 The middle row is where most of the confusion lives. An agency that says the medical side is handled is describing a boundary, not a guarantee, and the boundary is worth writing down: which party confirms that his file is complete, and by which date.
 
-## Four questions before the first consultation
+## Ask these four questions before the first consult
 
 - Whose results does the clinic need from him, and does it accept results produced at home?
 - Which decisions would change if his record said something different?
@@ -70,17 +70,17 @@ The middle row is where most of the confusion lives. An agency that says the med
 
 The second question is the one people skip, and it is the one that tells you whether the file matters. A clinic that cannot name a decision which depends on his results has told you the file is being collected for the record rather than for the plan.
 
-## The same question, from the other side
+## How this fits into the rest of your lab folder
 
 The folder you bring to a first appointment has a history of its own: results produced by different laboratories, at different times, for different questions. [What happens to the fertility tests you arrive with](/guides/fertility-tests-at-a-new-clinic) sets out how a clinic sorts that folder, and why the male half is usually the thinner one.
 
-## What this does not solve
+## Treatment decisions and clinic quality still come down to your doctor
 
 Whether his result needs treatment, and what treatment, is a clinical question that belongs to a consultation with a doctor who has the report. This page describes who should be asking for the record and when, not what the record should say.
 
 It also cannot tell you whether a particular clinic takes the male side seriously. That is visible only in the answers it gives to the questions above, which is why they are worth asking in writing.
 
-## Questions people ask
+## Common questions on male testing
 
 **Does the intended father need testing if the arrangement uses donor sperm?**
 

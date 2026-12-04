@@ -1,5 +1,5 @@
 ---
-title: "Whose Egg, Whose Sperm, Who Carries: What Each Choice Locks In"
+title: "Deciding whose egg, whose sperm, and who carries the pregnancy"
 titleTag: "Egg, Sperm and Surrogate Options"
 description: "Whose egg, whose sperm and who carries are three separate decisions, and each one changes the medical steps, the contract and who decides. Decide each in order."
 type: guide
@@ -24,7 +24,7 @@ clinic or an escrow administrator can answer for your situation.
 Each choice changes what has to be asked next: which questions you are actually creating, and who
 can answer them on your facts.
 
-## The words used here
+## Five terms contracts care about (even when agencies blur them)
 
 Getting the vocabulary straight is worth five minutes, because providers use these terms loosely and
 a contract will use one of them precisely.
@@ -41,7 +41,7 @@ a contract will use one of them precisely.
 The distinction that carries the most weight is whether the carrier is genetically related to the
 child. It changes which questions exist, not merely how difficult they are.
 
-## What each combination puts in motion
+## How each genetic setup changes your checklist
 
 | Arrangement | What it settles for you | What it adds to your list |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ Read the middle column as a description of the arrangement, not as a legal outco
 link helps, hurts or is irrelevant is a question about the place and your own status, and it belongs
 in the [four legal questions to settle first](/guides/surrogacy-legal-considerations).
 
-## The donor is not a footnote
+## Questions you'll need to ask about an egg or sperm donor
 
 A gamete from another person brings a set of arrangements with it, and they are usually held by a
 clinic or a bank rather than by the agency you are talking to.
@@ -79,7 +79,7 @@ The last two cost the most to leave unasked, and they are also the ones most oft
 and never written down. Send them from the [agency question checklist](/tools/agency-question-checklist),
 and do not accept a spoken reply.
 
-## The carrier has a position of her own
+## Remember the surrogate is a party to the contract, not a vendor
 
 If a surrogate is involved, she is a party to the medical plan and to a contract, not a
 service being supplied. That means there are questions about her that determine the shape of your own
@@ -100,7 +100,7 @@ the answer is "that is between her and her lawyer", note that too: it tells you 
 obligation, which is what the [contract and payment questions](/guides/choosing-a-surrogacy-agency)
 will need to locate.
 
-## When the carrier also provides the egg
+## Traditional surrogacy is a different legal problem altogether
 
 Treat this as a different problem rather than a cheaper version of the same one. Where the person
 carrying the pregnancy is genetically related to the child, the questions you were going to ask about
@@ -111,7 +111,7 @@ That is not a judgment about whether such an arrangement can work anywhere. The 
 lawyer must confirm gets longer, and a provider who describes it as a routine variation is worth
 pressing on exactly which documents they have in mind.
 
-## The order in which these constrain each other
+## Decide the gametes before you pick a country
 
 The reason this decision comes before the destination, and before any quote, is that it narrows what
 is still available afterwards:
@@ -128,7 +128,7 @@ is still available afterwards:
 People who start with a country and then discover they need a donor egg usually have to start the
 research again. That is the specific waste this ordering avoids.
 
-## What still needs someone with your facts
+## Where a guide stops and your own lawyer or clinic takes over
 
 Which program, clinic or gamete provider suits you, what any country permits, and what these
 arrangements do to your legal position there: none of that is settled by a general guide. There are no
@@ -137,7 +137,7 @@ repeating it would lend it a credibility it has not earned.
 
 What is here is the shape of the question list, and the name of the party who owes you an answer.
 
-## Questions people ask
+## Common questions on donors and changing plans
 
 **Do we have to decide about donors before choosing a country?**
 Before you research seriously, yes. Whether you need donor gametes changes which clinics can serve

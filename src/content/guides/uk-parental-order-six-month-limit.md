@@ -1,5 +1,5 @@
 ---
-title: "UK Parental Order: The Six-Month Deadline and Who It Hits"
+title: "Why the UK parental order's six-month deadline catches families out"
 titleTag: "UK Parental Order: The Six-Month Limit"
 description: "What the six-month deadline, genetic link, domicile rule, and carrier consent mean for intended parents under United Kingdom law. Miss one and the order fails."
 type: guide
@@ -52,7 +52,7 @@ A parental order is the only route by which intended parents become the child's 
 
 Two things follow from that shape, and both of them belong in a plan before a cycle starts rather than after a birth. The first is a deadline. The second is that until the order is made, the child's legal mother is the woman who carried them.
 
-## What the order does, and what it leaves alone
+## A parental order transfers parenthood, not a passport
 
 The [regulator's account](https://www.hfea.gov.uk/treatments/explore-all-treatments/surrogacy/) is short and worth reading in full before you rely on anyone else's summary of it.
 
@@ -63,7 +63,7 @@ The [regulator's account](https://www.hfea.gov.uk/treatments/explore-all-treatme
 
 The last point is the one people are most often surprised by, because [a birth in the United Kingdom does not automatically make a child British](https://www.gov.uk/check-british-citizen). Treat the order and the travel documents as two workstreams with different decision-makers.
 
-## The conditions a court applies
+## Six conditions the family court checks
 
 The [official guidance](https://www.gov.uk/legal-rights-when-using-surrogates-and-donors/become-the-childs-legal-parent) lists the conditions as follows. Each is an item you can prepare evidence for, except the first, which is only a matter of being prompt.
 
@@ -76,7 +76,7 @@ The [official guidance](https://www.gov.uk/legal-rights-when-using-surrogates-an
 
 Read as a list, these are conditions about your situation rather than about the quality of the advice you received. That is why the [questions to settle before choosing a destination](/guides/surrogacy-law-questions-by-destination) matter more than a comparison of prices.
 
-## Where the six month window bites
+## Why six months runs out faster than it sounds
 
 The deadline is not the hard part. What makes it tight is everything that has to be true at the moment you file.
 
@@ -87,7 +87,7 @@ The deadline is not the hard part. What makes it tight is everything that has to
 
 If you are still outside that window for a reason you cannot control, ask a United Kingdom family lawyer what the options are rather than deciding from a blog. What is stated here is what the published guidance requires. It does not predict what a court will accept in a case it has not seen, and nobody who has not seen your file can do that either.
 
-## What was proposed, and where that stands
+## Don't build a timeline around the 2023 reform bill
 
 The Law Commission reported on 29 March 2023 with a draft bill intended to let intended parents become legal parents from the child's birth, rather than applying to court afterwards, and to make certain arrangements enforceable in a limited way. The same page records that under the proposal the arrangements themselves would remain unenforceable in the sense a commercial contract is enforceable, and that the reform was framed as keeping surrogacy altruistic rather than commercial.
 
@@ -95,7 +95,7 @@ As of the government letter dated 10 April 2025 recorded on that page, reform is
 
 If you are reading this because a destination page told you the United Kingdom is a place to give birth, note what the record on that page is about: the rules inside the United Kingdom, including who is a legal parent at birth. It is not a statement that the United Kingdom is a place where a surrogacy program can be arranged for you, and the [destination record](/destinations/gb) carries the sources for that distinction.
 
-## What to ask, and of whom
+## Put these to a UK family lawyer before treatment starts
 
 Take these to a United Kingdom family lawyer, in writing, before a clinic does anything irreversible.
 

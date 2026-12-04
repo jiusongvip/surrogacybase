@@ -1,5 +1,5 @@
 ---
-title: "Clinic or Agency? Two Contracts, Two Ways to Be Replaced"
+title: "Surrogacy clinic vs. agency: why they aren't the same decision"
 titleTag: "Surrogacy Clinic vs Agency"
 description: "Four documents, four sets of obligations, and two ways to be replaced. Which questions belong to the clinic, which to the agency, and what programme covers."
 type: guide
@@ -23,11 +23,11 @@ faq:
     answer: "The agency's lawyer represents the agency. Your own lawyer represents you, and the two roles are not interchangeable when a question about the carrier's or the clinic's obligation comes up, which is exactly when you need the advice."
 ---
 
-Most people arrive at surrogacy planning to buy a programme, and a programme is not a thing you can hold responsible. It is an agency, a clinic, a lawyer, an escrow administrator and a carrier, gathered under one word because naming them separately would raise a question the brochure would rather answer later: who is accountable for whom.
+Most people start out thinking they're buying one "program," but a program isn't a legal entity you can hold accountable. Behind that word are an agency, a clinic, a lawyer, an escrow company, and a carrier. Brochures bundle them together because listing them separately brings up an awkward question: if something goes wrong, who's actually on the hook?
 
 That question is worth more than the brochure. The clinic and the agency hold different obligations, answer different questions, and can be replaced independently of each other. Treating them as one decision means you cannot tell which half has failed, or which half you are allowed to change.
 
-## What each party signs
+## Who signs what
 
 | Party | What it owes | Its document | Can it be changed on its own? |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ That question is worth more than the brochure. The clinic and the agency hold di
 
 Four rows, four documents, and a program that describes all four as its own has told you it is a coordinator. That may be true. It is not the same as being the party who owes the obligation, and the distinction is what you are checking.
 
-## What only the clinic can answer
+## Questions only the clinic can answer
 
 These questions cannot be answered by the agency on the clinic's behalf, however helpful the agency is being:
 
@@ -50,7 +50,7 @@ These questions cannot be answered by the agency on the clinic's behalf, however
 
 The last question is the one to press. A carrier's screening can be described in a profile and still not be visible as a document, and it is the document that tells you which standard was applied and by whom. The distinction between the profile and the guidance behind it is the subject of [what a carrier profile does not tell you](/guides/how-to-read-a-carrier-profile).
 
-## What only the agency can answer
+## What falls on the agency's side
 
 - How a carrier is found, and against which standard she is screened before she is offered to you.
 - What the fee covers, when each part of it stops being refundable, and what is returned if the arrangement ends early.
@@ -60,7 +60,7 @@ The last question is the one to press. A carrier's screening can be described in
 
 That last question is not an accusation. Referral arrangements are ordinary in this field. The point is that an agency paid by a clinic is not neutral about which clinic you choose, and you are entitled to know the direction the money runs before you take a recommendation.
 
-## Which one constrains the other
+## Pick the country and clinic before the agency
 
 The order is not symmetrical, and getting it the wrong way round is the usual source of wasted months.
 
@@ -70,7 +70,7 @@ The order is not symmetrical, and getting it the wrong way round is the usual so
 
 People who choose an agency first and then discover that its clinic list does not include the destination they want have bought coordination for a plan they cannot execute. The reverse order costs a little more research and wastes less money.
 
-## The test of a bundled programme
+## How to pressure-test an all-in-one package
 
 Four questions, put in writing, that separate an arrangement from a package:
 
@@ -81,17 +81,17 @@ Four questions, put in writing, that separate an arrangement from a package:
 
 A programme that can answer all four has told you something real about itself. One that answers the first with "we handle everything" has told you that the answer to the second does not exist on paper.
 
-## What a clinic's number cannot describe
+## A clinic's success rate doesn't tell you if the agency is good
 
 A clinic's published outcome figure describes its own treatment. It does not describe the agency's matching, the carrier's screening, the legal work, or what happens to your money when a cycle fails. When a programme quotes one number as evidence of the whole arrangement, the number is being asked to carry a claim it was never built for, which is the argument set out in [how to read a clinic's published success rate](/guides/how-to-read-a-clinic-published-success-rate).
 
-## What this does not solve
+## You still have to check each provider's actual credentials
 
 Whether a particular clinic or agency is competent is not answered by a page about how to tell the two apart, and no register exists that would answer it for you. Licences, where they exist, attach to specific activities, and the work of checking what a licence covers belongs to the destination research rather than here.
 
 What is settled here is the split: which questions belong to which party, and which document you should be able to read before you sign.
 
-## Questions people ask
+## A few quick questions on mixing roles
 
 **Can one company be both the agency and the clinic?**
 

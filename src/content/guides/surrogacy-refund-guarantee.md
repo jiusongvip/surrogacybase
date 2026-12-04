@@ -1,5 +1,5 @@
 ---
-title: "Refund Guarantees in Surrogacy: Trigger, Amount, Account"
+title: "Reading a surrogacy refund guarantee without mistaking it for insurance"
 titleTag: "What Surrogacy Refund Guarantees Cover"
 description: "A refund guarantee stacks three promises: a trigger, an amount and an account. Read all three, and the clause stops reading like an insurance policy."
 type: guide
@@ -23,11 +23,11 @@ faq:
     answer: "Read who the counterparty is, and whether the obligation can be assigned. The name on the letterhead is not always the party that owes you the money. A guarantee is only as good as the entity standing behind it on the day it is called."
 ---
 
-A refund guarantee is the part of a surrogacy proposal that reads most like insurance, and the part where that reading costs the most. It is not insurance. It is rarely a promise about a child. It is a set of conditions attached to money you have already paid, written by the party that benefits if the conditions are never met.
+The refund guarantee is the section of a proposal that sounds the most like insurance, even though it isn't. It's rarely a promise that you'll bring home a baby. It's a set of conditions on money you've already paid, drafted by the company that keeps the money if those conditions aren't met.
 
 The useful way to read one is to look for three things, in this order: the trigger, the unit and the source. A clause that answers two of the three is not a guarantee. It is a sentence that will be argued about at the worst possible moment, by people who no longer have an incentive to agree with you.
 
-## Three words, and where each has to be written
+## What to look for in the fine print
 
 | The word | The question it settles | Where the answer has to appear |
 | --- | --- | --- |
@@ -35,19 +35,19 @@ The useful way to read one is to look for three things, in this order: the trigg
 | Unit | Which fees come back, and which never do | An itemised list, using the same names as the payment schedule |
 | Source | Which account the money leaves from | The escrow agreement, the insurance policy, or the agency's own terms |
 
-### The trigger
+### What counts as a trigger
 
 Words like "unsuccessful cycle" and "no live birth" are not triggers until the document says who certifies them. A cycle that ends in a loss, a transfer cancelled before it happens, and a course of treatment a clinician stops are three different events, and a clause written for one of them will not pay out on the other two.
 
 Ask what the certification consists of: which clinician or which record, how many days after the event, and who has to be told. An event that nobody is empowered to certify is not a trigger. It is a hope.
 
-### The unit
+### Which fees are actually included
 
 A guarantee is usually attached to one line of the budget and not to the others. The lines that habitually come back are the programme or agency fee. The lines that habitually do not are the medical fees already incurred and the carrier's compensation already earned. The least refundable line in the document is often the premium you paid for the guarantee itself.
 
 Do not accept a percentage without a base. Seventy per cent of what, priced at the amount in the schedule or at the amount in the invoice? On a proposal with a rising payment schedule those two numbers are not the same.
 
-### The source
+### Where the refund money comes from
 
 Money promised from three different places carries three different reliabilities, and only one of them is really an escrow.
 
@@ -55,7 +55,7 @@ Money promised from three different places carries three different reliabilities
 2. **An escrow balance you funded.** The money already exists and is not the agency's to spend. Read who authorises release, which is a separate question from who promises the refund.
 3. **The agency's own funds.** This is a credit risk dressed as a guarantee. It may be perfectly sound. It is still a claim on a business, and a business can close.
 
-## Four shapes worth being able to name
+## The different ways programs structure a guarantee
 
 Programmes describe these in their own words, and the words are not interchangeable. Naming which one you are being offered is most of the work.
 
@@ -66,7 +66,7 @@ Programmes describe these in their own words, and the words are not interchangea
 
 Which of the four a given programme offers is a question for that programme. What this page can say is that they are not variants of one thing, and a proposal that names none of them has not answered the question.
 
-## Five questions that make a guarantee executable
+## Five questions to test whether the guarantee holds up
 
 Ask the agency, the escrow provider and your own lawyer separately, then compare. Where the three answers differ, you have found the clause to rewrite.
 
@@ -76,13 +76,13 @@ Ask the agency, the escrow provider and your own lawyer separately, then compare
 4. **If a refund and another attempt both exist, which applies first, and can they be combined?** Most documents make you choose, and most readers do not notice until they must.
 5. **What happens if the programme stops rather than fails?** An agency closing, a clinic losing its licence, a country changing its rules: three events a guarantee written around a failed cycle may not cover at all.
 
-## What a guarantee cannot do
+## Risks a refund clause still won't cover
 
 It cannot tell you whether the business behind it will still be there when the trigger fires. It cannot survive a contract that is unenforceable where you signed it, which is a question for the jurisdiction and for [the documents signed before a first transfer](/guides/documents-before-embryo-transfer). It cannot bind the carrier, the clinic or an underwriter to a decision they are entitled to make. And it cannot change a medical outcome.
 
 A guarantee is a clause about money after an event. It is not a mechanism for producing the event you wanted, and a proposal that presents it as one is selling a certainty it does not hold.
 
-## What to have in hand before comparing two
+## Get the actual paperwork before comparing two offers
 
 Four documents. A brochure sentence is not one of them.
 
@@ -93,7 +93,7 @@ Four documents. A brochure sentence is not one of them.
 
 Only the first can be enforced. The other three decide whether enforcing it is worth the effort.
 
-## Questions people ask
+## Common questions on refund terms
 
 **If the proposal says 100% refund, is there no risk left?** Ask one hundred per cent of what. It is usually one line of the budget, under conditions, and often the smallest line. The test is not the percentage. It is whether the trigger can be certified by someone who is not the party being asked to pay.
 
@@ -101,7 +101,7 @@ Only the first can be enforced. The other three decide whether enforcing it is w
 
 **The agency changed its name or was acquired. Does the guarantee travel with it?** Read who the counterparty is, and whether the obligation can be assigned. The name on the letterhead is not always the party that owes you the money. A guarantee is only as good as the entity standing behind it on the day it is called.
 
-## Where this fits
+## Where to check the rest of the numbers
 
 The mechanics of funding and release are in [escrow accounts and payment stages](/guides/surrogacy-escrow-accounts-and-payment-stages). The costs a guarantee never covers are in [costs that sit outside a quote](/guides/surrogacy-costs-outside-a-quote), and the gap between a quote and a policy is in [what a quote assumes about insurance](/guides/surrogacy-quote-insurance). If you are holding two proposals, [the comparison tool](/tools/agency-quote-comparison) sets them against the same cost lines, with blanks wherever a quote is silent.
 

@@ -1,5 +1,5 @@
 ---
-title: "Bringing Fertility Tests to a New Clinic: What Still Counts"
+title: "Which old fertility tests a new clinic will accept"
 titleTag: "Surrogacy: Fertility Tests at a New Clinic"
 description: "Which results travel into a surrogacy cycle, who produced each one, what date it carries, and the questions to settle before a clinic repeats the work."
 type: guide
@@ -20,7 +20,7 @@ Most intended parents arrive at a first consultation carrying a folder. It holds
 
 A clinic reads it differently. It asks who produced each result, by which method, on which date, for which question, and whether the laboratory that produced it is one it can rely on. The folder is not a record of your fertility. It is a set of claims, each with an author and a date.
 
-## What a result carries
+## Four details a new clinic checks on every lab report
 
 | Element | Why the clinic asks | What to have ready |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ A clinic reads it differently. It asks who produced each result, by which method
 
 A result without its method is a number without units. A result without its date is a claim about a person at no particular time. Neither is what a clinic is being asked to plan a cycle around, and yet both arrive in folders every week.
 
-## Three things that can happen to a result
+## Accepted, repeated, or set aside
 
 Nothing on this page says which test is required, at what age, or how often. That is a clinical judgement, and a page that supplied an interval would be inventing one. What can be described is the handling, because there are only three outcomes:
 
@@ -41,7 +41,7 @@ Nothing on this page says which test is required, at what age, or how often. Tha
 
 Which of the three your file will meet is a question for the clinic before you book anything, and the answer is more useful in an email than in the last five minutes of a consultation.
 
-## The date is part of the result
+## Old labs get rejected even when the numbers look fine
 
 A result is a photograph of a state. It is not a property that the person carries. Two consequences follow, and both cost money if you meet them late.
 
@@ -49,17 +49,17 @@ The first is that a value may have moved between the report and the cycle. Wheth
 
 The second is that a result may be too old to be acted on even though nothing about it is wrong. How old is too old is not a universal number. Ask the clinic for its rule, in writing, and ask what it does when a value sits exactly on the boundary.
 
-## What the agency asks for, and what it does not
+## Agencies don't read lab reports, and you shouldn't ask them to
 
 An agency usually asks for identity documents, insurance, sometimes a medical summary written by your own doctor. It rarely asks for the laboratory reports themselves, and it is not the party that reads them. That is not a criticism: matching a carrier and pricing a fee do not require a laboratory.
 
 It matters only when the two roles are confused. If an agency offers a view on your results, ask who is giving that view, in what capacity, and whether it is willing to put the view in writing. An opinion that cannot be attributed is not evidence about your file, however reassuring it sounds.
 
-## The half that arrives thin
+## Why one partner's folder is usually half empty
 
 In most folders one partner has more pages than the other, and the reason is structural rather than personal: the pregnancy will not happen in the second partner's body, so nobody organises the file around him. That asymmetry has its own consequences, set out in [the half of a fertility file that arrives empty](/guides/male-fertility-checks-before-surrogacy).
 
-## Five questions to put in writing
+## Five questions to email the clinic before booking
 
 | Question | Who answers | What counts as an answer |
 | --- | --- | --- |
@@ -71,13 +71,13 @@ In most folders one partner has more pages than the other, and the reason is str
 
 The last question is the one that turns a clinical answer into a budget line. Repeats are ordinary, and a quote that assumed none of them was written by somebody who had not read the folder. [What a surrogacy quote assumes about insurance](/guides/surrogacy-quote-insurance) makes the same point about the cover behind the price.
 
-## What this does not solve
+## What your doctor still has to interpret
 
 Whether any particular test is appropriate for you, and what a value means, are clinical questions. This page describes how a result is handled once it exists, not what it should say. It also cannot tell you whether a clinic's standard is a good one, because that requires the laboratory's accreditation and the clinic's own record, neither of which is visible from outside.
 
 What is settled here is narrower and still useful: a result is a claim with an author, a method and a date, and every one of the three can be asked about before a cycle is booked.
 
-## Questions people ask
+## Quick answers on home testing and expiry dates
 
 **Should the tests be done at home or at the destination?**
 

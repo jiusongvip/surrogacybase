@@ -1,5 +1,5 @@
 ---
-title: "40,177 Transfers: What Surrogacy Success Rates Count"
+title: "40,177 US surrogacy transfers, and why the live birth rate isn't your odds"
 titleTag: "Surrogacy Success Rates: 40,177 Transfers"
 description: "The largest published study of United States carrier transfers counts transfers, not journeys. What that difference does to a success rate and how to read it."
 type: guide
@@ -35,11 +35,11 @@ sources:
     supports: "That SART CORS holds assisted reproduction cycle data from more than 90 percent of US clinics providing ART, and that it records cycle starts, demographics and linked cycles rather than agreements, payments or program outcomes."
 ---
 
-A number of transfers is not a number of babies. That sounds obvious, and it is the distinction that most of the figures quoted at you during a surrogacy search quietly breaks.
+Counting embryo transfers isn't the same as counting babies. That sounds obvious, yet most of the success rates thrown around during a surrogacy search blur the two together.
 
 The largest published study of transfers to surrogates in the United States analysed [40,177 transfers performed between 2014 and 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC10978240/), and its figures come from SART CORS, the reporting system the professional society for United States fertility clinics maintains. It is a useful document precisely because of what it does not do: it does not promise you anything, and it does not measure the thing a journey is actually made of.
 
-## What a rate is a rate of
+## Four denominators that turn the same year into four different rates
 
 Four different denominators get used in this subject, and they produce four different numbers from the same clinic in the same year.
 
@@ -50,7 +50,7 @@ Four different denominators get used in this subject, and they produce four diff
 
 Ask which of those four a quoted figure is, and watch how often the answer is that nobody has counted. If a page tells you a rate and does not name the denominator, it is not a statistic. It is a mood.
 
-## What that cohort reported
+## The numbers from 40,177 US carrier transfers
 
 The study's own figures are per transfer, and they are worth having in front of you because they are the opposite of the vague reassurance a search returns.
 
@@ -61,7 +61,7 @@ The study's own figures are per transfer, and they are worth having in front of 
 
 What the study does not report is how many transfers it took per person. There is no mean or median number of transfers performed in the published figures, so nobody can convert that 47.9 percent into a number of attempts, and a provider who quotes you one is working from their own files rather than from this data.
 
-## What the registry behind it cannot tell you
+## Why SART CORS can't tell you if a surrogacy agency delivers
 
 The description of [SART CORS](https://pmc.ncbi.nlm.nih.gov/articles/PMC9722991/) is a useful corrective here, because the same dataset is quoted in so many marketing pages.
 
@@ -71,7 +71,7 @@ The description of [SART CORS](https://pmc.ncbi.nlm.nih.gov/articles/PMC9722991/
 
 So the honest sentence is that published registry data can tell you roughly how a transfer performs, and cannot tell you how a program performs. Those are different purchases.
 
-## The five questions a rate should be tested against
+## Five questions to send before trusting a quoted rate
 
 Put these to a clinic or an agency in writing, and record the answer against the name that gave it. The [question checklist](/tools/agency-question-checklist) puts them into one file, because an answer you cannot attribute is an answer you cannot rely on later.
 
@@ -83,7 +83,7 @@ Put these to a clinic or an agency in writing, and record the answer against the
 
 Question five is the one that turns a clinical statistic into a budget. The [quote comparison tool](/tools/agency-quote-comparison) is where the answer belongs, against the clinic and medication cost, which is the part of this subject a rate never mentions and a total always contains.
 
-## What this does not mean
+## Per transfer isn't per journey, and that's why averages break down
 
 None of the above says a United States surrogacy program is unlikely to work. It says the published numbers are per transfer, that per transfer is not per journey, and that the difference between those two is where a plan either holds or does not.
 

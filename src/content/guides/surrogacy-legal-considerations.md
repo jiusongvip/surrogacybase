@@ -1,5 +1,5 @@
 ---
-title: "4 Legal Questions to Settle Before Choosing a Country"
+title: "Four legal questions to clear up before you pick a country"
 titleTag: "Surrogacy Law: 4 Questions Before a Country"
 description: "Enforceability, parentage, eligibility and payment are four separate legal questions. How each one is decided, and what to put to a lawyer in writing."
 type: guide
@@ -88,7 +88,7 @@ The four questions are distinct, they have different answers, and each one can i
 
 Then a fifth question, which is not the destination's law at all: what will **your own country** recognise?
 
-## One. Enforceability
+## Does the contract actually hold up?
 
 An arrangement can be lawful and still unenforceable. Those are different things, and the difference decides what happens when someone changes their mind.
 
@@ -98,7 +98,7 @@ In Colombia, the Constitutional Court's 2009 decision [T-968](https://www.cortec
 
 **Ask:** is the agreement enforceable in this specific jurisdiction, and if not, what does each party actually rely on?
 
-## Two. Parentage at birth
+## Who's the legal parent the day the baby is born
 
 The most consequential rule, and the least intuitive. In the United Kingdom, [the surrogate is the legal mother at birth unless a parental order is obtained](https://www.hfea.gov.uk/treatments/explore-all-treatments/surrogacy/), and the intended parents must [wait until the child is born and then apply to court](https://lawcom.gov.uk/project/surrogacy/) for an order making them the legal parents, a process the Commission describes as typically taking six months to a year.
 
@@ -106,7 +106,7 @@ In the United States the answer depends on the state, and on whether a pre-birth
 
 **Ask:** who is the legal parent at the moment of birth, what document changes that, from whom, and how long does it take?
 
-## Three. Eligibility
+## Whether you personally qualify
 
 Who may commission an arrangement is set explicitly in some systems and by practice in others, and the criteria that recur are genetic connection, marital or relationship status, and residency or citizenship.
 
@@ -116,7 +116,7 @@ Eligibility turns on facts about you, not on the plan alone. Two people with the
 
 **Ask:** does a lawyer admitted in this jurisdiction think I qualify, on these facts, in writing?
 
-## Four. What may be paid
+## What you're allowed to pay, and what crosses a line
 
 Payment rules vary from "negotiated between parties" to criminal prohibition, and they sit inside the enforceability question rather than beside it.
 
@@ -127,18 +127,18 @@ Payment rules vary from "negotiated between parties" to criminal prohibition, an
 
 **Ask:** what may lawfully be paid here, to whom, on what documentation, and what does a court do about it afterwards?
 
-## Five. Recognition where you live
+## Will your own country recognize any of this?
 
 This is where plans that span two legal systems fail most often. A couple may be permitted to commission a surrogacy in one country and still face an unresolved question about whether the child's parentage, birth registration or passport will be recognised at home.
 
 No destination record answers this question, because it is about the country you are returning to. A provider who answers it confidently without being a lawyer there is not giving you information. It is giving you reassurance.
 
-## How to use the destination pages
+## Reading our country records alongside these four
 
 The [destination pages](/destinations) carry the first four of these, and whatever a source has published about cost, for eight jurisdictions: the United States, the United Kingdom, Canada, Colombia, Greece, Georgia, Kazakhstan and Ukraine. Each record names the source behind every position and says what remains unverified; for Colombia, that the newest decision it rests on is dated 18 April 2024, and that later legislative developments could not be confirmed.
 
 That has a consequence you should expect. A short list of destinations is not a statement that other countries are closed to you. It means the law of those places has not been read against its sources by anyone in a position to tell you what it says.
 
-## What no published guide can settle
+## Why you still need a local lawyer's answer in writing
 
 What is here is not legal advice, and it creates no professional relationship. Whether a rule reaches your plan turns on facts about you that no guide can hold, which is why that part belongs to a lawyer admitted in the jurisdiction, answering in writing.

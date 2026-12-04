@@ -1,5 +1,5 @@
 ---
-title: "Insurance in a Surrogacy Quote: The Three Policies Behind It"
+title: "Three insurance policies behind a single line on your quote"
 titleTag: "Insurance Behind a Surrogacy Quote"
 description: "A quote is an inventory of work; insurance answers for events. The three policies, the window that opens at birth, and the questions that locate the gap."
 type: guide
@@ -23,13 +23,13 @@ faq:
     answer: "It answers the bill and not the question. A reserve absorbs a cost you have already been charged. It does not tell you who was obliged to pay it, and the obligation is what a policy, an escrow term or a contract is for."
 ---
 
-A surrogacy quote is an inventory. It lists work: screening, medication, the transfer, the carrier's fee, the legal file. Every line has a number, the numbers add up, and the total fits in a column.
+A surrogacy quote is basically a shopping list of planned work: screening, meds, transfer, carrier compensation, and legal fees. Each line gets a number, and everything adds up neatly at the bottom.
 
 Insurance is not an inventory. It is a set of promises about events that may never happen, and what it pays is decided after the event, by an office that was not in the room when you signed. That is why a quote can be complete and still describe only half of what an arrangement costs. The quote ends when the treatment ends. The bills that matter most tend to arrive later than that.
 
 Nothing below states what is covered where. Coverage is a matter of a policy number, a country and a date, and a general guide that named figures would be inventing them. What can be given is the structure of the question, and the party who owes each answer.
 
-## Three policies, and none of them is the quote
+## How the three policies split up
 
 In most arrangements three separate covers are in play, and they are connected only loosely.
 
@@ -39,13 +39,13 @@ In most arrangements three separate covers are in play, and they are connected o
 
 The three rarely share an insurer, a start date, or a definition of what counts as a complication. So a question about insurance is first a question about which of the three you are asking, and a quote that answers with one word is answering about none of them.
 
-## The window that opens at birth
+## The coverage gap right after birth
 
 Before the birth there is one patient, and the patient is the carrier. After the birth there are two, and one of them has no policy history, no member number, and in many arrangements no file at all.
 
 Whether that changes anything, and from which hour, is written in the policy rather than in the quote. Ask for the sentence instead of the summary: the clause that says when the child's cover begins and what has to have happened for it to apply. A program that answers "the baby is covered" has answered a marketing question. The answer worth having contains a date, a condition and a document you can point at.
 
-## What a quote leaves out by design
+## Details quotes almost never spell out
 
 A quote is built from the things its author controls. Premiums, deductibles and exclusions are usually controlled by somebody else, which is the ordinary reason they are missing. The lines worth reconciling against any proposal:
 
@@ -57,7 +57,7 @@ A quote is built from the things its author controls. Premiums, deductibles and 
 
 Read the last one first. Every other line tells you how the arrangement is meant to work. That line tells you who pays when it does not.
 
-## One page, four columns
+## Map each medical event to a signed document
 
 The exercise that makes this concrete takes an afternoon. Four columns, one row per event:
 
@@ -73,7 +73,7 @@ The exercise that makes this concrete takes an afternoon. Four columns, one row 
 
 The first two columns are what everyone discusses. The last two are what decides the argument. A party can describe a payment on a call and then be unable to name the clause, the document or the person who agreed to it, and that inability is itself the finding. Where two documents disagree, you have located a question for a lawyer rather than for the agency.
 
-## Five questions, and who owes each
+## Who to ask about each insurance question
 
 | Question | Party to ask | What a usable answer contains |
 | --- | --- | --- |
@@ -85,19 +85,19 @@ The first two columns are what everyone discusses. The last two are what decides
 
 Ask the fourth question twice, once of the programme and once of the escrow administrator, and compare. Where the answers differ, the difference is the gap this page is about.
 
-## A fund is not a policy
+## Why a contingency fund doesn't replace insurance
 
 A contingency reserve in a quote is a budget, and a budget is a number you spend. A policy transfers a bill you cannot bound to a third party. Both have a place, and one does not substitute for the other: a reserve sized against a typical outcome stops being a reserve the first time the outcome is not typical.
 
 That distinction also shows up in how a proposal is written. A quote that lists insurance as a line item has priced an administration cost. It has not told you who answers for a hospital stay, which is the question the line appears to answer.
 
-## What this does not solve
+## Specific policies still have to be checked locally
 
 Which policies exist in a given country, what they exclude, and whether you can buy cover as a person who is not a resident there: none of that is settled by a general page, and the answer changes with the policy year. Your own legal and financial position is also not something a guide can read.
 
 What is settled here is the shape of the question and the name of the party who owes an answer, and the order to ask them in: the clause first, the total afterwards.
 
-## Questions people ask
+## Common insurance questions
 
 **Does the insurance line in a quote cover the baby?**
 

@@ -28,40 +28,40 @@ export const HOME_COST: Record<Lang, {
   links: { label: string; href: string }[];
 }> = {
   en: {
-    heading: 'What surrogacy costs',
+    heading: 'What surrogacy costs, and why there’s no clean total',
     lede:
-      'No audited dataset counts what intended parents actually pay. Any single total you see is either a quote from someone selling the service, or a published figure with a year and a scope attached.',
-    linesLabel: 'The five lines a budget is built from',
+      'Nobody audits what intended parents actually end up paying. Any neat total you see online is either a sales quote or a published range tied to a specific year and scope.',
+    linesLabel: 'Five buckets the money actually splits into',
     lines: [
       {
-        title: 'Agency or programme fee',
+        title: 'What the agency or coordinator charges',
         body:
           'Matching, screening coordination and case management. What the fee covers matters more than its size: whether screening is done in house, and what happens to it if a match falls through.',
       },
       {
-        title: 'Medical treatment and medication',
+        title: 'Clinic bills and medication',
         body:
           'Monitoring, retrieval or transfer, laboratory work and prenatal care, billed by different providers on different schedules, and repeated if a transfer does not take.',
       },
       {
-        title: 'Legal work, on both sides',
+        title: 'Lawyers, usually two separate bills',
         body:
           'Separate representation for the intended parents and for the carrier is recommended and sometimes mandated, so this line is usually two invoices rather than one.',
         cite: 5,
       },
       {
-        title: 'Payment or reimbursement to the carrier',
+        title: 'What goes to the carrier',
         body:
           'What a jurisdiction permits differs: a fee in some places, reimbursement of receipted expenses in others, and reasonable expenses only in the United Kingdom.',
         cite: 8,
       },
       {
-        title: 'Pregnancy, birth and the paperwork after',
+        title: 'Pregnancy, birth, and the paperwork after',
         body:
           'Insurance, travel, time away from work, the delivery itself, and the documents that bring the child home. These are the lines a programme quote most often excludes.',
       },
     ],
-    figuresLabel: 'What each number measures',
+    figuresLabel: 'What each number actually measures',
     figures: [
       {
         value: 'US$100,000 to 140,000',
@@ -93,40 +93,40 @@ export const HOME_COST: Record<Lang, {
     ],
   },
   zh: {
-    heading: '代孕要花多少钱',
+    heading: '代孕要花多少钱，为什么你查不到一个准数',
     lede:
-      '目前没有任何经过审计的统计，说明意向父母实际支付了多少。因此您看到的任何一份总额，只可能来自两处：卖方给出的报价，或者一份标明年份与统计口径的公开数据。',
-    linesLabel: '一份预算由这五项构成',
+      '这行压根没有哪份经过审计的账本统计过大家实际花了多少。你在网上看到的一口价，要么是卖方给的报价，要么是带年份和统计口径的公开数据。',
+    linesLabel: '钱主要花在这五块',
     lines: [
       {
-        title: '机构费或项目费',
+        title: '机构费或项目协调费',
         body:
           '匹配、筛查协调与个案管理。这笔费用覆盖什么，比它标价多少更重要：筛查是否由机构自己完成，以及匹配失败时这笔钱如何处理。',
       },
       {
-        title: '医疗费用与药物',
+        title: '诊所医疗和药费',
         body:
           '监测、取卵或移植、实验室操作与产前检查，由不同机构按不同周期分别计费；移植未成功时还要重来一遍。',
       },
       {
-        title: '双方的法律费用',
+        title: '律师费，通常要付两份',
         body:
           '意向父母与代孕者各自应有独立的法律代理，这在部分地方是建议，在部分地方是强制要求，所以这一项通常是两张账单，而不是一张。',
         cite: 5,
       },
       {
-        title: '支付或报销给代孕者的款项',
+        title: '给代孕者的补偿或报销',
         body:
           '各地允许的范围不同：有些地方是报酬，有些地方是凭票据报销开支，英国则只允许合理开支。',
         cite: 8,
       },
       {
-        title: '孕期、分娩与出生后的手续',
+        title: '孕期、分娩和出生后的杂费证件',
         body:
           '保险、出行、误工时间、分娩本身，以及把孩子带回家所需的证件。这些正是项目报价最常漏掉的条目。',
       },
     ],
-    figuresLabel: '三个数字分别代表什么',
+    figuresLabel: '这三个公开数字，量的根本不是同一件事',
     figures: [
       {
         value: '10 万至 14 万美元',
@@ -170,36 +170,36 @@ export const HOME_TRAP: Record<Lang, {
   closing: string;
 }> = {
   en: {
-    heading: 'The surrogacy trap',
+    heading: 'Where a "legal" surrogacy plan still falls apart',
     lede:
-      'The surrogacy trap is not a legal term and appears in no statute. This page uses it for one pattern: a plan that looks settled because the country allows surrogacy, while the questions that decide the outcome are still open.',
-    definitionLabel: 'What the phrase describes',
+      'People keep calling it "the surrogacy trap", though you won’t find that phrase in any law. It’s what happens when you hear a country allows surrogacy and assume the hard parts are already settled.',
+    definitionLabel: 'What usually goes wrong',
     definition:
       'A plan that answered the easy question, whether surrogacy is allowed there, and treated that answer as the answer to four harder ones: whether you qualify, what the money covers, whether the agreement can be enforced, and who is the child’s legal parent at the point it matters.',
     testLabel: 'Ask',
     items: [
       {
-        title: 'Allowed in the country, closed to your family',
+        title: 'Legal in the country, still closed to your family',
         body:
           'A country can allow surrogacy and still exclude your family. Provisions often turn on marital status, a genetic link, nationality or residence, and those tests are separate from legality.',
         test:
           'Which provision names a family like yours, and where is it published? Ask for the section itself, not the programme’s summary of it.',
       },
       {
-        title: 'A quote covers less than the journey',
+        title: 'The quote stops well short of the real bill',
         body:
           'A programme price is a sales document. It states what the seller includes, not what the journey costs, and the excluded lines are where two quotes stop being comparable.',
         test:
           'Put both quotes into the same item list before comparing totals, and ask what returns if the programme stops.',
       },
       {
-        title: 'The agreement may not be enforceable where the birth happens',
+        title: 'A signed contract isn’t always enforceable where the baby is born',
         body:
           'In some systems the agreement is binding. In others it is not enforceable at all, and parentage is decided by a court afterwards, so a signature carries no weight on its own.',
         test: 'What is the agreement worth in the country where the birth happens, rather than where it was signed?',
       },
       {
-        title: 'Parentage is decided after the birth',
+        title: 'Parentage often gets decided after the birth, not before',
         body:
           'The delivery is a medical event; parentage and the child’s travel documents are legal ones. In England and Wales, an arrangement is not enforceable and parentage moves only after a court order, which typically takes six months to a year.',
         test: 'Who is the legal parent on the day of birth, and which authority issues the child’s travel document?',
@@ -210,34 +210,34 @@ export const HOME_TRAP: Record<Lang, {
       'None of these four is a reason to walk away. Ask each one in writing before any money moves, and keep the replies in one place. A year from now, they are the record of what you were told.',
   },
   zh: {
-    heading: '代孕里的陷阱',
+    heading: '为什么看着“已经合法”的方案，还是容易翻车',
     lede:
-      '「代孕陷阱」不是法律术语，也不在任何法条里。本站用它指一种情况：因为国家允许代孕，计划看起来已经确定，而真正决定结果的问题还没有解决。',
-    definitionLabel: '这个说法指的是什么',
+      '法律里没有“代孕陷阱”这个词。我们用它指一种很常见的情况：一听某个国家允许代孕，心里就踏实了一大半，结果真正决定成败的几个硬问题根本还没碰。',
+    definitionLabel: '通常卡在哪',
     definition:
       '有的计划只回答了最容易的那个问题：这个国家允许代孕吗。然后把这个答案，当成了另外四个问题的答案：您是否符合资格、费用覆盖到哪里、协议能不能被执行、孩子出生时谁是法律上的父母。',
     testLabel: '要问',
     items: [
       {
-        title: '国家允许，但对您这样的家庭不开放',
+        title: '国家是允许代孕，但条文没写你这种家庭',
         body:
           '一个国家可以允许代孕，同时把您这样的家庭排除在外。条文往往以婚姻状况、基因联系、国籍或居留为条件，而这些条件与「是否合法」是两件事。',
         test: '哪一条规定写明向您这样的家庭开放，它公布在哪里？请对方给出条款，而不是项目自己的总结。',
       },
       {
-        title: '报价不等于总花费',
+        title: '报价单看着完整，离真正花出去的钱还差一大截',
         body:
           '项目报价是一份销售文件。它写明卖方包含什么，不写明整件事实际要花多少。两份报价之所以无法直接比较，差别通常就在没有列出的条目上。',
         test: '先按同一份条目清单把两份报价填进去，再比总额；并问清项目中止时有什么会退回。',
       },
       {
-        title: '协议在出生地未必能被执行',
+        title: '合同签得再厚，出生地法院未必认',
         body:
           '部分体系里协议具有约束力；另一些体系里它完全不可执行，亲权要等法院裁定。在这种情况下，签了协议也不等于您就是孩子的父母。',
         test: '这份协议在分娩发生的国家值多少，而不只是在签署它的地方值多少？',
       },
       {
-        title: '亲权在出生之后才确定',
+        title: '孩子生了不算完，亲权很多时候是出生后才判',
         body:
           '分娩是医疗事件，亲权与孩子的旅行证件是法律事件。在英格兰与威尔士，代孕安排不具可执行性，亲权要经法院裁定之后才转移，通常需要六个月到一年。',
         test: '孩子出生当天，谁是法律上的父母？孩子的旅行证件由哪个机关签发？',
@@ -258,8 +258,8 @@ export const HOME_FAQ: Record<Lang, {
   items: { q: string; a: string; cite?: number }[];
 }> = {
   en: {
-    heading: 'Questions people ask',
-    lede: 'A direct answer first; where an answer rests on a figure or a legal position, the marker beside it points to the document behind it.',
+    heading: 'Questions people usually bring up first',
+    lede: 'Short answer first. Anything that leans on a number or a law has a link right next to the source.',
     items: [
       {
         q: 'Is surrogacy the same as adoption?',
@@ -290,8 +290,8 @@ export const HOME_FAQ: Record<Lang, {
     ],
   },
   zh: {
-    heading: '读者常问的问题',
-    lede: '每题先给直接回答；用到数字或法律立场的，旁边标出它所依据的来源。',
+    heading: '大家最常问的几个问题',
+    lede: '每道题先给直截了当的回答，涉及数字或法条的，旁边都挂了原始出处。',
     items: [
       {
         q: '代孕和收养是一回事吗？',
@@ -335,16 +335,16 @@ export const HOME_SOURCES_COPY: Record<Lang, {
   openLabel: string;
 }> = {
   en: {
-    heading: 'Sources',
+    heading: 'Where these numbers and rules come from',
     lede:
-      'Every figure and legal position on this page comes from one of these documents. Each row names what it supports and the date it was last opened.',
+      'Every figure and legal claim on this page traces back to one of these eight documents, with the date someone last opened it.',
     checkedLabel: 'checked',
     supportsLabel: 'Supports',
     openLabel: 'Open the source',
   },
   zh: {
-    heading: '来源',
-    lede: '本页每一个数字与法律立场，都出自以下文件之一。每一行都写明它支撑的结论，以及最近一次查阅的日期。',
+    heading: '上面这些规则和数字，都是从哪查来的',
+    lede: '这页里提到的每一个数字和法律判断，都能对应到下面这几份文件，旁边写着我们上次点开核对的日期。',
     checkedLabel: '查阅于',
     supportsLabel: '支撑的结论',
     openLabel: '打开来源',

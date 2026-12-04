@@ -1,5 +1,5 @@
 ---
-title: "After a Failed Transfer: Change Clinics or Change Surrogates?"
+title: "Should you switch clinics or switch surrogates after a failed transfer?"
 titleTag: "Failed Transfer: Change Clinic or Surrogate"
 description: "After a failed embryo transfer, separate clinic protocol questions from carrier factors: what records the clinic owes you, when rematching a surrogate applies, and what changing costs."
 type: guide
@@ -35,13 +35,13 @@ A failed transfer arrives as a verdict when it is only an outcome. The appointme
 
 The first question is answered by the cycle record. The second sits inside your agency and carrier agreements, where [surrogacy refund guarantees and rematch clauses](/guides/surrogacy-refund-guarantee) set out whether a rematch is covered. Neither is answered by how the news was delivered, which is what everyone remembers.
 
-## What a failed transfer is evidence of
+## A failed transfer alone doesn't prove the clinic messed up
 
 It is evidence that this transfer did not produce a pregnancy. That is all it is evidence of on its own. It is not evidence of a mistake, of a badly chosen clinic, or of a decision you got wrong, and treating it as any of those is how people end up paying twice for the same outcome with a different letterhead.
 
 The information that separates an outcome from a fault sits in the cycle's record: what was transferred, how it was prepared for, what the laboratory observed, what was known before the transfer and what was discovered during it. If you do not have that record, you do not yet have a basis for a decision.
 
-## What the clinic owes you first
+## Four things your current clinic should hand over first
 
 Before any discussion of changing anything, four things should be available. A clinic that provides them is not necessarily competent, but a clinic that withholds them cannot be evaluated at all.
 
@@ -52,7 +52,7 @@ Before any discussion of changing anything, four things should be available. A c
 
 Ask for these in writing and keep them. They are also the documents the next clinic will ask for, and the difference between arriving with a record and arriving with a story is the difference between a consultation and a sales meeting.
 
-## Signals that belong to the clinic
+## Red flags that actually point to the clinic
 
 | Signal | What it suggests | Would another clinic change it |
 | --- | --- | --- |
@@ -64,13 +64,13 @@ Ask for these in writing and keep them. They are also the documents the next cli
 
 The third row deserves its own sentence. In the United States, [HIPAA's Privacy Rule](https://www.hhs.gov/hipaa/for-individuals/medical-records/index.html) gives covered patients, with few exceptions, the right to inspect and receive a copy of their own medical and billing records; a clinic may charge for copying and mailing but not for searching or retrieving them, and psychotherapy notes are excluded. That is a US rule and does not state what applies elsewhere. A clinic that makes an ordinary request difficult is telling you something about how it will behave when a harder question arrives.
 
-## Signals that belong to the case
+## Factors switching clinics won't fix
 
 Some of what happened is a property of the case rather than of the clinic: the embryo that was available, how the carrier's own cycle responded, the timing the calendar allowed, the stage the arrangement had reached, and plain chance. Changing clinic changes none of them.
 
 The distinction matters because the two kinds of signal produce the same feeling. A clinic can be excellent and still produce this outcome, and a clinic can be poor and produce a success. That is exactly why the decision should rest on the record and on the reasoning about it, not on the outcome alone.
 
-## What changing actually costs
+## The real cost of switching mid-program
 
 Four costs, and the first two are the ones people underestimate.
 
@@ -81,7 +81,7 @@ Four costs, and the first two are the ones people underestimate.
 
 Add a fifth if the agency and the clinic are the same company: changing one then changes both, and the arrangement you are evaluating may no longer exist in the same form.
 
-## Four questions for the next clinic
+## What to ask a new clinic before you move
 
 - What in our record would have changed your plan, and what would it have changed it to?
 - What will you repeat, at whose cost, before you would transfer again?
@@ -90,13 +90,13 @@ Add a fifth if the agency and the clinic are the same company: changing one then
 
 The last question is the one that reveals whether the clinic has done this before. A clinic that has no answer has never received a case from another clinic, which is worth knowing before you become the first.
 
-## What this does not solve
+## Why you still need a second clinical opinion on your actual file
 
 Whether changing clinics is the right clinical decision belongs to a consultation with a doctor who has read the record, and possibly to a second opinion obtained deliberately. This page describes what to obtain before deciding and what the change costs, not whether to make it.
 
 It also cannot tell you whether the first clinic was at fault. That question has a legal form, and whether a complaints route exists, and what it can decide, is a question for the rules where you are.
 
-## Questions people ask
+## Common questions about switching
 
 **Is one failed transfer enough to change clinics?**
 

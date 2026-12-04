@@ -1,5 +1,5 @@
 ---
-title: "A Clinic's Success Rate: What the Number Is Counting"
+title: "How to read a clinic's published success rate"
 titleTag: "Surrogacy Success Rates: What They Count"
 description: "A clinic's published success rate is usually a true number about a different population. Read it with the denominator, who was counted, and who was excluded."
 type: guide
@@ -59,7 +59,7 @@ The number is usually not false. That is the part most explainers get wrong, bec
 
 Three things have to be read together with any published success rate: what the numerator counts, what the denominator counts, and who was left out.
 
-## What the numerator is counting
+## Pregnancy or live birth? Check the top number first
 
 Pregnancy and birth are different outcomes, and the gap between them is not small and not secret.
 
@@ -67,7 +67,7 @@ In its report on UK treatment data, the regulator states that birth rates run ty
 
 There are then several further numerators in circulation: a clinical pregnancy, a pregnancy continuing past a given week, a live birth, a live birth delivering one living infant, and a singleton live birth. The last two are different numbers, and a table that counts a twin birth as one success and a table that counts two infants are not comparable.
 
-## What the denominator is counting
+## Why the denominator shifts the rate more than anything else
 
 This is where a number moves most, and it moves in one direction: whichever denominator the report chooses, the denominator it picked is the smallest reasonable one.
 
@@ -77,7 +77,7 @@ Now change the denominator and the same data becomes a different figure. Common 
 
 This is the same arithmetic that makes a comparison between two providers meaningless before their scopes match, which is why the [quote comparison tool](/tools/agency-quote-comparison) refuses to read a gap between two totals as a cost difference. A gap between two rates is no better until their denominators match.
 
-## Who is not in the table
+## Surrogacy cycles are often left out of national tables altogether
 
 This is the section that matters most for anyone planning around a surrogate, and it is stated in the smallest print on the page.
 
@@ -90,7 +90,7 @@ Two further points from the same reports belong here, because they tell you how 
 - **The data can be provisional.** Birth rates for 2020-21 and 2024 are marked [preliminary and not yet validated](https://www.hfea.gov.uk/about-us/publications/research-and-data/fertility-treatment-2024-trends-and-figures/), and in the earlier report the unvalidated years could not be compared with other reports at all. One clinic's data was [excluded entirely for reporting issues](https://www.hfea.gov.uk/about-us/publications/research-and-data/fertility-treatment-2024-trends-and-figures/).
 - **Populations are not interchangeable.** The same regulator reports that in 2022-24 the average birth rate per embryo transferred for Asian and Black patients aged 18-37 ran [5 to 6 percentage points below that of White patients](https://www.hfea.gov.uk/about-us/publications/research-and-data/fertility-treatment-2024-trends-and-figures/), and its chart notes warn that the patient populations behind fresh and frozen transfers differ enough that their rates are not comparable. A rate borrowed from a group you are not in is an estimate of the wrong thing.
 
-## What surrogacy-specific numbers can exist at all
+## What little data actually exists on surrogacy cycles
 
 If the national tables exclude surrogacy, is there a figure that includes it?
 
@@ -102,7 +102,7 @@ In the United States there is no such regulator, but there is a registry, and it
 
 One number from that registry does bear on international intended parents directly: of [40,177 embryo transfers to a surrogate from 2014 to 2020, 32% were for intended parents living outside the United States](https://pmc.ncbi.nlm.nih.gov/articles/PMC10978240/). Read it as a caution rather than a comfort. A national rate for that jurisdiction is an average across a population in which roughly a third of the activity belongs to people who then have to take a child home across a border, whose ages, diagnoses and treatment routes are not yours.
 
-## What to ask instead
+## Six questions that put a quoted rate in context
 
 The useful move is not to find the highest number. It is to find the cell a number came from and ask whether you are in it.
 

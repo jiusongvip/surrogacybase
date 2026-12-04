@@ -1,5 +1,5 @@
 ---
-title: "Surrogacy Cost: What to Budget, What a Quote Leaves Out"
+title: "What a surrogacy budget really takes"
 titleTag: "Surrogacy Cost: What to Budget"
 description: "How a surrogacy budget is built, what a quote usually leaves out, how escrow and refund terms work, and what the published cost figures are and are not."
 type: guide
@@ -83,11 +83,11 @@ sources:
     supports: "A reported agency package of around 65,000 US dollars, and the asks of two named women which the report converts to roughly 4,000 to 8,000 dollars. A price a reporter was told and two individuals' asks, not a published tariff."
 ---
 
-Every article about surrogacy cost opens with a number, and almost every one of those numbers was written by somebody selling the service. That is the first thing to understand about budgeting for surrogacy: the totals you find are quotes, not measurements.
+Almost every page on surrogacy cost leads with a big number, and most of those numbers come from someone trying to sell you a program. Before you build a budget around them, keep one thing in mind: those are sales quotes, not real measurements.
 
 There is no audited or government cost dataset for surrogacy, and nothing counts what intended parents actually paid. So the starting point is not a total. It is what the money is made of: the components of a budget, where it sits before it is spent, what a quote habitually leaves out, and what to confirm with a named professional before you sign.
 
-## Published figures, with their source and their year
+## The numbers that are actually out there
 
 These are the numbers that have actually been published, each labelled with who wrote it and what kind of figure it is. None is a measurement of what you will pay. The full line-by-line list, including the years the figures describe, is on [the published cost figures page](/tools/cost-figures).
 
@@ -102,7 +102,7 @@ These are the numbers that have actually been published, each labelled with who 
 
 Read the table sideways before you read it down. The US figures describe a commercial program, the UK figure is a legally defined expenses category, and the Ukraine figure is one couple in one report. A column of numbers like this answers "what has been published"; it does not answer "what will this cost me", because no source here counted programs like yours.
 
-## What a surrogacy budget is made of
+## Where the money goes
 
 A surrogacy program is not one bill. It is several independent payees, on different schedules, under different documents. Thinking in components is what lets you compare two quotes at all.
 
@@ -121,13 +121,13 @@ Two of these rows are the ones people underestimate. The contingency reserve is 
 
 For a legal parentage route in the United States, the [professional guidance on financial terms](https://adoptionart.org/assisted-reproduction/financial-terms-escrow-accounts/) is blunt that these are separate documents and separate conversations: whatever the intended parents and the carrier agree about money has to be written into the signed agreement in full, rather than left in an invoice or a message thread.
 
-## What a quote usually leaves out
+## Costs that usually sit outside the quote
 
 A quote is usually a package description, not a ledger, and the distance between a quoted number and a paid one is made of items nobody labels as surrogacy: a second transfer attempt, medication and monitoring billed by the clinic rather than the program, insurance for the carrier, an independent lawyer for her ([the academic review of US practice](https://pmc.ncbi.nlm.nih.gov/articles/PMC11621256/) records that separate representation is recommended and, sometimes, mandated), court and filing costs, neonatal care that runs past the discharge date, whatever is still owed when a pregnancy ends early, the trip itself, and the documents that have to exist before anyone flies home.
 
 [The explainer on the costs that sit outside a quote](/guides/surrogacy-costs-outside-a-quote) takes those twelve categories apart one at a time and turns each into a written question for a named party. The [quote comparison tool](/tools/agency-quote-comparison) then puts two quotes side by side on the same nine cost lines.
 
-## Why two agencies quote the same program differently
+## Why two agencies quote different numbers for the same thing
 
 A gap of 25,000 dollars between two quotes is not a 25,000 dollar saving. Before a difference means anything, four things have to match:
 
@@ -138,13 +138,13 @@ A gap of 25,000 dollars between two quotes is not a 25,000 dollar saving. Before
 
 There is a fifth reason, and it is the least comfortable one: quoted fees vary because providers set them differently for people who cannot compare them. That is why the verification step is a document review rather than a price conversation.
 
-## How the money actually moves
+## How escrow holds and releases your funds
 
 The mechanism to understand is an escrow account, because it decides when you are exposed. Two propositions from the [professional guidance](https://adoptionart.org/assisted-reproduction/financial-terms-escrow-accounts/) set the timing: the account is typically funded before the first embryo transfer rather than before the birth, and the written agreement is what states how much money it has to hold.
 
 When that money is released, whether the account is genuinely neutral, and what happens to a balance if a pregnancy ends are clause-level questions, and the explainer on [surrogacy escrow accounts and payment stages](/guides/surrogacy-escrow-accounts-and-payment-stages) works through them one at a time, including the questions to put to the agency, your lawyer and the escrow provider. Read that page before you read a quote. A quote can state a correct total and still answer none of those questions.
 
-## Payment schedules and refund terms
+## When your payments stop being refundable
 
 A payment schedule tells you when your money becomes non-refundable. Read it against the calendar of medical events, because the two are usually written by different people.
 
@@ -155,7 +155,7 @@ Concretely, check:
 - **What a refund is calculated on.** Whole fee, part fee, administrative deduction, or credit toward a future cycle?
 - **Whether the refund is a promise or a mechanism.** A refund term with no escrow or held funds behind it depends on the provider staying solvent and willing.
 
-## The figures that exist, and what kind of number they are
+## Where the US, UK, and Canada numbers come from
 
 The published totals are of three kinds: a provider's own marketing figure, an academic threshold, and a regulator's expenses range.
 
@@ -171,7 +171,7 @@ What none of these figures is: a measurement of what you will pay, or an average
 
 Every figure above, and the source behind it, is laid out line by line on [the published cost figures page](/tools/cost-figures).
 
-## What to verify before you pay anything
+## Check these before you wire a deposit
 
 Work through this list against documents rather than conversations. If an answer only exists verbally, it is not yet an answer.
 

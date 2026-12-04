@@ -1,5 +1,5 @@
 ---
-title: "Surrogacy Costs: Where the Numbers Come From"
+title: "Why there isn't a real average cost for surrogacy"
 titleTag: "Surrogacy Costs: Where Numbers Come From"
 description: "Every surrogacy cost figure you can find comes from a provider or a citation of one. Where those numbers actually come from, and what to use instead."
 type: guide
@@ -46,11 +46,11 @@ sources:
     supports: "The UK position that only reasonable expenses may be paid, that exceeding them needs family court authorisation, and the 10,000 to 15,000 pound reimbursement range reported by Surrogacy UK."
 ---
 
-Search for the cost of surrogacy and you will find a number within the first two results. Ask where it comes from and the answer is usually another article quoting a clinic.
+Search for the cost of surrogacy and you'll hit a headline number in the first two results. Dig into where it came from, and it's usually just another blog post quoting a clinic.
 
 That is not a coincidence or laziness. It reflects something structural that almost nobody explains: **there is no dataset of what surrogacy costs, anywhere.** Not in the United States, not in the United Kingdom, and not internationally. So the number at the top of the page is either a provider's own price framing, or a citation of one.
 
-## What the registries actually count
+## Official registries track cycles, not bills
 
 The closest thing to national infrastructure in the United States is the Society for Assisted Reproduction Clinic Outcome Reporting System. It is substantial: [more than 90 percent of US clinics providing assisted reproduction](https://pmc.ncbi.nlm.nih.gov/articles/PMC9722991/) contribute cycle data covering cycle starts, patient demographics and linked cycles.
 
@@ -58,7 +58,7 @@ But it counts **treatment cycles**, not surrogacy programs. There is no element 
 
 That distinction matters, because registry data is what makes an honest average possible in other areas of medicine. Researchers have used this same registry to describe surrogate treatment: of [40,177 embryo transfers to a surrogate from 2014 to 2020, 32 percent were for intended parents living outside the United States](https://pmc.ncbi.nlm.nih.gov/articles/PMC10978240/). That is a real, defensible statistic about a *clinical* activity. There is no equivalent for the commercial and legal half of the journey, because nobody collects it.
 
-## What the published figures are
+## What the numbers you see online really are
 
 Take the most commonly cited US number. A fertility clinic's page, published February 2025 and updated August 2025, states that the [average cost of surrogacy in the US in 2025 ranges from 100,000 to 140,000 US dollars](https://www.illumefertility.com/fertility-blog/average-cost-of-surrogacy-in-the-united-states) and can rise to 250,000 dollars or more.
 
@@ -68,7 +68,7 @@ Even the academic literature is explicit about its own limits. The peer-reviewed
 
 The UK is a different case rather than a better one. The regulator reports that surrogates are typically reimbursed [10,000 to 15,000 pounds](https://www.hfea.gov.uk/about-us/media-centre/surrogacy-a-factsheet/), citing a report by the organisation Surrogacy UK. That figure exists because UK law limits payments to reasonable expenses, so the number being estimated is a legally defined category rather than an undefined market. There is no verified UK total-cost figure at all.
 
-## Why an average could not work even if the data existed
+## Even with full data, an average wouldn't help much
 
 A surrogacy total is not one price with variation around it. It is the sum of independent payees, several of which are contingent on medical events:
 
@@ -80,7 +80,7 @@ A surrogacy total is not one price with variation around it. It is the sum of in
 
 Averaging across that distribution produces a number that describes no actual program. The mean of two quotes is meaningless when their scopes differ; this is the arithmetic reason the [comparison tool](/tools/agency-quote-comparison) refuses to treat a gap between totals as a cost difference until every line's scope is settled.
 
-## What to use instead of an average
+## How to budget without a headline number
 
 1. **Build the budget from components.** A list of payees, each with a named biller, is a budget. One borrowed number is a hope. The [cost guide](/guides/surrogacy-cost) sets out the components and the contingent items.
 2. **Take the exclusions seriously.** The items outside a quote usually determine the final total. See [the costs that sit outside a quote](/guides/surrogacy-costs-outside-a-quote).

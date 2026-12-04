@@ -1,5 +1,5 @@
 ---
-title: "5 Documents to Sign Before the First Embryo Transfer"
+title: "Five documents you want signed before the first embryo transfer"
 titleTag: "5 Documents Before a Surrogacy Transfer"
 description: "The five documents a gestational arrangement should have in place before an embryo is transferred, and what each one is for, and who has to sign it."
 type: guide
@@ -44,7 +44,7 @@ A transfer date is the point at which most of these arrangements stop being nego
 
 The list below is not a recommendation about which provider to use. It is the set of documents that [professional guidance](https://adoptionart.org/assisted-reproduction/financial-terms-escrow-accounts/) and the published position of the obstetric federations treat as the minimum, together with what each one is for.
 
-## Five documents that should exist before a transfer
+## The five documents to have in hand before transfer day
 
 1. **A written agreement that carries the whole financial arrangement.** The guidance is explicit that a surrogacy arrangement should be formalised by a written agreement, and that the financial terms should state specific amounts, the events that trigger each payment, and the dates they fall due. A fee described as "approximately" and a payment described as "when appropriate" are both gaps in the document rather than looseness of language.
 2. **A fee schedule with a refund table attached.** This is a separate document from the agreement in practice, and it should say what happens to each line when a cycle is abandoned, when a candidate carrier is replaced, and when an arrangement ends without a child.
@@ -52,7 +52,7 @@ The list below is not a recommendation about which provider to use. It is the se
 4. **Separate legal representation for each side.** Independent counsel for the intended parents and for the carrier is [recommended and in some places mandated](https://pmc.ncbi.nlm.nih.gov/articles/PMC11621256/). If one lawyer is advising both, that is a fact about your agreement rather than a detail of someone else's paperwork.
 5. **Counselling and screening records for everyone.** [FIGO's position statement](https://pmc.ncbi.nlm.nih.gov/articles/PMC12553094/) states that both the surrogate and the intended parents must receive independent and comprehensive counselling, and that psychological screening and ongoing counselling should be mandatory. Ask for the name of the counsellor, who referred you, and whether that person also works for the agency.
 
-## Why a signature is not the same as enforceability
+## Signed doesn't always mean enforceable
 
 The fifth item and the fourth item exist for a reason that is uncomfortable to state plainly: in some places the document you signed does not bind anyone.
 
@@ -64,7 +64,7 @@ Three consequences follow, and they are the reason this list is worth working th
 - The parentage question is decided by a court applying its own test, not by the agreement. The article on [the six-month limit](/guides/uk-parental-order-six-month-limit) gives the rule with its source: the woman who gives birth is the legal mother, and where she has a spouse or civil partner that person is the second legal parent, until a court order displaces both.
 - Payment terms are not neutral. Where the lawful ceiling is a carrier's reasonable expenses and anything above it waits on a judge, an aggressive compensation structure is not merely expensive. It can sit inside the application that decides whether you become the child's legal parents.
 
-## What the professional bodies treat as mandatory
+## Counselling rules the medical bodies insist on
 
 The obstetric federations' position is the least marketing-shaped material on this subject, and the parts of it that matter when you are preparing are these.
 
@@ -74,7 +74,7 @@ The obstetric federations' position is the least marketing-shaped material on th
 
 None of that is a medical opinion about your situation. It is the standard a professional body has published, and it is a usable benchmark when somebody tells you their program includes support.
 
-## Five questions to put to each document
+## What to ask in writing before you sign
 
 Ask them of the party who will be named in the paperwork, in writing, and keep each answer beside its question in the [question checklist](/tools/agency-question-checklist) you download.
 
@@ -86,7 +86,7 @@ Ask them of the party who will be named in the paperwork, in writing, and keep e
 
 Question five is the one a good lawyer will answer without hesitation and a bad one will answer with reassurance. It is also the question that tells you whether the [escrow stages](/guides/surrogacy-escrow-accounts-and-payment-stages) you are about to fund have any consequence if the arrangement stops.
 
-## What being ready looks like
+## Feeling comfortable isn't the same as being ready
 
 Ready is not a feeling about the clinic or a level of comfort with an agency. It is a folder: the agreement with its amounts, triggers and dates; the fee schedule with the refund table; the escrow named and funded; two lawyers identified; the counselling record with names and dates; and a written answer to the enforceability question in the jurisdiction you are actually using.
 

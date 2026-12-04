@@ -1,5 +1,5 @@
 ---
-title: "Kazakhstan Surrogacy Ban for Foreigners: What Law No. 350-VIII Changed"
+title: "Kazakhstan closed surrogacy to foreigners in July 2026"
 titleTag: "Kazakhstan Surrogacy Ban: 2026 Law Guide"
 description: "Law No. 350-VIII ZRK took effect on 26 July 2026, closing surrogacy in Kazakhstan to foreigners, single applicants and unmarried couples. What changed and what remains unverified."
 type: guide
@@ -45,7 +45,7 @@ sources:
 
 Search for surrogacy in Kazakhstan and commercial clinic pages still advertise packages, donor banks and price tables as if the route remained open to international families. Since 26 July 2026, it is not. [Law No. 350-VIII ZRK](https://cis-legislation.com/document.fwx?rgn=176701) amended Kazakhstan's family code so that only married citizens of the Republic of Kazakhstan may commission a surrogacy service.
 
-## What changed on 14 and 26 July 2026
+## Two dates to know: signed July 14, in force July 26
 
 | Date | Legal step | Operational effect | Source |
 | --- | --- | --- | --- |
@@ -54,13 +54,13 @@ Search for surrogacy in Kazakhstan and commercial clinic pages still advertise p
 
 Amended article 54 states in plain terms that only married citizens of Kazakhstan can be customers of a surrogacy service, and [legal professional reporting](https://www.lawsociety.ie/gazette/top-stories/2026/august/kazakhstan-bans-commercial-surrogacy-for-foreigners/) confirms that international intended parents can no longer pursue programmes there. The same amendment updated article 146 of the health code to insert an exclusion reading "except for surrogacy".
 
-## Who is excluded under the amended rule
+## Who's locked out now
 
 - **Foreign nationals and stateless persons.** Citizenship is now a statutory prerequisite under articles 1, 54 and 57, regardless of marriage status or genetic link.
 - **Single women and single men.** Only married couples who both meet the citizen condition qualify under the amended wording.
 - **Unmarried couples.** Long-term cohabitation does not satisfy the statutory requirement of marriage.
 
-## Why clinic quotes still circulate, and what remains unverified
+## Why agencies still quote Kazakhstan, and what we couldn't confirm
 
 Marketing pages and third-party comparison blogs update more slowly than parliamentary registers. Before relying on any proposal mentioning Almaty or Astana, check three open questions recorded in our [Kazakhstan destination record](/destinations/kz):
 

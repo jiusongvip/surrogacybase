@@ -1,5 +1,5 @@
 ---
-title: "Colombia Surrogacy Laws and Birth Certificates: What Constitutional Rulings Decide"
+title: "Colombia surrogacy law runs on court rulings, not a statute"
 titleTag: "Colombia Surrogacy Laws & Parentage"
 description: "Colombia has no surrogacy statute. What Constitutional Court rulings T-968/2009, T-275/2022 and T-127/2024 establish about legality, remuneration, birth registration and parentage."
 type: guide
@@ -49,9 +49,9 @@ sources:
     supports: "That a 2023 report quoted agency packages around 65,000 US dollars and carrier asks equivalent to roughly 4,000 to 8,000 US dollars."
 ---
 
-Colombian surrogacy sits in case law rather than statute. At least sixteen bills introduced since 1998 failed to become law, leaving intended parents to navigate Constitutional Court precedents rather than a written eligibility and registration code.
+Colombia has no surrogacy statute. Since 1998, at least sixteen bills have failed to pass Congress, so everything from eligibility to birth registration still runs on Constitutional Court rulings rather than a written code.
 
-## Three Constitutional Court rulings that define the rules
+## The three court rulings everyone points to
 
 | Decision | Date | What the court actually held | Source |
 | --- | --- | --- | --- |
@@ -61,12 +61,12 @@ Colombian surrogacy sits in case law rather than statute. At least sixteen bills
 
 Note a common citation error: websites claiming surrogacy is authorised by "Sentencia T-968/2014" are misquoting a disability rating decision. The actual surrogacy ruling is **T-968 of 2009**.
 
-## Birth certificates, parentage and payment risk
+## Birth certificates, paying a surrogate, and unverified prices
 
 1. **Parentage is litigated, not administrative.** Colombia has no statutory pre-birth order. In [T-127/2024](https://www.corteconstitucional.gov.co/relatoria/2024/t-127-24.htm), the court urged Congress and the Ministry of Justice to ensure a gestational carrier is not registered as biological mother and ordered child-welfare, migration and civil-registry bodies to adopt protective measures, yet the underlying tutela was denied.
 2. **Remuneration sits in a flagged gap.** The same 2024 decision warned that paying a carrier increases the risk of children being sold, contrasting commercial fees with the altruistic collaboration described in that case.
 3. **Reported costs are not tariffs.** A [2023 El Pais report](https://elpais.com/america-colombia/2023-01-03/el-mercado-de-los-vientres-de-alquiler-en-colombia-un-bebe-a-4000-dolares.html) noted agency packages around 65,000 US dollars and carrier asks equivalent to 4,000 to 8,000 US dollars, neither representing an official price schedule.
 
-## Checking post-birth documents before committing
+## Sort out the post-birth paper trail before you sign
 
 Because registration and judicial orders vary family by family, read our [Colombia destination record](/destinations/co) alongside the guide on [why surrogacy birth certificates get rejected abroad](/guides/birth-certificate-after-surrogacy-abroad) and confirm apostille and embassy recognition rules in advance with counsel in both Colombia and your home country.

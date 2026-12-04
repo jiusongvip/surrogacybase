@@ -1,5 +1,5 @@
 ---
-title: "Taking Your Baby Home After Surrogacy: Papers, Flights, Nationality"
+title: "Bringing your baby home after surrogacy abroad"
 titleTag: "Taking a Surrogacy Baby Home"
 description: "Which document lets the child cross a border, what each country asks for, where a genetic link is required, and what registration waits at home."
 type: guide
@@ -57,7 +57,7 @@ The order below is the order the chain has to run in. Two parts have pages of th
 
 Keep the country of birth and the country the family returns to separate. A contract does not make one country's parentage decision automatically valid in another; each receiving authority reads the file again under its own rules. The United States and the United Kingdom appear because their governments, courts and consulates publish a part of this chain, and each has a destination record here. Australia appears because its government publishes what it tells its own citizens before they travel.
 
-## Three documents, three separate authorities
+## Three papers you need before anyone boards a flight
 
 A child born through a surrogacy arrangement usually needs three things to exist at once before the family can move.
 
@@ -69,7 +69,7 @@ Each comes from a different institution, each keeps its own timetable, and the o
 
 The third is the one that surprises families most. The assumption is that a baby travels on the passport of the country of birth, and it is not always so. [The State Department's own page](https://travel.state.gov/content/travel/en/legal/travel-legal-considerations/us-citizenship/US-Citizenship-DNA-Testing.html) is blunt that submitting the materials for a child born abroad does not guarantee that a passport, a consular report of birth abroad or any other document will be issued. Other countries apply their own nationality rules, but the order of the questions is the same: first, which country treats the child as its own national; second, which document that country issues for the journey.
 
-## A parentage order is a separate step
+## Even a valid contract still needs a court judgment
 
 [California's courts set out the point in their own self-help guide](https://selfhelp.courts.ca.gov/parentage/surrogacy): even where a gestational surrogacy agreement is valid, the parties still have to ask a court to rule on legal parentage, in the form of a judgment. Which form is used depends on whether everyone agrees:
 
@@ -81,7 +81,7 @@ That is a court step, which means a filing, a hearing or a written decision, and
 
 California is named because it publishes the procedure. The rules of other states are not described here, and which determination your jurisdiction needs is a question for a lawyer there.
 
-## Where a genetic link is required, and where it is not
+## When a genetic link is non-negotiable
 
 The two systems described here both ask about a genetic link, but they ask at different points.
 
@@ -92,7 +92,7 @@ The United Kingdom's rule is the stricter of the two, because it closes a route 
 
 The same two questions apply wherever the family is going: what kind of relationship the receiving country requires, and which authority there issues the document that records it.
 
-## The travel document: nationality comes before the passport
+## Nationality gets settled before a passport does
 
 What decides which document the child can carry is the child's own nationality, not the arrangements the parents made. The issuing authority answers that question before issuing a passport or another travel document, and the answer can differ from the passport the child already holds from the country of birth.
 
@@ -100,7 +100,7 @@ The United States is one example: the rule above applies at the American end of 
 
 So ask the receiving country's consulate two things in writing: whether the child counts as one of its nationals, and what that child needs in order to enter. The answer decides which document the child travels on and which office to ask next.
 
-## After the birth, in the country you are returning to
+## Your home country checks the file all over again
 
 A birth registration in the country of birth settles that end of the chain. The country the family returns to usually looks at parentage again and records it in its own system.
 
@@ -110,19 +110,19 @@ In the United States, the same caution applies: the application is a request, no
 
 That is why the end of this chain is not one office but one decision in each system. The receiving authority decides what it recognises, and the family's timetable has to include that decision.
 
-## Leaving the country of birth is not guaranteed
+## Don't assume you can leave on your target date
 
 [What the Australian government tells its own citizens is worth reading before anyone books a return date](https://www.smartraveller.gov.au/planning-trip/advice-your-planned-activities/going-overseas-international-surrogacy). Its travel advice warns that authorities in the country of birth may not allow you or the child to leave, that some families have waited months or years to resolve legal issues, that the Australian government cannot intervene in visa or legal matters, and that entry to Australia requires a valid passport.
 
 That is one government's advice to its own nationals, not a judgment about your country. Read the equivalent page for the country whose passport the child will travel on; it will say the same thing in that system's words: departure is decided by authorities you do not control, and the timetable is not something you can buy.
 
-## No treaty stands behind this chain
+## Why there's no international treaty backing this up
 
 The chain is fragile not because any one country is unreasonable, but because no instrument makes one country's parentage decision automatically effective in another. The [Hague Conference on Private International Law](https://www.hcch.net/en/projects/legislative-projects/parentage-surrogacy) held several meetings of representatives between 2016 and 2022 on the legal parentage issues arising from international surrogacy arrangements; its governing body decided at its 2026 meeting not to proceed at this stage with a special commission to draft a possible convention, and the topic will be reviewed at the 2028 Council meeting.
 
 So every authority in the chain reads a document it did not produce, under its own rules. An apostille removes one formal step and no more: it certifies who signed, while the receiving authority still decides what else it wants. A court deadline in the receiving country is the same problem in the form of time.
 
-## What to ask each system
+## Questions for lawyers on both sides of the border
 
 Take these questions to a lawyer in each country involved, and write each answer beside the name of the authority or person who gave it, in the [destination research checklist](/tools/destination-research-checklist).
 

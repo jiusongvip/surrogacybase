@@ -1,5 +1,5 @@
 ---
-title: "Why a Surrogacy Birth Certificate Gets Rejected Abroad"
+title: "Why foreign surrogacy birth certificates get turned away back home"
 titleTag: "Surrogacy Birth Certificate Abroad"
 description: "Which authority issues an apostille for a birth certificate, what it certifies, and why a certified translation is a separate requirement. Neither is optional."
 type: guide
@@ -50,7 +50,7 @@ A child born through a surrogacy arrangement usually needs three separate docume
 
 This is the part of the process that a package price never describes, because nobody in the arrangement is the one who decides it. The authority that will read your documents is not a party to your contract.
 
-## What an apostille attaches to
+## What an apostille actually checks
 
 The [Hague Convention of 5 October 1961](https://www.hcch.net/en/instruments/conventions/status-table/?cid=41) is the instrument that removed the old requirement to have a foreign public document legalised through consular channels, and replaced it with a single certificate attached to the document.
 
@@ -61,7 +61,7 @@ The [Hague Convention of 5 October 1961](https://www.hcch.net/en/instruments/con
 
 That last bullet is where most of the surprise sits. An apostille removes a step, not the requirement to satisfy the authority at the other end.
 
-## Who issues one, in the places this site covers
+## Where you get one in the five countries we cover
 
 The Convention is in force in each of the five jurisdictions with a record here, but the issuing office differs, and the [Convention's status table](https://www.hcch.net/en/instruments/conventions/status-table/?cid=41) gives the dates rather than the addresses.
 
@@ -71,7 +71,7 @@ The Convention is in force in each of the five jurisdictions with a record here,
 4. **Colombia.** In force since 30 January 2001, so a Colombian public document needs the apostille rather than the older consular chain.
 5. **Georgia.** In force since 14 May 2007, which is why a civil registration certificate issued there can travel inside the Convention system.
 
-## Translations are a separate requirement
+## Certified translations are a separate hurdle
 
 A translation is not a second copy of the same problem. It is a different test applied by a different body, and it fails for reasons an apostille never touches.
 
@@ -81,7 +81,7 @@ A translation is not a second copy of the same problem. It is a different test a
 
 This is a place to get the requirement in writing from the body that will read the file, rather than from whoever is selling you the fastest route. The [United Kingdom guidance](https://www.gov.uk/get-document-legalised) says exactly that on the question of legalisation, and the principle is the same one step later.
 
-## The timeline nobody prices
+## The weeks of waiting that never show up in a quote
 
 Add the pieces up before you commit to a birth date, because each of them belongs to a different institution and none of them is working to your agency's schedule.
 
@@ -89,7 +89,7 @@ Registration of the birth, then the security of the certified copies, then the i
 
 The cost is also not in the quote. [One of the twelve cost categories that sit outside a package price](/guides/surrogacy-costs-outside-a-quote) is registration, translation and apostille, and it is the category with the least competition, because the body charging you cannot be shopped around.
 
-## What to ask, and in what order
+## Ask these before you mail off an original
 
 Download the [destination research checklist](/tools/destination-research-checklist) and write each answer beside its question, next to the name of the office that gave it, since a verbal answer from an agency about what a registry requires is a prediction about somebody else's desk.
 

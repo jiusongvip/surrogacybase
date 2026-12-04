@@ -1,9 +1,7 @@
 ---
 /*
- * Three-step decision strip immediately below the homepage hero.
- *
- * Gives first-time visitors a clear entry path (compare destinations -> audit a quote -> request
- * an independent review) without displacing the search-oriented explainer sections underneath.
+ * Three-step warm pathway cards immediately below the homepage hero (Option C: Spring Fertility).
+ * Warm beige surfaces (#faf6f3) paired with upright display headings and flat circular cyan arrows.
  */
 import Icon from '@/components/ui/Icon.astro';
 import { HOME_DECISION_PATH } from '@/data/home';
@@ -12,41 +10,59 @@ import { langFromPath, localizedPath } from '@/i18n/paths';
 const lang = langFromPath(Astro.url.pathname);
 const copy = HOME_DECISION_PATH[lang];
 const lp = (path: string) => localizedPath(lang, path);
+const stepPrefix = lang === 'zh' ? '步骤' : 'Step';
 ---
 
-<section class="border-b border-line bg-surface py-12 lg:py-16" aria-labelledby="decision-path-heading">
+<section class="border-b border-line bg-paper py-16 lg:py-20" aria-labelledby="decision-path-heading">
   <div class="shell">
-    <div class="max-w-[64ch]">
-      <p class="eyebrow">{copy.eyebrow}</p>
-      <h2 id="decision-path-heading" class="mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.15]">
-        {copy.heading}
-      </h2>
-      <p class="mt-3 text-[16px] leading-[1.7] text-muted">{copy.intro}</p>
-    </div>
+    <h2
+      id="decision-path-heading"
+      class="max-w-[28ch] font-display text-[clamp(1.75rem,2.8vw,2.4rem)] font-medium leading-[1.18] text-text"
+    >
+      {copy.heading}
+    </h2>
 
-    <ol class="mt-8 grid gap-4 md:grid-cols-3">
+    <ol class="mt-9 grid gap-6 md:grid-cols-3">
       {
         copy.steps.map((item) => (
-          <li class="card flex flex-col bg-paper p-6">
-            <span class="tnum text-[13px] font-semibold tracking-[0.08em] text-accent">{item.step}</span>
-            <h3 class="mt-2 text-[19px] leading-snug">{item.title}</h3>
-            <p class="mt-2.5 text-[15px] leading-[1.65] text-muted">{item.body}</p>
-            <div class="mt-auto pt-5">
+          <li class="group flex flex-col rounded-(--radius-card) border border-line bg-surface-warm p-7 transition-[border-color,transform] duration-(--dur) ease-(--ease) hover:-translate-y-0.5 hover:border-cyan-bright">
+            <div class="flex items-center justify-between gap-3">
+              <span class="tnum text-[12.5px] font-semibold uppercase tracking-[0.1em] text-brand-fg">
+                {stepPrefix} {item.step}
+              </span>
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface text-brand-fg ring-1 ring-line">
+                <Icon name={item.icon} size={18} />
+              </span>
+            </div>
+
+            <h3 class="mt-5 font-display text-[22px] font-medium leading-[1.28] text-text">
+              {item.title}
+            </h3>
+            <p class="mt-3 text-[15px] leading-[1.7] text-muted">{item.body}</p>
+
+            <div class="mt-auto flex items-center justify-between gap-4 border-t border-line/80 pt-5">
               {item.isEnquiry ? (
                 <a
                   href={lp(item.href)}
-                  class="btn-primary text-sm"
+                  class="inline-flex w-full items-center justify-between gap-3 text-[15px] font-semibold text-text transition-colors duration-(--dur) hover:text-brand-fg"
                   data-enquiry-cta
                   data-enquiry-intent={item.intent}
                   data-enquiry-source="home-decision-step3"
                 >
-                  {item.actionLabel}
-                  <Icon name="arrow-right" size={15} />
+                  <span>{item.actionLabel}</span>
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-on transition-colors duration-(--dur) group-hover:bg-accent-hover">
+                    <Icon name="arrow-right" size={16} />
+                  </span>
                 </a>
               ) : (
-                <a href={lp(item.href)} class="textlink text-[15px]">
-                  {item.actionLabel}
-                  <Icon name="arrow-right" size={15} />
+                <a
+                  href={lp(item.href)}
+                  class="inline-flex w-full items-center justify-between gap-3 text-[15px] font-semibold text-text transition-colors duration-(--dur) hover:text-brand-fg"
+                >
+                  <span>{item.actionLabel}</span>
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-on transition-colors duration-(--dur) group-hover:bg-accent-hover">
+                    <Icon name="arrow-right" size={16} />
+                  </span>
                 </a>
               )}
             </div>

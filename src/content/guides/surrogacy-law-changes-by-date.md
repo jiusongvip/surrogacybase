@@ -1,5 +1,5 @@
 ---
-title: "Surrogacy Law Changes by Date: A Source-Linked Timeline"
+title: "When surrogacy laws actually changed, with dates and sources"
 titleTag: "Surrogacy Law Changes: Dated, Sourced"
 description: "Nine dated changes across four destinations, each tied to the document or report that states it. Signed, effective, proposed and reported are kept apart."
 type: guide
@@ -64,11 +64,11 @@ sources:
     supports: "A state news agency report of the registration of the bill and its two main restrictions. The bill text itself was not read, so its transitional provisions, committee stage and treatment of domestic single patients are unconfirmed; only that a numbered bill exists and has not been adopted is stated."
 ---
 
-A comparison table with no dates on it is a snapshot of nobody knows when. This page is the other half of a destination comparison: what changed, on what date, at which stage of the process, and which document or report is being relied on for each line.
+A country table with no dates on it could be from last week or five years ago. This page tracks what actually changed, when it happened, what stage it's at, and which document or news report each line comes from.
 
 Nine entries, four destinations, oldest first. The most recent is a Ukrainian bill registered on 13 August 2026 that has not been adopted. Each entry keeps the distinction the source itself makes between a document that is in force, one that was signed, one that was proposed, and one that was reported. A proposal is not a change in the law, and fieldwork is not a statute.
 
-## The timeline
+## Dated changes across four countries
 
 | Date | Destination | What the source states | Stage | Source |
 | --- | --- | --- | --- | --- |
@@ -82,7 +82,7 @@ Nine entries, four destinations, oldest first. The most recent is a Ukrainian bi
 | 2026-07-26 | Kazakhstan | The amendment took effect, closing surrogacy programmes to foreigners, single people and unmarried couples. | Took effect | [Zakon.kz](https://www.zakon.kz/pravo/6524756-kto-mozhet-stat-zakazchikom-surrogatnogo-materinstva-tokaev-podpisal-zakon.html) |
 | 2026-08-13 | Ukraine | A bill registered in parliament would remove foreign intended parents from surrogacy programmes except where a spouse is Ukrainian. It has not been adopted. | Bill registered, not adopted | [Ukrinform](https://www.ukrinform.net/rubric-society/4153973-parliament-proposes-changes-to-ukraines-surrogacy-rules.html) |
 
-## Four stages that are not interchangeable
+## A proposed bill is not a law in force
 
 **Gazette text.** The document itself was read. The Greek 2005 entry is the gazette text, with its article numbers named. The 2025 amendment is known through a law firm's account corroborated by other practitioners, because the gazette text of that law was not openable from this build; the entry says so rather than presenting it as primary.
 
@@ -94,7 +94,7 @@ Nine entries, four destinations, oldest first. The most recent is a Ukrainian bi
 
 The Georgia research entry is a fifth kind: fieldwork with a price attached, published by the researchers themselves. It is included because it is a dated, sourced figure that people quote as a cost, and because its own status is approximate. It is not a regulation and it is not a price list.
 
-## How to read the dates
+## Making sense of the dates before you plan
 
 A date on a change answers one of three different questions depending on the stage attached to it: when a document was signed, when it began to operate, or when someone announced or reported something. A comparison that flattens those into one "changed in 2026" line loses the only part that lets you act on it.
 
@@ -102,7 +102,7 @@ The [destination records](/destinations) hold the current position for each coun
 
 Use the [destination research checklist](/tools/destination-research-checklist) to carry any of these entries into the questions you put to a lawyer admitted in that jurisdiction. A change that has been announced but not adopted is still worth asking about, because the person you are paying may be planning around it.
 
-## What this page does not show
+## Blank spots in this list don't mean nothing changed
 
 It is not a complete history of surrogacy law anywhere. It is the set of dated events the site has sourced and can re-check, which currently covers four destinations and leaves the others without an entry rather than with a guessed one. A blank here means no sourced date was available, not that nothing changed.
 

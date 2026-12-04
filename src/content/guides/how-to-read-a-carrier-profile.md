@@ -1,5 +1,5 @@
 ---
-title: "Reading a Surrogate's Profile: What Is Checked, What Is Sales"
+title: "Reading a surrogate profile without taking it at face value"
 titleTag: "Reading a Surrogate's Profile"
 description: "What United States guidance expects to have happened before a carrier profile reaches you, and which parts of it are recommendation rather than rule."
 type: guide
@@ -40,7 +40,7 @@ In most United States programs the document you receive about a carrier is a few
 
 The guidance US reproductive medicine publishes for programs working with surrogates is considerably longer than that profile. Reading the two against each other is worth an hour before you commit to anyone. What follows is that comparison: what the guidance expects to have happened, which parts of it are a recommendation rather than a rule, and what the profile stays silent about even when the program is careful.
 
-## What the guidance expects to have happened first
+## What ASRM says should happen before you ever see her profile
 
 [The ASRM committee opinion for practices using gestational carriers](https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/) sets out the screening an arrangement should rest on. Three items concern her reproductive history: she must be of legal age and preferably between 21 and 45, she should ideally have had at least one full-term, uncomplicated pregnancy, and she should ideally not have had more than five deliveries in total or three by caesarean section. [The separate ethics opinion](https://www.asrm.org/practice-guidance/ethics-opinions/consideration-of-the-gestational-carrier-an-ethics-committee-opinion-2023/) is what states the reasoning: giving true informed consent without having been through a pregnancy and a delivery is treated as problematic because the experience is prolonged, intense and unlike anything else.
 
@@ -54,7 +54,7 @@ The remainder is a workup rather than a form.
 
 Her spouse or partner is expected to be evaluated and to consent as well. And the guidance is explicit that the same psychological evaluation applies whether she was recruited through an agency or is someone you already know.
 
-## A recommendation, not a licence
+## None of this is legally mandatory
 
 Two facts decide how much weight a profile can carry.
 
@@ -64,7 +64,7 @@ Second, the guidance is written for the United States and says so. It notes that
 
 So the useful question is not whether she is screened. It is which standard was applied where she was screened, and whether you can see the record.
 
-## "Ineligible" is not a refusal
+## When "ineligible" still means the transfer can go ahead
 
 The guidance uses a term that reads like a hard line and is not one. It defines *ineligible* as not meaning excluded, but acceptable with appropriate informed consent.
 
@@ -78,7 +78,7 @@ Two items of the same shape follow.
 
 **Vaccination.** Clinics are advised to consider strongly requiring vaccination of carriers, and intended parents are advised to write the requirement into their contract. That makes it a contractual term rather than a screening outcome, which is why it will not appear on the document you were handed.
 
-## What the profile does not say
+## Parts of the screening you won't be shown
 
 The parts of the workup likeliest to shape your experience are the parts you will not be shown, because the guidance treats them as confidential. Programs are told to assure participants that their medical information is protected so far as federal and local law allow.
 
@@ -92,7 +92,7 @@ Three examples follow from that.
 
 One structural safeguard is worth knowing because it is easy to miss. The guidance states that no owner, operator, laboratory director or employee of a practice may serve as a carrier or as an intended parent in that practice. If the person offering you a carrier has an interest in the outcome beyond their fee, that is a question to ask out loud.
 
-## Four questions to put in writing
+## Four things to ask the agency in writing
 
 Ask these of the program, and keep the written answers with the documents in [the signing sequence](/guides/documents-before-embryo-transfer).
 
@@ -103,7 +103,7 @@ Ask these of the program, and keep the written answers with the documents in [th
 
 The fourth matters more than it looks. Federal rules require records on each genetic contributor to be kept for at least ten years, while ASRM's position is that a permanent record should be kept, with a mechanism to serve as a future medical resource for any child produced. Those are two different promises about your file, and it is worth knowing which one you sit under.
 
-## What a profile cannot settle
+## What a clean profile still leaves wide open
 
 A profile is evidence that a process was run, not proof of what the process found. It does not decide whether a contract is enforceable where you signed it, who is a legal parent at birth, or what happens to money already committed if the arrangement stops.
 

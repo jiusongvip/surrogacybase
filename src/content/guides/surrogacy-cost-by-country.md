@@ -1,5 +1,5 @@
 ---
-title: "Surrogacy Cost by Country: Published Total Figures Compared"
+title: "Surrogacy costs by country, and why the totals don't line up"
 titleTag: "Surrogacy Cost by Country"
 description: "What published sources say a full surrogacy program costs in the US, UK, Georgia, Ukraine and Colombia, with the year, the source, and what each total includes."
 type: guide
@@ -69,9 +69,9 @@ sources:
     supports: "The enumerated list of surrogate expenditures that may be reimbursed in Canada, the requirement for receipts, and the six year record keeping rule. No total cost figure is published."
 ---
 
-Search for "surrogacy cost by country" and the results line up numbers as if they were prices on a menu. They are not. Each total was produced by a different kind of source, describes a different year, and includes a different set of items. This page puts the published totals side by side with those differences attached, so the comparison is honest.
+Search for surrogacy costs by country and you'll get neat comparison tables that look like a restaurant menu. They're misleading. Those totals come from completely different kinds of sources, cover different years, and don't even count the same items. Here they are side by side with the context still attached.
 
-## Published total figures
+## What each country's public numbers look like
 
 | Place | Published total | Source and year | What the figure is |
 | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ Search for "surrogacy cost by country" and the results line up numbers as if the
 
 The missing rows matter as much as the filled ones. [The UK regulator](https://www.hfea.gov.uk/about-us/media-centre/surrogacy-a-factsheet/) publishes an expenses range because UK law limits what may be paid; there is no UK program total to quote. [Health Canada](https://www.canada.ca/en/health-canada/programs/consultation-reimbursement-assisted-human-reproduction/document.html) lists what may be reimbursed and requires receipts, but publishes no total. Treating either silence as a low-cost destination is a reading error.
 
-## What the US figures are made of
+## A closer look at the US breakdown
 
 The most detailed published breakdown comes from a [peer-reviewed review citing Tsai and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC9800153/):
 
@@ -99,7 +99,7 @@ A clinic's [2025 page](https://www.illumefertility.com/fertility-blog/average-co
 
 Two sources, two different totals, and neither is a measurement. That is the state of the published evidence.
 
-## Insurance does not move the country total on its own
+## Does insurance make a country cheaper?
 
 "How much does surrogacy cost with insurance" is a common search, but the answer is not a discount attached to a country. A quote usually involves [three distinct policies](/guides/surrogacy-quote-insurance): the carrier's insurance, cover for the embryo or newborn, and travel or neonatal cover. Which one pays, and in what window around birth, is a clause question that the country total does not answer.
 
@@ -113,7 +113,7 @@ Ask of any total you are shown:
 
 The [costs outside a quote guide](/guides/surrogacy-costs-outside-a-quote) takes each exclusion one at a time. The final total is usually decided there, not in the headline figure.
 
-## How to use a country comparison without misreading it
+## How to actually use these numbers
 
 Use the table to recognise an order of magnitude and to spot which countries have no published total at all. Then do three things before you treat a number as a budget:
 

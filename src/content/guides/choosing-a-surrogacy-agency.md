@@ -1,5 +1,5 @@
 ---
-title: "How to Check a Surrogacy Agency: 5 Documents to Ask For"
+title: "Vetting a surrogacy agency before you sign anything"
 titleTag: "Check a Surrogacy Agency: 5 Documents"
 description: "What an agency fee actually buys, what regulation does and does not cover, the five documents to ask for before signing, and the questions to put in writing."
 type: guide
@@ -58,13 +58,13 @@ sources:
     supports: "That US assisted reproduction registry data covers more than 90 percent of ART clinics and records treatment cycles, with no surrogacy agreement, compensation or program outcome elements."
 ---
 
-The question people ask is whether an agency is trustworthy. The more useful question is what would tell you, because most of the signals a surrogacy website asks you to rely on are ones the website controls.
+Everyone wants to know if a surrogacy agency is trustworthy. The harder question is how you'd actually tell, since almost every review, badge, and claim on an agency's website is put there by the agency itself.
 
 In most destinations, no regulator is checking whether an agency is competent. Where regulation exists, it usually attaches to something else: the clinic, the laboratory, the escrow company, or the lawyers. In the United Kingdom, [it is illegal to advertise for, or as, a surrogate](https://www.hfea.gov.uk/about-us/media-centre/surrogacy-a-factsheet/) under the Surrogacy Arrangements Act 1985, and the regulator whose name appears on assisted reproduction oversight, HFEA, licenses treatment clinics. Support organisations in that space are named by HFEA as sources of information, and they may be entered on the [public charity register](https://register-of-charities.charitycommission.gov.uk/en/about-the-register-of-charities/-/charity-details/5210884), but registration records an organisation's stated purposes. It is not a licence to provide surrogacy services, and it does not mean anyone has assessed how well the organisation does it.
 
 That distinction is the whole discipline of evaluating a provider: ask what a given credential actually certifies.
 
-## What an agency fee buys
+## What you're actually paying an agency for
 
 Agencies describe the same service differently, which is why identical-looking fees are not comparable. Ask for the service list in the contract rather than the brochure, and separate four things:
 
@@ -75,7 +75,7 @@ Agencies describe the same service differently, which is why identical-looking f
 
 Then ask what the agency does **not** do. In a well-run program the answers are: it does not give you legal advice, it does not decide parentage, and it does not act as the carrier's adviser.
 
-## The five documents to ask for before signing
+## Five documents to ask for before any deposit
 
 Request these before any deposit, and read them as documents rather than as evidence of goodwill.
 
@@ -85,7 +85,7 @@ Request these before any deposit, and read them as documents rather than as evid
 - **The carrier's independent legal advice and counselling arrangements.** Each party should have [separate legal representation](https://pmc.ncbi.nlm.nih.gov/articles/PMC11621256/), and [independent counselling for both sides is the standard FIGO sets](https://pmc.ncbi.nlm.nih.gov/articles/PMC12553094/). Ask who provides it and who pays.
 - **A clinic relationship, stated precisely.** Which clinic, which laboratory, and whether the agency is paid by them or merely works with them.
 
-## The questions, grouped by who can answer them
+## Questions to put in writing, sorted by who can answer
 
 Put these in writing and keep the written answers. A verbal answer to a structural question is not an answer.
 
@@ -112,7 +112,7 @@ Put these in writing and keep the written answers. A verbal answer to a structur
 **To the escrow provider**
 15. What must be in escrow, by when, and who authorises each disbursement?
 
-## Six signals worth taking seriously
+## Six warning signs to slow down for
 
 None of these is proof of a bad provider. Each is a reason to slow down and get a professional answer.
 
@@ -123,7 +123,7 @@ None of these is proof of a bad provider. Each is a reason to slow down and get 
 5. **A single party holding the money and deciding its release.** Escrow should be [neutral](https://adoptionart.org/assisted-reproduction/financial-terms-escrow-accounts/), not an agency's own account.
 6. **Undisclosed relationships.** If an agency is paid for referrals by a clinic, or a clinic pays for introductions, that is not disqualifying on its own. Concealing it is.
 
-## Why there is no recommended-agency list
+## Why we don't publish an agency ranking
 
 A defensible ranking would need audited data on how many programs each provider ran, what they charged, what happened when they failed, and how carriers were treated. [Registry surveillance in the United States records treatment cycles](https://pmc.ncbi.nlm.nih.gov/articles/PMC9722991/) and does not record agreements, compensation or program outcomes. Nobody counts what a ranking would have to be built from.
 

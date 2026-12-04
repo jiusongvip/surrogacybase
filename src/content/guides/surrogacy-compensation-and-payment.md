@@ -1,5 +1,5 @@
 ---
-title: "Surrogacy Compensation: What a Carrier Is Paid by Country"
+title: "How much surrogates get paid in different countries"
 titleTag: "Surrogacy Compensation by Country"
 description: "Published figures for what a gestational carrier is paid in the US, UK, Georgia, Ukraine and Colombia, and why the law decides whether a payment is compensation or expenses."
 type: guide
@@ -69,9 +69,9 @@ sources:
     supports: "That separate legal representation for each party is recommended and sometimes mandated in the United States, and that costs surpassed 100,000 dollars in 2017."
 ---
 
-The question "how much does a surrogate get paid" has no single answer, because the same figure can be lawful compensation in one country, a reimbursable expense in another, and an unenforceable promise in a third. The number is the smaller half of the question. The legal category it sits in is the larger half.
+There's no single answer to how much a surrogate gets paid. The exact same dollar amount can be legal compensation in one country, a capped expense reimbursement in another, and an unenforceable promise in a third. Before looking at the numbers, you have to know which legal category applies.
 
-## The published figures, country by country
+## Published pay ranges across five countries
 
 Every figure below comes with the source that published it and the year that source describes. None is a tariff, and none is an average across real arrangements.
 
@@ -85,7 +85,7 @@ Every figure below comes with the source that published it and the year that sou
 
 Read the third column first. The UK figure is not a fee for carrying a child: [UK law permits reimbursement of reasonable expenses only](https://www.hfea.gov.uk/about-us/media-centre/surrogacy-a-factsheet/), and payment beyond that needs family court authorisation before a parental order. The US figure is a range one review [cites from Tsai and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC9800153/), not a survey of what carriers were actually paid. The Georgia and Ukraine figures are what researchers and reporters were told about individual arrangements.
 
-## Compensation and expenses are different legal objects
+## Why the law treats pay and expenses very differently
 
 Before a number means anything, establish which of these the place you are considering permits:
 
@@ -97,13 +97,13 @@ Before a number means anything, establish which of these the place you are consi
 
 The same headline number carries different weight in each of these. A figure with no legal category attached is a marketing line.
 
-## Why the payment is not the agency fee
+## Don't confuse carrier pay with the agency fee
 
 A frequent source of confusion is the assumption that the program fee includes what the carrier receives. In published US line items they are separate: [the same review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9800153/) lists 6,000 to 54,000 dollars for recruiting programs alongside 20,000 to 55,000 dollars to the carrier. They have different payees, appear on different invoices, and are governed by different parts of the agreement.
 
 When you compare two quotes, make the carrier's payment its own line and check whether it is paid directly, through the program, or through an escrow account. The [published cost figures page](/tools/cost-figures) lists every figure the site holds under the line it belongs to, with the source beside it. The [quote comparison tool](/tools/agency-quote-comparison) then puts two programs onto the same lines.
 
-## What happens to the payment if the arrangement ends
+## What happens to carrier payments if a pregnancy stops early?
 
 This is where a stated figure and a paid figure part company. A carrier's compensation may be tied to events rather than to passage of time: a transfer, a confirmed pregnancy, a birth. The written agreement sets those triggers, and [US professional guidance recommends separate legal representation for each party](https://pmc.ncbi.nlm.nih.gov/articles/PMC11621256/) precisely so that the money clause is negotiated by someone whose only client is the party they represent.
 
@@ -117,7 +117,7 @@ Check, in writing:
 
 The [escrow and payment stages guide](/guides/surrogacy-escrow-accounts-and-payment-stages) works through the mechanism, and the [refund terms guide](/guides/surrogacy-refund-guarantee) covers what returns when a program stops. Read both before treating a stated compensation figure as money that will actually change hands.
 
-## What these figures cannot tell you
+## How far you can actually trust these numbers
 
 None of the sources above counted what carriers across a market were actually paid, and none publishes a method. The US range is a citation of a citation. The Georgia figure is approximate fieldwork. The Ukraine and Colombia figures describe individuals. The UK range is an expenses estimate, not a fee.
 
