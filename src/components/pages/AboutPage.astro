@@ -1,14 +1,15 @@
 ---
 /*
- * The About page in whichever language the URL says it is.
+ * How We Help & About page (/about and /zh/about).
  *
- * The page describes the method — how a claim is sourced, reviewed and corrected — and leaves
- * the identity of the operator out of it. Sections come from one dictionary entry rather than
- * from two files that can drift apart.
+ * Leads with three clear cards showing what the site actually delivers for free
+ * (verified country records, cost & quote tools, and 1-on-1 WhatsApp/WeChat Q&A),
+ * followed by commercial disclosure, clinical review standards, and corrections.
  */
 import PageLayout from '@/layouts/PageLayout.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import EmailSafeText from '@/components/ui/EmailSafeText.astro';
+import Icon from '@/components/ui/Icon.astro';
 import { SITE } from '@/const';
 import { ABOUT_PAGE } from '@/data/service-pages';
 import { EDITORIAL_REVISION } from '@/data/policy-pages';
@@ -17,12 +18,67 @@ import { LANG_META } from '@/i18n/config';
 import { absoluteFromPath, langFromPath, localizedPath } from '@/i18n/paths';
 import { fill, pick } from '@/i18n/ui';
 import { formatDate } from '@/lib/dates';
+import type { IconName } from '@/lib/icons';
 
 const lang = langFromPath(Astro.url.pathname);
 const copy = ABOUT_PAGE[lang];
+const lp = (path: string) => localizedPath(lang, path);
+const home = localizedPath(lang, '/');
 const reviewers = REVIEWERS;
 const cases = READER_CASES.filter((entry) => entry.published);
-const pageUrl = absoluteFromPath(Astro.site, localizedPath(lang, '/about'));
+const pageUrl = absoluteFromPath(Astro.site, lp('/about'));
+
+const helpCards: { icon: IconName; title: string; body: string; cta: string; href: string; isEnquiry?: boolean }[] =
+  lang === 'zh'
+    ? [
+        {
+          icon: 'world',
+          title: '各国法律准入与并排对比',
+          body: '按家庭情况核对 9 个国家与地区的法律依据、准入条件与出生亲权规则，每条附原始出处。',
+          cta: '去选国家',
+          href: lp('/destinations'),
+        },
+        {
+          icon: 'receipt',
+          title: '公开费用与 9 项报价查漏',
+          body: '对照各国有出处的公开费用区间，用浏览器本地工具把机构报价单逐项拆解，提前发现隐形加价。',
+          cta: '查费用与报价',
+          href: lp('/costs'),
+        },
+        {
+          icon: 'clock',
+          title: '免费 1 对 1 微信 / WhatsApp 答疑',
+          body: '有具体卡点拿不准时，独立顾问在 1 至 2 个工作日内通过文字或语音为您一对一免费解答。',
+          cta: '预约免费答疑',
+          href: `${home}#assessment`,
+          isEnquiry: true,
+        },
+      ]
+    : [
+        {
+          icon: 'world',
+          title: 'Verified destination records',
+          body: 'Check legal basis, family eligibility, and parentage rules across 9 jurisdictions with primary sources.',
+          cta: 'Explore destinations',
+          href: lp('/destinations'),
+        },
+        {
+          icon: 'receipt',
+          title: 'Published costs & quote check',
+          body: 'Inspect cited cost ranges and map any agency quote onto 9 standard lines right in your browser.',
+          cta: 'Open costs & quotes',
+          href: lp('/costs'),
+        },
+        {
+          icon: 'clock',
+          title: 'Free 1-on-1 WhatsApp / WeChat Q&A',
+          body: 'Get direct text or voice answers on legal rules, quotes, or process steps within 1 to 2 working days.',
+          cta: 'Book free 1-on-1 Q&A',
+          href: `${home}#assessment`,
+          isEnquiry: true,
+        },
+      ];
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -41,106 +97,141 @@ const jsonLd = [
 <PageLayout title={copy.title} titleTag={copy.titleTag} description={copy.description} updatedOn={EDITORIAL_REVISION} jsonLd={jsonLd}>
   <Breadcrumbs crumbs={[{ label: copy.title }]} />
 
-  <article class="shell py-10 max-w-[74ch]">
-    <h1 class="text-[clamp(2.1rem,4.4vw,3.1rem)] leading-[1.06]">{fill(copy.h1, { name: SITE.name })}</h1>
-    <p class="mt-4 text-[19px] leading-[1.6] text-muted">{copy.tagline}</p>
+  <header class="border-b border-line bg-linear-to-b from-surface-2/70 to-paper py-10 sm:py-14">
+    <div class="shell">
+      <h1 class="max-w-[24ch] text-[clamp(2rem,4vw,2.9rem)] font-bold leading-[1.12]">
+        {fill(copy.h1, { name: SITE.name })}
+      </h1>
+      <p class="mt-4 max-w-[62ch] text-[17.5px] leading-[1.68] text-muted">{copy.tagline}</p>
 
-    <div class="prose mt-8">
-      {
-        copy.body.map((paragraph) => (
-          <p>{paragraph}</p>
-        ))
-      }
-    </div>
-
-    <section class="mt-12 border-t border-line pt-8">
-      <h2 class="text-[22px]">{copy.whoHeading}</h2>
-      <p class="mt-3 text-[16px] leading-relaxed text-muted">{fill(copy.whoBody, { team: SITE.team, board: SITE.board })}</p>
-    </section>
-
-    <section class="mt-12 border-t border-line pt-8" id="funding">
-      <h2 class="text-[22px]">{copy.fundingHeading}</h2>
-      {
-        copy.fundingBody.map((paragraph) => (
-          <p class="mt-3 text-[16px] leading-relaxed text-muted">{paragraph}</p>
-        ))
-      }
-      <p class="mt-4 text-[15px]">
-        <a class="text-accent underline" href={localizedPath(lang, '/editorial-policy')}>
-          {copy.fundingLink}
-        </a>
-      </p>
-    </section>
-
-    <section class="mt-12 border-t border-line pt-8" id="review">
-      <h2 class="text-[22px]">{copy.reviewHeading}</h2>
-      <p class="mt-3 text-[16px] leading-relaxed text-muted">{fill(copy.reviewBody, { board: SITE.board })}</p>
-
-      {
-        reviewers.length > 0 && (
-          <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-            {reviewers.map((reviewer) => {
-              const external = /^https?:\/\//.test(reviewer.credentialUrl);
-              const href = external ? reviewer.credentialUrl : localizedPath(lang, reviewer.credentialUrl);
-              return (
-                <li class="rounded-(--radius) border border-line bg-surface p-5">
-                  <p class="text-[17px] font-semibold">{reviewer.name}</p>
-                  <p class="mt-1 text-[15px] text-muted">{pick(reviewer.role, lang)}</p>
-                  <a
-                    class="mt-2 inline-block text-[14px] text-accent underline"
-                    href={href}
-                    target={external ? '_blank' : undefined}
-                    rel={external ? 'noopener noreferrer' : undefined}
-                  >
-                    {pick(reviewer.credentialLabel, lang)}
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        {
+          helpCards.map((card) => (
+            <div class="card flex flex-col p-6">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-(--radius) bg-surface-2 text-brand-fg">
+                <Icon name={card.icon} size={20} />
+              </span>
+              <h2 class="mt-4 text-[18px] font-semibold leading-snug text-text">{card.title}</h2>
+              <p class="mt-2 text-[14.5px] leading-[1.65] text-muted">{card.body}</p>
+              <div class="mt-auto pt-5">
+                {card.isEnquiry ? (
+                  <a href={card.href} class="btn-primary text-sm" data-enquiry-cta data-enquiry-source="about-help-card">
+                    {card.cta}
+                    <Icon name="arrow-right" size={14} />
                   </a>
-                  <p class="mt-2 text-[13px] text-muted">
-                    {fill(copy.reviewerReviewed, { date: formatDate(reviewer.reviewedOn, lang) })}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        )
-      }
-
-      {
-        cases.length > 0 && (
-          <>
-            <h3 class="mt-10 text-[20px]">{copy.casesHeading}</h3>
-            <p class="mt-3 text-[16px] leading-relaxed text-muted">{copy.casesBody}</p>
-
-            <div class="mt-6 grid gap-5 lg:grid-cols-2">
-              {cases.map((entry) => (
-                <article class="rounded-(--radius-card) border border-line bg-surface p-6">
-                  <p class="text-[13px] font-semibold uppercase tracking-[0.12em] text-muted">{pick(entry.label, lang)}</p>
-                  <p class="mt-3 text-[16px] leading-relaxed">{pick(entry.situation, lang)}</p>
-                  <p class="mt-3 text-[15px] leading-relaxed text-muted">{pick(entry.checked, lang)}</p>
-                  <p class="mt-4 text-[13px] text-muted">
-                    {fill(copy.caseConsent, { date: formatDate(entry.consentOn, lang) })}
-                  </p>
-                  <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
-                    {entry.links.map((link) => (
-                      <li>
-                        <a class="text-accent underline" href={localizedPath(lang, link.href)}>
-                          {pick(link.label, lang)}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
+                ) : (
+                  <a href={card.href} class="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-brand-fg hover:text-accent">
+                    {card.cta}
+                    <Icon name="arrow-right" size={14} />
+                  </a>
+                )}
+              </div>
             </div>
-          </>
-        )
-      }
-    </section>
+          ))
+        }
+      </div>
+    </div>
+  </header>
 
-    <section class="mt-12 border-t border-line pt-8" id="contact">
-      <h2 class="text-[22px]">{copy.correctionsHeading}</h2>
-      <p class="mt-3 text-[16px] leading-relaxed text-muted">
-        <EmailSafeText template={copy.correctionsBody} email={SITE.contactEmail} />
-      </p>
-    </section>
+  <article class="shell py-12 max-w-[76ch] mx-0 lg:mx-auto lg:max-w-[1240px]">
+    <div class="max-w-[74ch]">
+      <div class="prose">
+        {
+          copy.body.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))
+        }
+      </div>
+
+      <section class="mt-12 scroll-mt-24 border-t border-line pt-8" id="funding">
+        <h2 class="text-[22px] font-semibold">{copy.fundingHeading}</h2>
+        {
+          copy.fundingBody.map((paragraph) => (
+            <p class="mt-3 text-[16px] leading-relaxed text-muted">{paragraph}</p>
+          ))
+        }
+        <p class="mt-4 text-[15px]">
+          <a class="text-accent underline" href={lp('/editorial-policy')}>
+            {copy.fundingLink}
+          </a>
+        </p>
+      </section>
+
+      <section class="mt-12 border-t border-line pt-8">
+        <h2 class="text-[22px] font-semibold">{copy.whoHeading}</h2>
+        <p class="mt-3 text-[16px] leading-relaxed text-muted">{fill(copy.whoBody, { team: SITE.team, board: SITE.board })}</p>
+      </section>
+
+      <section class="mt-12 scroll-mt-24 border-t border-line pt-8" id="review">
+        <h2 class="text-[22px] font-semibold">{copy.reviewHeading}</h2>
+        <p class="mt-3 text-[16px] leading-relaxed text-muted">{fill(copy.reviewBody, { board: SITE.board })}</p>
+
+        {
+          reviewers.length > 0 && (
+            <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+              {reviewers.map((reviewer) => {
+                const external = /^https?:\/\//.test(reviewer.credentialUrl);
+                const href = external ? reviewer.credentialUrl : lp(reviewer.credentialUrl);
+                return (
+                  <li class="rounded-(--radius) border border-line bg-surface p-5">
+                    <p class="text-[17px] font-semibold">{reviewer.name}</p>
+                    <p class="mt-1 text-[15px] text-muted">{pick(reviewer.role, lang)}</p>
+                    <a
+                      class="mt-2 inline-block text-[14px] text-accent underline"
+                      href={href}
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noopener noreferrer' : undefined}
+                    >
+                      {pick(reviewer.credentialLabel, lang)}
+                    </a>
+                    <p class="mt-2 text-[13px] text-muted">
+                      {fill(copy.reviewerReviewed, { date: formatDate(reviewer.reviewedOn, lang) })}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          )
+        }
+
+        {
+          cases.length > 0 && (
+            <>
+              <h3 class="mt-10 text-[20px] font-semibold">{copy.casesHeading}</h3>
+              <p class="mt-3 text-[16px] leading-relaxed text-muted">{copy.casesBody}</p>
+
+              <div class="mt-6 grid gap-5 lg:grid-cols-2">
+                {cases.map((entry) => (
+                  <article class="rounded-(--radius-card) border border-line bg-surface p-6">
+                    <p class="text-[13px] font-semibold uppercase tracking-[0.12em] text-muted">{pick(entry.label, lang)}</p>
+                    <p class="mt-3 text-[16px] leading-relaxed">{pick(entry.situation, lang)}</p>
+                    <p class="mt-3 text-[15px] leading-relaxed text-muted">{pick(entry.checked, lang)}</p>
+                    <p class="mt-4 text-[13px] text-muted">
+                      {fill(copy.caseConsent, { date: formatDate(entry.consentOn, lang) })}
+                    </p>
+                    <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
+                      {entry.links.map((link) => (
+                        <li>
+                          <a class="text-accent underline" href={lp(link.href)}>
+                            {pick(link.label, lang)}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </>
+          )
+        }
+      </section>
+
+      <section class="mt-12 scroll-mt-24 border-t border-line pt-8" id="contact">
+        <h2 class="text-[22px] font-semibold">{copy.correctionsHeading}</h2>
+        <p class="mt-3 text-[16px] leading-relaxed text-muted">
+          <EmailSafeText template={copy.correctionsBody} email={SITE.contactEmail} />
+        </p>
+      </section>
+    </div>
   </article>
 </PageLayout>

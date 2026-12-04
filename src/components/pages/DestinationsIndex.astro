@@ -1,24 +1,8 @@
 ---
 /*
- * The destinations index: a country picker first, the reasoning behind it after.
- *
- * The brief is explicit about what this page must not be: an article about which countries
- * allow surrogacy, or a shortlist with a winner. The picker therefore shows only what a record
- * carries, with its source and the date that source was read, and nothing is marked open, safe
- * or best from prior knowledge or from a provider's summary. A reader who already knows which
- * country to look at can open it in one click; a reader who does not can read the four tests
- * below the cards and come back.
- *
- * The cards and the admission table are filled only from the records in src/data/jurisdictions.
- * That is why the comparison is presented as the ten things a comparison has to cover, with the
- * published records showing the subset of those columns we could actually source.
- *
- * The wording is in src/i18n/ui.ts and the markup is here, so one route file per language can
- * build the same argument. The counts in the dictionary are tuple lengths, which is what keeps
- * a translation from quietly dropping a factor, a column or a standard.
- *
- * No photography. The subject is a legal comparison, and a stock family photograph would be
- * the first thing that makes it look like the agency marketing this page exists to escape.
+ * The destinations index: country picker & family eligibility matrix first,
+ * with methodology & deep reference sections cleanly folded into expandable panels
+ * so first-time readers are never overwhelmed while every sourced statement stays intact.
  */
 import PageLayout from '@/layouts/PageLayout.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
@@ -41,18 +25,10 @@ const costsCopy = UI[lang].costs;
 const basis = BASIS_LABELS[lang];
 
 const rows = await getJurisdictions(lang);
-/* The middle figure has to count something other than records. A position without an openable
- * source is not published at all, so the old figure printed the first cell twice; this one is the
- * number of legal positions on the page, each of which carries the document it was read from. */
 const sourcedPositions = rows.reduce((total, row) => total + row.data.facts.length, 0);
 const thin = rows.filter((r) => r.data.insufficientData);
 const lastChecked = rows.length > 0 ? rows.map((r) => r.data.statusVerifiedOn).sort().pop() : undefined;
 
-/**
- * Three shapes a legal system can have. Each statement in the dictionary is quoted from a
- * record that carries its own source, so the citation is attached to the sentence rather than
- * to the page, and the index below is the only place that pairs the two.
- */
 const SHAPE_RECORDS = ['gb', 'ca', 'us'] as const;
 const SHAPE_FACTS: number[][] = [
   [0, 1, 2],
@@ -75,10 +51,25 @@ const models = copy.models.items.map((m, i) => {
 
 const NEXT_HREFS = [
   '/guides/surrogacy-legal-considerations',
-  '/guides/surrogacy-cost',
+  '/costs',
   '/tools/destination-research-checklist',
   '/tools/agency-quote-comparison',
 ];
+
+const foldMeta =
+  lang === 'zh'
+    ? {
+        heading: '各国法律怎么分、我们怎么核查的',
+        notesTitle: '列名单前要问清的 5 个问题，加上容易漏掉的细节',
+        standardsTitle: '我们核查每个国家的十项标准',
+        matrixCta: '看家庭准入速查表',
+      }
+    : {
+        heading: 'How the legal setups differ, and how we check them',
+        notesTitle: 'Five written questions before a shortlist, plus the snags that show up later',
+        standardsTitle: 'The ten fields behind every record and how we check them',
+        matrixCta: 'View family eligibility matrix',
+      };
 
 const flaggedNames = thin.map((r) => r.data.name).join(copy.picker.thinJoin);
 const home = localizedPath(lang, '/');
@@ -104,114 +95,104 @@ const jsonLd = [
     },
   },
 ];
-
-/* The browser title is capped at 62 half-width units by scripts/audit-dist.mjs, which is where
- * Google truncates. The brief's title ran to 77 with the site suffix, so "Eligibility" is the
- * word that goes; it stays in the H1 and the description. "and" rather than "&", because the
- * audit counts the raw entity as five characters. */
 ---
 
 <PageLayout title={copy.title} titleTag={copy.titleTag} description={copy.description} jsonLd={jsonLd}>
   <Breadcrumbs crumbs={[{ label: copy.breadcrumb }]} />
 
-  <header class="shell py-10 sm:py-14">
-    <p class="eyebrow">{copy.eyebrow}</p>
-    <h1 class="mt-4 text-[clamp(2.1rem,4.4vw,3.1rem)] leading-[1.06] text-balance">
-      {copy.h1}
-    </h1>
-    <p class="mt-4 max-w-[64ch] text-[17px] leading-[1.7] text-muted">
-      {copy.lede}
-    </p>
-    <p class="mt-4 max-w-[64ch] border-l-2 border-accent pl-5 text-[15px] leading-[1.7] text-muted">
-      {copy.notice}
-    </p>
+  <header class="border-b border-line bg-linear-to-b from-surface-2/70 to-paper py-10 sm:py-14">
+    <div class="shell">
+      <h1 class="max-w-[26ch] text-[clamp(2rem,4vw,2.9rem)] font-bold leading-[1.12] text-balance">
+        {copy.h1}
+      </h1>
+      <p class="mt-4 max-w-[64ch] text-[17px] leading-[1.7] text-muted">
+        {copy.lede}
+      </p>
 
-    <div class="mt-7 flex flex-wrap gap-3">
-      <a href="#destinations" class="btn-primary">
-        {copy.ctaPick}
-        <Icon name="arrow-down-right" size={16} />
-      </a>
-      <a href={localizedPath(lang, '/tools/destination-comparison')} class="btn-ghost">{copy.ctaCompare}</a>
-      <a href="#factors" class="btn-ghost">{copy.ctaFactors}</a>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={localizedPath(lang, '/tools/destination-comparison')} class="btn-primary">
+          {copy.ctaCompare}
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a href="#admission" class="btn-ghost bg-surface">{foldMeta.matrixCta}</a>
+        <a href="#destinations" class="btn-ghost bg-surface">{copy.ctaPick}</a>
+      </div>
+
+      <dl class="mt-8 grid max-w-[640px] grid-cols-3 gap-4 border-t border-line pt-5 sm:gap-8">
+        <div>
+          <dt class="text-[12.5px] text-muted sm:text-[13.5px]">{copy.stats.recorded}</dt>
+          <dd class="tnum mt-0.5 text-[20px] font-semibold text-brand-fg sm:text-[22px]">{rows.length}</dd>
+        </div>
+        <div>
+          <dt class="text-[12.5px] text-muted sm:text-[13.5px]">{copy.stats.sourced}</dt>
+          <dd class="tnum mt-0.5 text-[20px] font-semibold text-brand-fg sm:text-[22px]">{sourcedPositions}</dd>
+        </div>
+        <div>
+          <dt class="text-[12.5px] text-muted sm:text-[13.5px]">{copy.stats.lastCheck}</dt>
+          <dd class="tnum mt-0.5 text-[18px] font-semibold text-text sm:text-[20px]">{formatDate(lastChecked, lang)}</dd>
+        </div>
+      </dl>
     </div>
-
-    <dl class="mt-8 grid grid-cols-3 gap-x-4 gap-y-3 border-t border-line pt-5 sm:gap-x-10">
-      <div>
-        <dt class="text-[13px] leading-snug text-muted sm:text-[15px]">{copy.stats.recorded}</dt>
-        <dd class="tnum mt-0.5 text-[20px] font-medium sm:text-[22px]">{rows.length}</dd>
-      </div>
-      <div>
-        <dt class="text-[13px] leading-snug text-muted sm:text-[15px]">{copy.stats.sourced}</dt>
-        <dd class="tnum mt-0.5 text-[20px] font-medium sm:text-[22px]">{sourcedPositions}</dd>
-      </div>
-      <div>
-        <dt class="text-[13px] leading-snug text-muted sm:text-[15px]">{copy.stats.lastCheck}</dt>
-        <dd class="tnum mt-0.5 text-[20px] font-medium sm:text-[22px]">{formatDate(lastChecked, lang)}</dd>
-      </div>
-    </dl>
   </header>
 
-  <section class="shell pb-16" id="destinations" aria-labelledby="destinations-h">
-    <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-      <div class="max-w-[64ch]">
-        <h2 id="destinations-h" class="text-[clamp(1.5rem,3vw,2rem)] leading-snug">
-          {copy.picker.heading}
-        </h2>
-        <p class="mt-3 text-[16px] leading-[1.7] text-muted">{copy.picker.intro}</p>
-      </div>
-      {
-        rows.length > 0 && (
-          <p class="tnum text-[14px] text-muted">{fill(copy.picker.count, { n: rows.length })}</p>
-        )
-      }
-    </div>
+  {/* 1. Scannable Country Picker Cards */}
+  <section class="shell py-12 lg:py-16" id="destinations" aria-labelledby="destinations-h">
+    <h2 id="destinations-h" class="text-[clamp(1.5rem,3vw,2rem)] leading-snug">
+      {copy.picker.heading}
+    </h2>
 
     {
       rows.length > 0 ? (
-        <ul class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {rows.map((row) => {
             const figure = headlineCost(row.data.costs);
             return (
               <li>
                 <a
                   href={localizedPath(lang, `/destinations/${row.data.code}`)}
-                  class="card card-hover group flex h-full flex-col p-5"
+                  class="card card-hover group flex h-full flex-col p-5 sm:p-6"
                 >
-                  <span class="flex items-start justify-between gap-3 text-[13px] leading-snug text-muted">
-                    <span>{row.data.region}</span>
-                    {row.data.insufficientData && (
-                      <span class="shrink-0 text-flag">{copy.picker.insufficient}</span>
-                    )}
-                  </span>
-                  <h3 class="mt-1.5 text-[24px] leading-[1.15] group-hover:text-accent">{row.data.name}</h3>
+                  <div class="flex items-center gap-3">
+                    <img
+                      src={`/flags/${row.data.code}.svg`}
+                      alt=""
+                      width={36}
+                      height={27}
+                      loading="lazy"
+                      class="h-[27px] w-9 shrink-0 rounded-[4px] object-cover ring-1 ring-line"
+                    />
+                    <div>
+                      <h3 class="text-[20px] font-semibold leading-tight text-text group-hover:text-brand-fg">{row.data.name}</h3>
+                      <span class="mt-0.5 block text-[12.5px] text-muted">{row.data.region}</span>
+                    </div>
+                  </div>
+
+                  {row.data.insufficientData && (
+                    <p class="mt-3 text-[12.5px] font-medium text-flag">{copy.picker.insufficient}</p>
+                  )}
+
                   <dl class="mt-4 flex flex-col gap-3 border-t border-line pt-4">
                     <div>
                       <dt class="text-[12px] leading-none text-muted">{tableCopy.legalBasis}</dt>
-                      <dd class="mt-1.5 text-[15px] leading-snug">{basis[row.data.basis] ?? row.data.basis}</dd>
+                      <dd class="mt-1.5 text-[14.5px] leading-snug text-text">{basis[row.data.basis] ?? row.data.basis}</dd>
                     </div>
-                    <div>
-                      <dt class="text-[12px] leading-none text-muted">{costsCopy.table}</dt>
-                      <dd class="mt-1.5 tnum text-[15px] leading-snug">
-                        {figure ? (
-                          <>
-                            {costText(figure, lang)}
-                            <span class="mt-0.5 block text-[12px] text-muted">
-                              {fill(costsCopy.asOf, { year: figure.asOf })}
-                            </span>
-                          </>
-                        ) : (
-                          <span class="text-muted">{copy.picker.noCost}</span>
-                        )}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt class="text-[12px] leading-none text-muted">{tableCopy.checked}</dt>
-                      <dd class="mt-1.5 tnum text-[15px] leading-snug">
-                        {formatDate(row.data.statusVerifiedOn, lang)}
-                      </dd>
+                    <div class="flex items-start justify-between gap-4">
+                      <div>
+                        <dt class="text-[12px] leading-none text-muted">{costsCopy.table}</dt>
+                        <dd class="mt-1.5 tnum text-[14.5px] font-medium leading-snug text-brand-fg">
+                          {figure ? costText(figure, lang) : <span class="font-normal text-muted">{copy.picker.noCost}</span>}
+                        </dd>
+                      </div>
+                      <div class="text-right">
+                        <dt class="text-[12px] leading-none text-muted">{tableCopy.checked}</dt>
+                        <dd class="mt-1.5 tnum text-[13.5px] leading-snug text-muted">
+                          {formatDate(row.data.statusVerifiedOn, lang)}
+                        </dd>
+                      </div>
                     </div>
                   </dl>
-                  <span class="mt-auto inline-flex items-center gap-2 pt-5 text-[14px] font-medium text-accent">
+
+                  <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-semibold text-brand-fg group-hover:text-accent">
                     {copy.picker.open}
                     <Icon name="arrow-right" size={15} />
                   </span>
@@ -229,167 +210,215 @@ const jsonLd = [
 
     {
       thin.length > 0 && (
-        <p class="mt-5 max-w-[64ch] text-[14px] leading-[1.7] text-flag">
+        <p class="mt-5 max-w-[68ch] text-[14px] leading-[1.7] text-flag">
           {fill(copy.picker.thinNote, { names: flaggedNames })}
         </p>
       )
     }
-    <p class="mt-5 max-w-[64ch] text-[14px] leading-[1.7] text-muted">
-      {copy.picker.costNote}<a href={localizedPath(lang, '/tools/cost-figures')} class="textlink">
+    <p class="mt-3 max-w-[68ch] text-[14px] leading-[1.7] text-muted">
+      {copy.picker.costNote}<a href={localizedPath(lang, '/costs')} class="textlink">
         {copy.picker.costLink}
         <Icon name="arrow-right" size={15} />
       </a>
     </p>
   </section>
 
-  <section class="shell pb-14" id="factors">
-    <h2 class="text-[clamp(1.5rem,3vw,2rem)] leading-snug">{copy.factors.heading}</h2>
-    <p class="mt-3 max-w-[64ch] text-[16px] leading-[1.7] text-muted">
-      {copy.factors.intro}
-    </p>
+  {/* 2. Family Admission Matrix with color-coded badges */}
+  <section class="border-y border-line bg-surface-2/60 py-12 lg:py-16" id="admission">
+    <div class="shell">
+      <h2 class="text-[clamp(1.5rem,3vw,2rem)] leading-snug">{admitsCopy.matrix.heading}</h2>
+      <p class="mt-2.5 max-w-[66ch] text-[15.5px] leading-[1.7] text-muted">
+        {admitsCopy.matrix.intro}
+      </p>
 
-    <ol class="mt-8 border-t border-line">
-      {
-        copy.factors.items.map((f, i) => (
-          <li class="grid gap-3 border-b border-line py-7 sm:grid-cols-[76px_minmax(0,1fr)_minmax(0,0.9fr)] sm:gap-6">
-            <span class="tnum text-[13px] font-semibold text-accent">{String(i + 1).padStart(2, '0')}</span>
-            <div class="min-w-0">
-              <h3 class="text-[19px] leading-snug">{f.q}</h3>
-              <p class="mt-2 max-w-[58ch] text-[15px] leading-[1.7] text-muted">{f.a}</p>
-            </div>
-            <p class="text-[14px] leading-[1.7] text-muted sm:border-l sm:border-line sm:pl-6">{f.test}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section class="shell pb-16" id="notes">
-    <DestinationNotes />
-  </section>
-
-  <section class="shell pb-16" id="admission">
-    <h2 class="text-[clamp(1.5rem,3vw,2rem)] leading-snug">{admitsCopy.matrix.heading}</h2>
-    <p class="mt-3 max-w-[64ch] text-[16px] leading-[1.7] text-muted">
-      {admitsCopy.matrix.intro}
-    </p>
-
-    <div class="mt-7">
-      {
-        rows.length > 0 ? (
-          <AdmissionTable rows={rows} />
-        ) : (
-          <EmptyState title={copy.picker.emptyTitle} body={copy.picker.emptyBody} />
-        )
-      }
-    </div>
-  </section>
-
-  <section class="shell pb-16" id="dimensions">
-    <div class="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-      <div>
-        <h2 class="text-[clamp(1.5rem,3vw,2rem)] leading-snug">{copy.dimensions.heading}</h2>
-        <p class="mt-3 text-[16px] leading-[1.7] text-muted">
-          {copy.dimensions.paraA}
-        </p>
-        <p class="mt-4 text-[15px] leading-[1.7] text-muted">
-          {copy.dimensions.paraB}
-        </p>
-        <a href={localizedPath(lang, '/editorial-policy')} class="textlink mt-6">
-          {copy.dimensions.link}
-          <Icon name="arrow-right" size={16} />
-        </a>
+      <div class="mt-7 rounded-(--radius-card) border border-line bg-surface p-4 sm:p-6">
+        {
+          rows.length > 0 ? (
+            <AdmissionTable rows={rows} />
+          ) : (
+            <EmptyState title={copy.picker.emptyTitle} body={copy.picker.emptyBody} />
+          )
+        }
       </div>
 
-      <ol class="border-t border-line">
-        {
-          copy.dimensions.items.map((d, i) => (
-            <li class="grid grid-cols-[34px_minmax(0,1fr)] gap-3 border-b border-line py-4">
-              <span class="tnum text-[13px] font-semibold text-accent">{String(i + 1).padStart(2, '0')}</span>
-              <div class="min-w-0">
-                <h3 class="text-[16px] leading-snug font-medium">{d.q}</h3>
-                <p class="mt-1 text-[15px] leading-[1.6] text-muted">{d.ask}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
+      <p class="mt-5 max-w-[70ch] border-l-2 border-brand-fg pl-4 text-[14px] leading-[1.7] text-muted">
+        {copy.notice}
+      </p>
     </div>
   </section>
 
-  <section class="shell pb-16" id="models">
-    <h2 class="text-[clamp(1.5rem,3vw,2rem)] leading-snug">{copy.models.heading}</h2>
-    <p class="mt-3 max-w-[64ch] text-[16px] leading-[1.7] text-muted">
-      {copy.models.intro}
-    </p>
+  {/* 3. Folded Methodology & Deep Reference Panels (all text & anchors preserved) */}
+  <section class="shell py-12 lg:py-16" aria-labelledby="dest-ref-h">
+    <h2 id="dest-ref-h" class="text-[clamp(1.45rem,2.6vw,2rem)] leading-snug">{foldMeta.heading}</h2>
 
-    <div class="mt-8 grid gap-6 xl:grid-cols-3">
-      {
-        models.map((m, i) => (
-          <article class="card p-6">
-            <p class="tnum text-[13px] font-semibold tracking-[0.14em] text-accent">{String(i + 1).padStart(2, '0')}</p>
-            <h3 class="mt-2 text-[19px] leading-snug">{m.name}</h3>
-            <p class="mt-1.5 text-[14px] leading-relaxed text-muted">{m.where}</p>
-            <p class="mt-4 text-[15px] leading-[1.7] text-text">{m.plan}</p>
-            <ul class="mt-5 space-y-4 border-t border-line pt-5">
-              {m.cited.map((p) => (
-                <li>
-                  <p class="text-[15px] leading-[1.65]">{p.text}</p>
-                  <p class="mt-1.5 text-[13px] leading-relaxed text-muted">
-                    <a href={p.cite.url} rel="noopener noreferrer" target="_blank" class="link-underlined text-[13px]">
-                      {p.cite.publisher}
-                    </a>
-                    <span class="tnum ml-1.5">
-                      {fill(copy.models.cite, {
-                        published: formatDate(p.cite.publishedOn, lang),
-                        verified: formatDate(p.cite.verifiedOn, lang),
-                      })}
-                    </span>
-                  </p>
+    <div class="mt-6 space-y-3.5">
+      <details class="fold-panel scroll-mt-24" id="factors">
+        <summary class="fold-summary">
+          <span class="text-[17px] font-semibold text-text">{copy.factors.heading}</span>
+          <Icon name="chevron-down" size={20} class="fold-chevron" />
+        </summary>
+        <div class="border-t border-line px-5 pb-6 pt-2 sm:px-6">
+          <ol>
+            {
+              copy.factors.items.map((f, i) => (
+                <li class="grid gap-3 border-b border-line py-5 last:border-b-0 sm:grid-cols-[54px_minmax(0,1fr)_minmax(0,0.85fr)] sm:gap-5">
+                  <span class="tnum text-[13px] font-semibold text-accent">{String(i + 1).padStart(2, '0')}</span>
+                  <div class="min-w-0">
+                    <h3 class="text-[17px] font-semibold leading-snug">{f.q}</h3>
+                    <p class="mt-1.5 text-[14.5px] leading-[1.7] text-muted">{f.a}</p>
+                  </div>
+                  <p class="text-[14px] leading-[1.7] text-muted sm:border-l sm:border-line sm:pl-5">{f.test}</p>
                 </li>
-              ))}
-            </ul>
-          </article>
-        ))
-      }
+              ))
+            }
+          </ol>
+        </div>
+      </details>
+
+      <details class="fold-panel scroll-mt-24" id="models">
+        <summary class="fold-summary">
+          <span class="text-[17px] font-semibold text-text">{copy.models.heading}</span>
+          <Icon name="chevron-down" size={20} class="fold-chevron" />
+        </summary>
+        <div class="border-t border-line p-5 sm:p-6">
+          <div class="grid gap-5 xl:grid-cols-3">
+            {
+              models.map((m, i) => (
+                <article class="rounded-(--radius) border border-line bg-paper/70 p-5">
+                  <p class="tnum text-[12.5px] font-semibold tracking-[0.12em] text-accent">{String(i + 1).padStart(2, '0')}</p>
+                  <h3 class="mt-1.5 text-[18px] font-semibold leading-snug">{m.name}</h3>
+                  <p class="mt-1 text-[13.5px] leading-relaxed text-muted">{m.where}</p>
+                  <p class="mt-3 text-[14.5px] leading-[1.7] text-text">{m.plan}</p>
+                  <ul class="mt-4 space-y-3 border-t border-line pt-4">
+                    {m.cited.map((p) => (
+                      <li>
+                        <p class="text-[14px] leading-[1.65]">{p.text}</p>
+                        <p class="mt-1 text-[12.5px] leading-relaxed text-muted">
+                          <a href={p.cite.url} rel="noopener noreferrer" target="_blank" class="link-underlined text-[12.5px]">
+                            {p.cite.publisher}
+                          </a>
+                          <span class="tnum ml-1.5">
+                            {fill(copy.models.cite, {
+                              published: formatDate(p.cite.publishedOn, lang),
+                              verified: formatDate(p.cite.verifiedOn, lang),
+                            })}
+                          </span>
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </details>
+
+      <details class="fold-panel scroll-mt-24" id="dimensions">
+        <summary class="fold-summary">
+          <span class="text-[17px] font-semibold text-text">{foldMeta.standardsTitle}</span>
+          <Icon name="chevron-down" size={20} class="fold-chevron" />
+        </summary>
+        <div class="border-t border-line p-5 sm:p-6">
+          <div class="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+            <div>
+              <h3 class="text-[18px] font-semibold">{copy.dimensions.heading}</h3>
+              <p class="mt-2.5 text-[15px] leading-[1.7] text-muted">{copy.dimensions.paraA}</p>
+              <p class="mt-3 text-[14.5px] leading-[1.7] text-muted">{copy.dimensions.paraB}</p>
+              <a href={localizedPath(lang, '/editorial-policy')} class="textlink mt-5">
+                {copy.dimensions.link}
+                <Icon name="arrow-right" size={15} />
+              </a>
+
+              <div class="mt-7 border-t border-line pt-6">
+                <h4 class="text-[16px] font-semibold">{copy.why.heading}</h4>
+                <p class="mt-2 text-[14.5px] leading-[1.7] text-muted">{copy.why.body}</p>
+                <p class="mt-4 text-[15px] font-semibold text-text">{copy.why.readTitle}</p>
+                <p class="mt-1.5 text-[14.5px] leading-[1.7] text-muted">{copy.why.readBody}</p>
+                <a href={localizedPath(lang, '/guides/surrogacy-legal-considerations')} class="textlink mt-4">
+                  {copy.why.link}
+                  <Icon name="arrow-right" size={15} />
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <ol class="border-t border-line">
+                {
+                  copy.dimensions.items.map((d, i) => (
+                    <li class="grid grid-cols-[32px_minmax(0,1fr)] gap-3 border-b border-line py-3.5">
+                      <span class="tnum text-[13px] font-semibold text-accent">{String(i + 1).padStart(2, '0')}</span>
+                      <div class="min-w-0">
+                        <h4 class="text-[15.5px] font-semibold leading-snug">{d.q}</h4>
+                        <p class="mt-1 text-[14px] leading-[1.6] text-muted">{d.ask}</p>
+                      </div>
+                    </li>
+                  ))
+                }
+              </ol>
+
+              <div class="mt-6">
+                <h4 class="text-[16px] font-semibold">{copy.standard.heading}</h4>
+                <ul class="mt-3 space-y-2">
+                  {
+                    copy.standard.items.map((s) => (
+                      <li class="flex gap-2.5 text-[14px] leading-[1.65] text-muted">
+                        <Icon name="check" size={15} class="mt-1 shrink-0 text-brand-fg" />
+                        <span>{s}</span>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="fold-panel scroll-mt-24" id="questions">
+        <summary class="fold-summary">
+          <span class="text-[17px] font-semibold text-text">{foldMeta.notesTitle}</span>
+          <Icon name="chevron-down" size={20} class="fold-chevron" />
+        </summary>
+        <div class="space-y-8 border-t border-line p-5 sm:p-6">
+          <div>
+            <h3 class="text-[18px] font-semibold">{copy.questions.heading}</h3>
+            <p class="mt-2 max-w-[62ch] text-[15px] leading-[1.7] text-muted">{copy.questions.intro}</p>
+            <ol class="mt-5 space-y-2.5">
+              {
+                copy.questions.items.map((q, i) => (
+                  <li class="flex gap-3">
+                    <span class="tnum shrink-0 text-[13px] font-semibold text-accent">{String(i + 1).padStart(2, '0')}</span>
+                    <p class="text-[15px] leading-[1.65]">{q}</p>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="mt-5 text-[14.5px] leading-[1.7] text-muted">{copy.questions.footnote}</p>
+            <a href={localizedPath(lang, '/tools/destination-research-checklist')} class="btn-primary mt-4 text-sm">
+              {copy.questions.cta}
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+
+          <div class="scroll-mt-24 border-t border-line pt-6" id="notes">
+            <DestinationNotes />
+          </div>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section class="shell pb-16" id="questions">
-    <div class="card bg-surface-2 p-6 sm:p-8">
-      <h2 class="text-[clamp(1.5rem,3vw,2rem)] leading-snug">{copy.questions.heading}</h2>
-      <p class="mt-3 max-w-[62ch] text-[16px] leading-[1.7] text-muted">
-        {copy.questions.intro}
-      </p>
-      <ol class="mt-6 space-y-3">
-        {
-          copy.questions.items.map((q, i) => (
-            <li class="flex gap-4">
-              <span class="tnum shrink-0 text-[13px] font-semibold text-accent">{String(i + 1).padStart(2, '0')}</span>
-              <p class="text-[16px] leading-[1.65]">{q}</p>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="mt-6 text-[15px] leading-[1.7] text-muted">
-        {copy.questions.footnote}
-      </p>
-      <a href={localizedPath(lang, '/tools/destination-research-checklist')} class="btn-primary mt-5">
-        {copy.questions.cta}
-        <Icon name="arrow-right" size={16} />
-      </a>
-    </div>
-  </section>
-
-  <section class="shell pb-16" id="next">
-    <h2 class="text-[clamp(1.5rem,3vw,2rem)] leading-snug">{copy.next.heading}</h2>
-    <ul class="mt-6 grid gap-5 sm:grid-cols-2">
+  {/* 4. Next Steps & 1-on-1 Consultation Band */}
+  <section class="shell pb-12" id="next">
+    <h2 class="text-[clamp(1.45rem,2.6vw,1.9rem)] leading-snug">{copy.next.heading}</h2>
+    <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
         copy.next.items.map((n, i) => (
           <li>
             <a href={localizedPath(lang, NEXT_HREFS[i])} class="card card-hover block h-full p-5">
-              <span class="text-[16px] font-medium">{n.label}</span>
-              <span class="mt-1.5 block text-[15px] leading-[1.6] text-muted">{n.body}</span>
+              <span class="text-[16px] font-semibold text-text">{n.label}</span>
+              <span class="mt-1.5 block text-[14px] leading-[1.6] text-muted">{n.body}</span>
             </a>
           </li>
         ))
@@ -398,7 +427,7 @@ const jsonLd = [
   </section>
 
   <section class="shell pb-16">
-    <div class="band-brand rounded-(--radius) px-6 py-8 sm:px-8">
+    <div class="band-brand rounded-(--radius-card) px-6 py-8 sm:px-8">
       <h2 class="text-[clamp(1.4rem,2.6vw,1.8rem)] leading-snug">{copy.band.heading}</h2>
       <p class="mt-3 max-w-[62ch] text-[16px] leading-[1.7] text-band-muted">
         {copy.band.body}
@@ -411,37 +440,4 @@ const jsonLd = [
       </div>
     </div>
   </section>
-
-  <section class="shell pb-20">
-    <div class="grid gap-8 border-t border-line pt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-      <div>
-        <h2 class="text-[20px]">{copy.standard.heading}</h2>
-        <ul class="mt-4 space-y-2.5">
-          {
-            copy.standard.items.map((s) => (
-              <li class="flex gap-3 text-[15px] leading-[1.65] text-muted">
-                <span class="mt-2 h-1 w-4 shrink-0 bg-accent" aria-hidden="true"></span>
-                <span>{s}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div>
-        <h2 class="text-[20px]">{copy.why.heading}</h2>
-        <p class="mt-3 text-[15px] leading-[1.7] text-muted">
-          {copy.why.body}
-        </p>
-        <h3 class="mt-7 text-[17px]">{copy.why.readTitle}</h3>
-        <p class="mt-2 text-[15px] leading-[1.7] text-muted">
-          {copy.why.readBody}
-        </p>
-        <a href={localizedPath(lang, '/guides/surrogacy-legal-considerations')} class="textlink mt-5">
-          {copy.why.link}
-          <Icon name="arrow-right" size={16} />
-        </a>
-      </div>
-    </div>
-  </section>
 </PageLayout>
-

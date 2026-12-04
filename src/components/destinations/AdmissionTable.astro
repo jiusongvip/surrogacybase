@@ -75,21 +75,28 @@ for (const row of rows) {
             {ADMISSION_FAMILIES.map((family) => {
               const admission = admissionFor(row.data.admits, family);
               if (!admission) {
-                return <td class="border-b border-line py-3 pr-4 align-top text-muted">{copy.cell.none}</td>;
+                return (
+                  <td class="border-b border-line py-3 pr-4 align-top">
+                    <span class="badge-status badge-none">{copy.cell.none}</span>
+                  </td>
+                );
               }
+              const badgeStyle =
+                admission.status === 'open'
+                  ? 'badge-status badge-open'
+                  : admission.status === 'conditional'
+                    ? 'badge-status badge-cond'
+                    : 'badge-status badge-closed';
               return (
-                <td
-                  class:list={[
-                    'border-b border-line py-3 pr-4 align-top',
-                    admission.status === 'closed' ? 'text-flag' : 'text-text',
-                  ]}
-                >
-                  {copy.cell[admission.status]}
-                  {markers.get(`${row.data.code}:${family}`) !== undefined && (
-                    <sup class="tnum ml-0.5 text-[12px] font-medium text-accent">
-                      {markers.get(`${row.data.code}:${family}`)}
-                    </sup>
-                  )}
+                <td class="border-b border-line py-3 pr-4 align-top">
+                  <span class={badgeStyle}>
+                    {copy.cell[admission.status]}
+                    {markers.get(`${row.data.code}:${family}`) !== undefined && (
+                      <sup class="tnum ml-0.5 text-[11px] font-semibold">
+                        {markers.get(`${row.data.code}:${family}`)}
+                      </sup>
+                    )}
+                  </span>
                 </td>
               );
             })}

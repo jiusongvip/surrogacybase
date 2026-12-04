@@ -69,19 +69,19 @@ export const CHECKLISTS: Checklist[] = [
         title: 'Destination Research Checklist',
         description:
           'The questions to answer for each destination on a surrogacy shortlist: eligibility, parentage, nationality, medical scope, money, presence and disputes.',
-        h1: 'Destination research checklist',
+        h1: 'Questions to clear before you pick a country',
         purpose:
-          'What you do here: put the questions below to the local lawyer, clinic or agency for one candidate destination at a time.',
+          'Take one country at a time and put these questions in writing to the local lawyer, clinic, or agency.',
         howTo: [
-          'Pick one candidate destination. Use one copy of this list for each place.',
-          'Download the file and send the questions out, asking for answers in writing.',
-          'Write each answer back beside its question, with the name and the date. Leave a question blank until it is answered.',
+          'Pick one country. Use a separate copy for each place you’re weighing.',
+          'Download the sheet and send the questions out, asking for written replies.',
+          'Write each answer back next to its question with the person’s name and date. Leave it blank until they actually answer.',
         ],
-        note: 'Nothing is collected here and no one is contacted for you: the questions are the whole of it, and the answers belong in the file you download.',
+        note: 'Nothing gets collected here and nobody is contacted for you. The file stays on your side.',
         closing: {
-          heading: 'Where the answers belong',
+          heading: 'Keep the blanks visible',
           body:
-            'A list of questions cannot stand in for an opinion. Who may commission, who the child is at birth, and what the money covers get answered by someone who has read your facts. The lines still blank in the file are the work left to do.',
+            'A checklist can’t replace a local lawyer. Who qualifies, whose name goes on the birth certificate, and what the money covers all have to come from someone who has seen your actual facts. Every box still empty in your file is a gap you haven’t closed yet.',
         },
         links: ['Browse the destination records', 'The four legal questions to settle first'],
       },
@@ -89,32 +89,32 @@ export const CHECKLISTS: Checklist[] = [
         title: '目的地研究清单',
         description:
           '每一候选目的地均须获得答复的问题：资格、亲权、国籍、医疗范围、资金、本人停留，以及争议的处理途径。',
-        h1: '目的地研究清单',
-        purpose: '本页用途：每次仅针对一个候选目的地，将下述问题提交给当地的律师、诊所或机构。',
+        h1: '定国家之前，先发给当地律师和机构的 33 个问题',
+        purpose: '一次只对准一个备选国家，把下面这些问题发给当地律师、诊所或机构，请对方书面回复。',
         howTo: [
-          '首先确定一个候选目的地，每份清单仅对照一处。',
-          '下载文件并发出上述问题，要求以书面答复。',
-          '将答复记录于对应问题旁，并写明答复人姓名与日期。未获得答复的题目保持空白。',
+          '先挑一个备选国家，每个国家单独存一份清单，别混在一起。',
+          '下载下来发给对方，尽量要求用邮件或文字回复，别只靠语音聊。',
+          '收到答复后顺手记在对应问题旁边，写清谁回的、哪天回的；没回明白的就先空着。',
         ],
-        note: '此处不收集任何信息，亦不代您联系任何一方：问题本身即为全部内容，答复应填入您下载的那份文件。',
+        note: '这里不收集你的信息，也不会替你联系任何人，清单和答复全留在你自己手里。',
         closing: {
-          heading: '答复应记录于何处',
+          heading: '空着的那几行，就是还没办完的事',
           body:
-            '一份问题清单无法替代一项意见：何者可以委托、孩子于出生时归于何人、资金涵盖至何范围，均须由阅读过您实际情况的人作出判断。文件之中仍然空白的那几行，即为尚未完成的工作。',
+            '清单代替不了专业意见。你符不符合资格、出生证写谁、这笔钱到底包到哪儿，都得让看过你具体情况的当地律师和诊所给准话。文件里一直填不上的那几行，恰恰最不该糊弄过去。',
         },
-        links: ['查看目的地记录', '最应先确定的四个法律问题'],
+        links: ['看各国档案', '选国家前最先定下的四个法律问题'],
       },
     },
     groups: [
       {
         id: 'eligibility',
         title: {
-          en: 'Who may commission, and whether we are inside that',
-          zh: '谁得以委托，以及我方是否属于该范围',
+          en: 'Who qualifies, and whether you actually fit',
+          zh: '当地允许谁办，以及你到底算不算在里面',
         },
         hint: {
-          en: 'A rule often names some family types plainly and leaves others to draft text. Find out which one you are in.',
-          zh: '规则对某些家庭类型往往表述明确，对另一些则仅存在于草案文字之中。应予厘清的是您所属的那一类。',
+          en: 'Some family setups are spelled out right in the statute; others sit in a grey zone. Find out which side you’re on.',
+          zh: '有些家庭类型在法条里写得明明白白，有些则卡在模糊地带，得先弄清自己落在哪一边。',
         },
         items: [
           {
@@ -156,10 +156,10 @@ export const CHECKLISTS: Checklist[] = [
       },
       {
         id: 'parentage',
-        title: { en: 'Who the child belongs to at birth', zh: '孩子于出生时归于何人' },
+        title: { en: 'Who the law calls the parents at birth', zh: '孩子生下来那天，法律算谁的' },
         hint: {
-          en: 'Parentage and nationality are two different questions that people routinely merge into one.',
-          zh: '亲权与国籍系两项不同的问题，实践中却常被合而为一。',
+          en: 'Parentage and nationality are two separate legal questions, even though people keep mixing them up.',
+          zh: '亲权和国籍是两码事，很多人聊着聊着就混在一起了。',
         },
         items: [
           {
@@ -201,7 +201,7 @@ export const CHECKLISTS: Checklist[] = [
       },
       {
         id: 'nationality',
-        title: { en: 'Nationality, documents and getting home', zh: '国籍、文件与回国' },
+        title: { en: 'Passport, citizenship, and flying home', zh: '国籍、护照和带孩子回国' },
         items: [
           {
             id: 'basis',
@@ -242,7 +242,7 @@ export const CHECKLISTS: Checklist[] = [
       },
       {
         id: 'medical',
-        title: { en: 'What the medical program actually covers', zh: '医疗方案实际涵盖的范围' },
+        title: { en: 'What the clinic package actually includes', zh: '医疗方案到底包到哪儿' },
         items: [
           {
             id: 'clinic',
@@ -283,10 +283,10 @@ export const CHECKLISTS: Checklist[] = [
       },
       {
         id: 'money',
-        title: { en: 'Money, stages and what comes back', zh: '资金、阶段与可退回的部分' },
+        title: { en: 'Payments, milestones, and refunds', zh: '钱怎么分批付，退不退得回来' },
         hint: {
-          en: 'Ask about money by stage: which payment falls due when, which parts come back, and who holds the account.',
-          zh: '资金须按阶段询问：每一笔于何时到期、哪些可予退回、账户由何人持有。',
+          en: 'Ask by milestone: when each chunk is due, what comes back if you stop, and whose account holds it in the meantime.',
+          zh: '钱一定要按节点问：每笔什么时候付、中途停了退多少、没花之前存在谁的名下。',
         },
         items: [
           {
@@ -328,7 +328,7 @@ export const CHECKLISTS: Checklist[] = [
       },
       {
         id: 'presence',
-        title: { en: 'Being there, and for how long', zh: '本人到场，以及停留时长' },
+        title: { en: 'How many trips you’ll need to make', zh: '本人得飞几趟，每次待多久' },
         items: [
           {
             id: 'attendance',
@@ -363,8 +363,8 @@ export const CHECKLISTS: Checklist[] = [
       {
         id: 'advice',
         title: {
-          en: 'Independent advice and what happens in a dispute',
-          zh: '独立意见，以及发生争议时的处理方式',
+          en: 'Independent lawyers, and what happens if things go sideways',
+          zh: '独立律师，以及真闹出纠纷怎么收场',
         },
         items: [
           {
@@ -409,19 +409,19 @@ export const CHECKLISTS: Checklist[] = [
         title: 'Agency Question Checklist',
         description:
           'Questions to put to a surrogacy agency in writing before signing: fee scope, payment stages, refunds, screening, legal work, and what happens if a cycle fails.',
-        h1: 'Agency question checklist',
+        h1: '31 questions to ask an agency in writing before you sign',
         purpose:
-          'What you do here: before you sign anything, get written answers to the questions below from an agency you are weighing.',
+          'Before you sign anything or wire a deposit, get written answers to these from whichever agency you’re considering.',
         howTo: [
-          'Pick one agency you are considering.',
-          'Download the file and put the questions to them in your own words.',
-          'Write each answer back beside its question, with the name and the date. Leave a question blank until it is answered.',
+          'Pick one agency you’re seriously weighing.',
+          'Download the list and ask them in your own words, by email or text.',
+          'Copy their answers next to each question with the person’s name and date. If they dodge one, leave it blank.',
         ],
-        note: 'Nothing you write here is stored, and no firm is contacted for you.',
+        note: 'Nothing you type is saved on our end, and we don’t reach out to any agency for you.',
         closing: {
-          heading: 'Then put the answers next to the numbers',
+          heading: 'Now line their answers up against the quote',
           body:
-            'With the answers written back in, a quote stops being an explanation and becomes a document to check line by line. Two quotes entered into the comparison tool sit on the same nine cost lines, and the lines still without a number show themselves.',
+            'Once you have written replies, a quote stops being a sales pitch and turns into something you can actually audit. Drop two quotes into the comparison tool next and see which lines are still missing.',
         },
         links: ['Compare the quotes', 'What a contract should state'],
       },
@@ -429,29 +429,29 @@ export const CHECKLISTS: Checklist[] = [
         title: '机构提问清单',
         description:
           '签约之前应要求代孕机构书面答复的问题：费用范围、付款阶段、退款安排、筛查、法律工作，以及周期失败之后的处理方式。',
-        h1: '机构提问清单',
-        purpose: '本页用途：在签署任何协议之前，要求您正在考虑的一家机构就下列问题作出书面答复。',
+        h1: '签合同之前，让机构书面答复这 31 个问题',
+        purpose: '签任何协议或者打定金之前，先挑一家你在考虑的机构，把下面这些问题发过去要书面回答。',
         howTo: [
-          '首先确定一家您正在考虑的机构。',
-          '下载文件，以您自己的表述发出上述问题。',
-          '将每条答复记录于对应问题旁，并写明答复人姓名与日期。未获得答复的题目保持空白。',
+          '每次只针对一家真打算谈下去的机构。',
+          '下载下来，换成你自己的语气用邮件或微信发过去。',
+          '把对方的回答记在对应题目旁边，标好回复人和日期；对方绕过去没正面答的，就先空着。',
         ],
-        note: '您在此填写的内容不会被存储，本站亦不会代您联系相关机构。',
+        note: '你填的内容我们不存，也不会替你去联系任何机构。',
         closing: {
-          heading: '再将答复与金额并列',
+          heading: '答复拿齐之后，再去对照报价单',
           body:
-            '将答复逐项记录之后，一份报价即不再只是一段说明，而成为一份可逐行核对的文件。两份报价填入对比工具后，会落在同一组九项成本之上；仍无数字的那几行会自行显现。',
+            '有了白纸黑字的回复，报价单才不再是口头宣传，而是能逐行核对的账本。接下来把两份报价填进对比工具里，还缺数字的那几行自己就会冒出来。',
         },
-        links: ['对比这些报价', '合同应当写明什么'],
+        links: ['去对比两份报价', '合同里该写明什么'],
       },
     },
     groups: [
       {
         id: 'scope',
-        title: { en: 'What the fee buys, and who does the work', zh: '费用涵盖的内容，以及由谁执行工作' },
+        title: { en: 'What the agency fee actually pays for', zh: '机构费到底买到了什么，活又是谁干' },
         hint: {
-          en: 'Two firms can describe a program almost identically out loud. Written down, their “included” turns out to cover different things.',
-          zh: '两家机构口头介绍方案时可能近乎一致；落成书面之后才会发现，两项「包含」各自涵盖的项目并不相同。',
+          en: 'Two agencies can sound identical on a phone call. Put it on paper and "included" turns out to mean very different things.',
+          zh: '两家机构电话里听着几乎一模一样，落到纸上才发现，大家嘴里的“包含”根本不是一个范围。',
         },
         items: [
           {
@@ -493,7 +493,7 @@ export const CHECKLISTS: Checklist[] = [
       },
       {
         id: 'money',
-        title: { en: 'Money, stages and what comes back', zh: '资金、阶段与可退回的部分' },
+        title: { en: 'Where the money sits, and when it comes back', zh: '钱存在哪，中途停了能退多少' },
         items: [
           {
             id: 'estimate',
@@ -534,10 +534,10 @@ export const CHECKLISTS: Checklist[] = [
       },
       {
         id: 'surrogate',
-        title: { en: 'The surrogate’s own position', zh: '代孕者自身的处境' },
+        title: { en: 'How they recruit, screen, and treat the surrogate', zh: '代孕者是怎么招来、怎么筛查、又怎么谈条件的' },
         hint: {
-          en: 'A program is usually judged by what a firm does when one of these actually happens.',
-          zh: '一项方案的优劣，通常须待这几种情形实际发生之后方能判断。',
+          en: 'Every agency looks great before anything goes wrong. You usually find out how they operate when one of these comes up.',
+          zh: '顺风顺水的时候每家机构都挺客气，真出下面这些情况时，才能看出它到底怎么办事。',
         },
         items: [
           {
@@ -579,7 +579,7 @@ export const CHECKLISTS: Checklist[] = [
       },
       {
         id: 'medical',
-        title: { en: 'The medical program and its limits', zh: '医疗方案及其限度' },
+        title: { en: 'Which clinic does the work, and where the package caps out', zh: '哪家诊所做医疗，套餐最多包几次' },
         items: [
           {
             id: 'clinic',
@@ -613,7 +613,7 @@ export const CHECKLISTS: Checklist[] = [
       },
       {
         id: 'legal',
-        title: { en: 'Legal work, and who instructs whom', zh: '法律工作，以及谁委托谁' },
+        title: { en: 'Who the lawyers actually represent', zh: '律师到底代表谁说话' },
         items: [
           {
             id: 'firms',
@@ -647,7 +647,7 @@ export const CHECKLISTS: Checklist[] = [
       },
       {
         id: 'failure',
-        title: { en: 'When a cycle fails or the program ends', zh: '周期失败或方案终止时' },
+        title: { en: 'If a transfer fails, or the whole thing falls through', zh: '移植没成，或者项目半路停了怎么办' },
         items: [
           {
             id: 'no-pregnancy',
@@ -681,10 +681,10 @@ export const CHECKLISTS: Checklist[] = [
       },
       {
         id: 'evidence',
-        title: { en: 'Claims you can check', zh: '可供核实的说法' },
+        title: { en: 'Things you can check without taking their word for it', zh: '不用听他们口头说，你自己就能核实的几件事' },
         hint: {
-          en: 'A figure a firm quotes about itself is advertising. Write it down anyway, and put beside it something you can check without going back to them.',
-          zh: '机构述及自身时给出的数字属于宣传性质。仍应将其记录在案，并于旁侧附一项无须再向对方询问即可核对的材料。',
+          en: 'Any number an agency quotes about itself is marketing. Write it down anyway, then ask for something independent you can check.',
+          zh: '机构自己报的成绩单本质上都是广告。顺手记下来，再要一样不用再问他们、你自己就能查到的东西放旁边。',
         },
         items: [
           {

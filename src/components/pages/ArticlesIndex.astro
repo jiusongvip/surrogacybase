@@ -1,4 +1,11 @@
 ---
+/*
+ * Guides index (/guides and /zh/guides).
+ *
+ * Shows a concise 6-article starter path + direct links to the two downloadable checklists
+ * (agency & destination question checklists), followed ONCE by the full library grouped cleanly
+ * by topic with quick topic jump anchors. Eliminates the old 29-article double listing.
+ */
 import PageLayout from '@/layouts/PageLayout.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -7,177 +14,180 @@ import EmptyState from '@/components/ui/EmptyState.astro';
 import { langFromPath, localizedPath } from '@/i18n/paths';
 import { UI, TOPIC_LABELS, TOPIC_BLURBS } from '@/i18n/ui';
 import { contentImage } from '@/data/content-images';
-import { pathOf, getGuides, resolveRefs, refKeyOf } from '@/lib/content';
+import { pathOf, getGuides, resolveRefs } from '@/lib/content';
 
 const lang = langFromPath(Astro.url.pathname);
 const copy = UI[lang].pages.articles;
+const lp = (path: string) => localizedPath(lang, path);
 
-/* The same four topics the homepage module uses, so the two cannot disagree about how a piece is
- * filed. Articles with no topic are left out of every group here; every live piece has one. */
-const topicOrder = ['legal', 'choice', 'process', 'cost'];
-
-/* Guides and explainers are one collection now, so a single call returns the whole library. The
- * paths below are curated reading orders; everything else is grouped by the question it answers. */
+const topicOrder = ['cost', 'legal', 'choice', 'process'] as const;
 const articles = await getGuides(lang);
 
-/* Four reading orders, one per situation a reader arrives in. Between them they cover every
- * published piece, because a path that leaves two thirds of the library out is a table of
- * contents rather than a route: the reader who follows one to the end still has no idea what
- * they have not seen. Each order is the sequence in which the questions actually come up. */
-const PATH_REFS = [
-  [
-    'guides/why-no-average-surrogacy-cost',
-    'guides/surrogacy-cost-by-country',
-    'guides/surrogacy-compensation-and-payment',
-    'guides/surrogacy-costs-outside-a-quote',
-    'guides/surrogacy-cost',
-    'guides/surrogacy-escrow-accounts-and-payment-stages',
-    'guides/surrogacy-quote-insurance',
-    'guides/surrogacy-refund-guarantee',
-  ],
-  [
-    'guides/surrogacy-law-questions-by-destination',
-    'guides/surrogacy-legal-considerations',
-    'guides/surrogacy-law-changes-by-date',
-    'guides/kazakhstan-surrogacy-ban-for-foreigners',
-    'guides/surrogacy-contracts-in-georgia',
-    'guides/colombia-surrogacy-laws-and-parentage',
-    'guides/uk-parental-order-six-month-limit',
-    'guides/birth-certificate-after-surrogacy-abroad',
-    'guides/bringing-your-child-home',
-  ],
-  [
-    'guides/choosing-a-surrogacy-agency',
-    'guides/surrogacy-clinic-vs-agency',
-    'guides/how-to-read-a-carrier-profile',
-    'guides/egg-sperm-and-surrogate-options',
-    'guides/anonymous-egg-donor-information',
-    'guides/fertility-tests-at-a-new-clinic',
-    'guides/male-fertility-checks-before-surrogacy',
-    'guides/documents-before-embryo-transfer',
-  ],
-  [
-    'guides/surrogacy-process',
-    'guides/how-to-read-a-clinic-published-success-rate',
-    'guides/surrogacy-success-rates-40177-transfers',
-    'guides/failed-surrogacy-cycle',
-    'guides/changing-clinics-after-a-failed-transfer',
-  ],
+/* Six curated starter guides covering the four core decisions without repeating all 29 articles. */
+const STARTER_REFS = [
+  'guides/surrogacy-process',
+  'guides/surrogacy-cost',
+  'guides/surrogacy-costs-outside-a-quote',
+  'guides/surrogacy-legal-considerations',
+  'guides/choosing-a-surrogacy-agency',
+  'guides/bringing-your-child-home',
 ];
+const starterEntries = await resolveRefs(STARTER_REFS, lang);
 
-/* The comment above is a claim about coverage, and a claim kept only in a comment stops being
- * true the next time someone publishes. Checking it here fails the build at the one moment the
- * omission is cheap to fix, naming the piece no route reaches rather than letting it sit in the
- * index as a card nobody clicks. */
-const routed = new Set(PATH_REFS.flat());
-const unrouted = articles.filter((entry) => !routed.has(refKeyOf(entry)));
-if (unrouted.length > 0) {
-  throw new Error(`no reading path reaches ${unrouted.map((entry) => entry.id).join(', ')}`);
-}
+const uiExtra =
+  lang === 'zh'
+    ? {
+        starterHeading: '如果刚进来，先看这六篇就够',
+        checklistHeading: '签约和选国家前，直接拿去发给对方的两份清单',
+        checklistItems: [
+          {
+            title: '发给机构的 31 个书面问题',
+            body: '从费用明细、资金托管、代孕者筛查到移植失败怎么处理，直接发给机构要白纸黑字的回复。',
+            href: '/tools/agency-question-checklist',
+            cta: '打开机构提问清单',
+          },
+          {
+            title: '发给当地律师的 33 个考察问题',
+            body: '资格、亲权、回国护照、医疗范围和出行停留全列好了，适合直接发给当地律师一条条核实。',
+            href: '/tools/destination-research-checklist',
+            cta: '打开目的地研究清单',
+          },
+        ],
+      }
+    : {
+        starterHeading: 'New here? Read these six first',
+        checklistHeading: 'Two question lists to send in writing before you sign anything',
+        checklistItems: [
+          {
+            title: '31 questions to ask an agency',
+            body: 'Fees, escrow control, surrogate screening, and what happens after a failed cycle, ready to paste into an email.',
+            href: '/tools/agency-question-checklist',
+            cta: 'Open agency checklist',
+          },
+          {
+            title: 'Destination research checklist (33 questions)',
+            body: 'Covers eligibility, parentage, travel documents, medical scope, and attendance rules to verify with a local lawyer.',
+            href: '/tools/destination-research-checklist',
+            cta: 'Open destination checklist',
+          },
+        ],
+      };
 
-const paths = (
-  await Promise.all(
-    PATH_REFS.map(async (refs, i) => ({ ...copy.paths[i], entries: await resolveRefs(refs, lang) })),
-  )
-).filter((path) => path.entries.length > 0);
+const groupedTopics = topicOrder
+  .map((t) => ({
+    key: t,
+    label: TOPIC_LABELS[lang][t],
+    blurb: TOPIC_BLURBS[lang][t],
+    items: articles.filter((a) => a.data.topic === t),
+  }))
+  .filter((g) => g.items.length > 0);
 ---
 
 <PageLayout title={copy.title} titleTag={copy.titleTag} description={copy.description}>
   <Breadcrumbs crumbs={[{ label: copy.title }]} />
 
-  <header class="shell py-10">
-    <h1 class="text-[clamp(2.1rem,4.4vw,3.1rem)] leading-[1.06]">{copy.title}</h1>
-    {/* No "9 published guides" line under the intro. It counted the library instead of saying
-     * anything about a piece, and the same number was cut from the home hero a round earlier --
-     * leaving it here would have had the page contradict the page above it. */}
-    <p class="mt-3 max-w-[60ch] text-[17px] leading-relaxed text-muted">
-      {copy.intro}
-    </p>
-    {/* The one exit to the editorial policy. A section used to sit further down this page making
-     * the same three claims the intro now makes, under a heading about how the pieces are built;
-     * the section is gone, and the link is what a reader who wants the checking itself still needs. */}
-    <a href={localizedPath(lang, '/editorial-policy')} class="textlink mt-4 inline-flex">
-      {copy.standardsLink}
-      <Icon name="arrow-right" size={16} />
-    </a>
+  <header class="border-b border-line bg-linear-to-b from-surface-2/70 to-paper py-10 sm:py-14">
+    <div class="shell">
+      <h1 class="text-[clamp(2rem,4vw,2.9rem)] font-bold leading-[1.12]">{copy.title}</h1>
+      <p class="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-muted">
+        {copy.intro}
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-2">
+        {
+          groupedTopics.map((g) => (
+            <a
+              href={`#topic-${g.key}`}
+              class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[13.5px] font-medium text-text transition-colors duration-(--dur) hover:border-brand-fg hover:text-brand-fg"
+            >
+              <span>{g.label}</span>
+              <span class="tnum text-[12px] text-muted">{g.items.length}</span>
+            </a>
+          ))
+        }
+        <a href={lp('/editorial-policy')} class="ml-auto inline-flex items-center gap-1.5 text-[14px] font-medium text-brand-fg hover:text-accent">
+          {copy.standardsLink}
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+    </div>
   </header>
 
   {
     articles.length === 0 ? (
-      <div class="shell pb-16">
+      <div class="shell py-16">
         <EmptyState
           title={copy.emptyTitle}
           body={copy.emptyBody}
-          action={{ label: copy.emptyAction, href: localizedPath(lang, '/editorial-policy') }}
+          action={{ label: copy.emptyAction, href: lp('/editorial-policy') }}
         />
       </div>
     ) : (
       <>
-        <section class="shell pb-16" aria-labelledby="paths-h">
-          <div class="max-w-[64ch]">
-            <h2 id="paths-h" class="text-[clamp(1.6rem,3vw,2.2rem)] leading-[1.12]">
-              {copy.startHeading}
-            </h2>
-            <p class="mt-3 text-[16px] leading-[1.75] text-muted">{copy.startIntro}</p>
-          </div>
+        {/* 1. Concise 6-guide starter strip */}
+        <section class="shell py-12 lg:py-14" aria-labelledby="starter-h">
+          <h2 id="starter-h" class="text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.16]">
+            {uiExtra.starterHeading}
+          </h2>
 
-          <ul class="mt-8 grid gap-4 sm:grid-cols-2">
-            {paths.map((path, i) => (
-              <li class="card flex flex-col p-6">
-                <span class="tnum text-[13px] font-semibold tracking-[0.16em] text-accent">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 class="mt-2 text-[21px] leading-snug">{path.title}</h3>
-                <p class="mt-2 text-[15px] leading-[1.7] text-muted">{path.body}</p>
-                <ol class="mt-5 flex flex-col gap-1 border-t border-line pt-3">
-                  {path.entries.map((entry, j) => (
-                    <li>
-                      <a
-                        href={pathOf(entry)}
-                        class="group flex items-start gap-3 py-1.5 text-[15px] leading-snug"
-                      >
-                        <span class="tnum mt-px text-[13px] text-muted">{j + 1}</span>
-                        <span class="group-hover:text-accent">{entry.data.title}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
+          <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {starterEntries.map((entry, idx) => (
+              <li>
+                <a href={pathOf(entry)} class="card card-hover group flex h-full flex-col p-5">
+                  <span class="tnum text-[12.5px] font-semibold text-accent">{String(idx + 1).padStart(2, '0')}</span>
+                  <h3 class="mt-2.5 text-[17.5px] font-semibold leading-snug text-text group-hover:text-brand-fg">
+                    {entry.data.title}
+                  </h3>
+                  <p class="mt-2 line-clamp-2 text-[14px] leading-[1.6] text-muted">{entry.data.description}</p>
+                  <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13.5px] font-semibold text-brand-fg group-hover:text-accent">
+                    <Icon name="arrow-right" size={14} />
+                  </span>
+                </a>
               </li>
             ))}
-          </ul>
+          </ol>
+
+          {/* Two actionable checklists neatly integrated */}
+          <div class="mt-10 rounded-(--radius-card) border border-line bg-surface-2/70 p-5 sm:p-6">
+            <h3 class="text-[17px] font-semibold text-text">{uiExtra.checklistHeading}</h3>
+            <div class="mt-4 grid gap-4 md:grid-cols-2">
+              {uiExtra.checklistItems.map((item) => (
+                <a href={lp(item.href)} class="card card-hover group flex flex-col p-5">
+                  <span class="text-[17px] font-semibold text-text group-hover:text-brand-fg">{item.title}</span>
+                  <span class="mt-1.5 text-[14px] leading-[1.6] text-muted">{item.body}</span>
+                  <span class="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-fg group-hover:text-accent">
+                    {item.cta}
+                    <Icon name="arrow-right" size={14} />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
         </section>
 
-        <section class="border-t border-line bg-surface-2 py-16" aria-labelledby="all-h">
+        {/* 2. Full library listed ONCE by topic */}
+        <section class="border-t border-line bg-surface-2/50 py-14 lg:py-16" aria-labelledby="all-h">
           <div class="shell">
-            <h2 id="all-h" class="text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.1]">
+            <h2 id="all-h" class="text-[clamp(1.65rem,3vw,2.25rem)] leading-[1.15]">
               {copy.allHeading}
             </h2>
-            <div class="mt-10 space-y-12">
+            <div class="mt-10 space-y-14">
               {
-                topicOrder
-                  .filter((t) => articles.some((a) => a.data.topic === t))
-                  .map((t) => (
-                    <div>
-                      <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                        <h3 class="text-[20px] leading-none font-medium">{TOPIC_LABELS[lang][t]}</h3>
-                        <p class="text-[14px] leading-[1.5] text-muted">{TOPIC_BLURBS[lang][t]}</p>
-                      </div>
-                      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        {articles
-                          .filter((a) => a.data.topic === t)
-                          .map((entry) => {
-                            const image = contentImage(entry.id);
-                            /* showKind off: every card on this page is a guide, and the H1 above
-                             * already says so. Printing the kind here would repeat that label nine times. */
-                            return (
-                              <li class="h-full">
-                                <ArticleCard entry={entry} showKind={false} image={image} />
-                              </li>
-                            );
-                          })}
-                      </ul>
+                groupedTopics.map((group) => (
+                  <div id={`topic-${group.key}`} class="scroll-mt-24">
+                    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line pb-3">
+                      <h3 class="text-[20px] font-semibold leading-none text-text">{group.label}</h3>
+                      <p class="text-[14.5px] leading-[1.5] text-muted">{group.blurb}</p>
                     </div>
-                  ))
+                    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {group.items.map((entry) => (
+                        <li class="h-full">
+                          <ArticleCard entry={entry} showKind={false} image={contentImage(entry.id)} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
               }
             </div>
           </div>

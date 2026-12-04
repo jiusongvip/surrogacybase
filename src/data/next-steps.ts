@@ -22,21 +22,21 @@ export type NextStepCopy = {
 
 export const NEXT_STEP: Record<Lang, NextStepCopy> = {
   en: {
-    eyebrow: 'Free independent review',
-    heading: 'Want an advisor to review your plan or quote?',
+    eyebrow: 'Free 1-on-1 chat',
+    heading: 'Hit a wall on eligibility, costs, or a quote?',
     body:
-      'Tell us your family situation, target countries, or share an agency quote you want checked for hidden costs. An independent advisor replies within 1 to 2 working days, and nothing is shared with any clinic or agency without your permission.',
-    primary: 'Get a free plan review',
-    costGuide: 'Read the cost guide',
-    destinations: 'Compare destinations',
+      'Leave your messaging handle and whatever you’re stuck on. Someone who knows these rules replies on WhatsApp or WeChat in 1 to 2 working days, text or voice. Nothing goes to a clinic or agency unless you ask.',
+    primary: 'Ask in a free chat',
+    costGuide: 'Check costs & quotes',
+    destinations: 'Compare countries',
   },
   zh: {
-    eyebrow: '免费独立把关',
-    heading: '不确定怎么选，或手里已有机构报价单？',
+    eyebrow: '免费 1 对 1 聊一次',
+    heading: '国家拿不准，或者报价单和亲权里有地方看着不对劲？',
     body:
-      '告诉我们您正在考虑的国家、预算，或把机构报价单发来免费查隐形坑。独立顾问会在 1 至 2 个工作日内逐项回复，未经您明确同意绝不转给任何诊所或机构。',
-    primary: '免费评估方案',
-    costGuide: '阅读费用指南',
+      '把联系方式和卡住你的问题留下来就行。一般 1 到 2 个工作日内，直接加微信或 WhatsApp 回复你，发文字打语音都可以。不经过你同意，绝不转给任何诊所或机构。',
+    primary: '约一次免费聊天',
+    costGuide: '看费用和报价',
     destinations: '并排对比国家',
   },
 };
